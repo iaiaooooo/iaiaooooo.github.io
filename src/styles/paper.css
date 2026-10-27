@@ -1,4 +1,5 @@
-/* The paper material, ported from the mockup: cut sheets, mats, tilt, marker links. Layout stays in Tailwind classes. */
+/* The paper material, ported from the mockup: sheets, marker strokes, cut-out letters, pieces, cards. Layout stays in Tailwind classes.
+   Imported into @layer components by app.css, so utilities in the JSX can still override it. */
 html {
   background: var(--bg);
   color: var(--on);
@@ -24,22 +25,117 @@ body {
   letter-spacing: 0.04em;
 }
 
-/* Phase 0: a plain underline; the hand-drawn marker stroke comes in phase 2. */
-.mk {
-  text-decoration: underline 3px transparent;
-  text-underline-offset: 6px;
-  transition: text-decoration-color 150ms ease;
+/* ---------- header ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font: 400 22px/1 var(--font-display);
 }
-.mk:hover,
-.mk:focus-visible,
-.mk[aria-current] {
-  text-decoration-color: var(--mark);
+.brand svg {
+  width: 34px;
+  height: 34px;
+}
+@media (max-width: 520px) {
+  .brand {
+    gap: 8px;
+    font-size: 19px;
+  }
+  .brand svg {
+    width: 28px;
+    height: 28px;
+  }
 }
 
+/* ---------- marker-stroke links: drawn on hover (mouse), focus and press; always on the current page ---------- */
+.mk {
+  position: relative;
+  text-decoration: none;
+  padding-bottom: 6px;
+}
+.mk svg {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -4px;
+  width: calc(100% + 4px);
+  height: 9px;
+  overflow: visible;
+  pointer-events: none;
+}
+.mk path {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    opacity 150ms ease,
+    stroke-dashoffset 0ms 150ms;
+}
+.mk[aria-current] path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mk:hover path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition:
+      stroke-dashoffset 220ms var(--ease-out),
+      opacity 0ms;
+  }
+}
+.mk:focus-visible path,
+.mk:active path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+/* ---------- cut-out titles: every letter is a piece of paper ---------- */
+.cut {
+  cursor: default;
+  user-select: none;
+}
+.cutword {
+  display: inline-block;
+  white-space: nowrap;
+}
+.lt {
+  display: inline-block;
+  rotate: var(--r, 0deg);
+  translate: 0 var(--y, 0);
+  transition:
+    rotate 240ms var(--ease-paper),
+    translate 240ms var(--ease-paper);
+}
+.lt.chip {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0 0.07em;
+  margin: 0 0.03em;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.14em), calc(100% - 0.14em) 100%, 0 100%);
+}
+
+/* ---------- sheets that carry text: in the evening they become dark paper with chalk ink ---------- */
 .title-sheet,
-.copy-sheet {
+.copy-sheet,
+.about-sheet {
   background: var(--sheet);
   color: var(--sheet-ink);
+}
+:is(.title-sheet, .copy-sheet, .about-sheet) :focus-visible {
+  outline-color: var(--sheet-ink);
+}
+:is(.title-sheet, .copy-sheet, .about-sheet) .mk path {
+  stroke: var(--sheet-ink);
+}
+[data-scheme='dark'] :is(.title-sheet, .copy-sheet, .about-sheet) {
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.45));
 }
 .title-sheet {
   clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
@@ -52,12 +148,80 @@ body {
 .btn {
   background: var(--sheet-ink);
   color: var(--sheet);
+  text-decoration: none;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
   transition: transform 160ms var(--ease-out);
 }
 .btn:active {
   transform: scale(0.97);
   transition-duration: 100ms;
+}
+.draft {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 9px;
+  border: 1.5px dashed currentColor;
+  font: 400 13px/1 var(--font-ui);
+}
+
+/* ---------- pieces: cut-outs, tiles, prints and the swatch, on the table and in the margins ---------- */
+.margins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.piece.held {
+  cursor: grabbing;
+  z-index: 6;
+}
+.piece .inner {
+  transition: transform 160ms var(--ease-out);
+}
+.piece .pulse {
+  filter: drop-shadow(0 2px 1.5px rgb(0 0 0 / 0.2));
+}
+.piece.held .pulse {
+  filter: drop-shadow(0 14px 12px rgb(0 0 0 / 0.2));
+}
+.piece .turn {
+  transition: transform 320ms var(--ease-paper);
+}
+.piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.piece:focus-visible {
+  outline: none;
+}
+.piece:focus-visible .pulse {
+  outline: 3px solid var(--on);
+  outline-offset: 6px;
+}
+/* "Boil": hand-drawn animation shakes on twos. Stepped, tiny, paused off-screen. */
+.piece:not(.held) .turn > svg {
+  animation: boil 760ms steps(1, end) infinite;
+  animation-delay: var(--boil, 0ms);
+}
+.offscreen .turn > svg {
+  animation-play-state: paused !important;
 }
 
 /* ---------- work cards ---------- */
@@ -103,44 +267,27 @@ body {
   transition-duration: 100ms;
 }
 
-/* ---------- project page ---------- */
-/* The cover keeps its mat: it is the home card grown up, so the morph shows the same sheet. Tall covers stay inside the screen. */
-.mat,
-.project-cover {
-  background: var(--paper);
-  padding: 12px;
-  filter: drop-shadow(0 2px 1.5px rgb(0 0 0 / 0.16));
-}
-.project-cover {
-  max-width: calc(var(--r) * (100svh - 260px) + 24px);
-}
-.project-cover .img {
-  position: relative;
-  aspect-ratio: var(--ar);
+/* ---------- the effects layer (confetti, cards, clams, notes) ---------- */
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
   overflow: hidden;
+  pointer-events: none;
 }
-.project-cover img {
+.fx-layer .fx {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.fx-layer .fx svg {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  overflow: visible;
 }
-.project-cover .handoff {
-  position: absolute;
-  inset: 0;
-}
-.plate {
-  width: min(100%, 880px, calc(85svh * var(--r)));
-}
-.plate.wide {
-  width: min(100%, 1180px);
-}
-.plate img {
-  width: 100%;
-  -webkit-user-drag: none;
-}
-@media (max-width: 899px) {
-  .plate,
-  .plate.wide {
-    width: 100%;
-  }
+.mini-card {
+  background: var(--paper);
+  padding: 4px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
 }

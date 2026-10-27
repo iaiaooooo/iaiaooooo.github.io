@@ -1,4 +1,5 @@
-/* The page transition, verbatim from the mockup: the new colour slides in like a tablecloth, the sheet grows into its new place. */
+/* Motion that stays CSS: the page transition (verbatim from the mockup: the new colour slides in like a tablecloth, the sheet
+   grows into its new place), the boil, and the reduced-motion overrides. */
 html.vt,
 html.vt * {
   transition: none !important;
@@ -32,10 +33,34 @@ html.vt::view-transition-new(root) {
   object-fit: cover;
 }
 
+/* "Boil": hand-drawn animation shakes on twos (see .piece in paper.css). */
+@keyframes boil {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: rotate(1.1deg) translate(0.6px, -0.5px);
+  }
+  50% {
+    transform: rotate(-0.7deg) translate(-0.5px, 0.4px);
+  }
+  75% {
+    transform: rotate(0.5deg) translate(0.4px, 0.5px);
+  }
+}
+
+/* Reduced motion is gentler, not zero: opacity stays, movement goes. The JS side reads lib/media.ts reduced(). */
 @media (prefers-reduced-motion: reduce) {
   html,
   .card-tilt,
-  .sheet-card img {
+  .sheet-card img,
+  .lt,
+  .piece .inner,
+  .piece .turn,
+  .mk path {
     transition: none !important;
+  }
+  .turn > svg {
+    animation: none !important;
   }
 }

@@ -6,7 +6,9 @@ import { CUTS, STROKES, TILES, svg, type CutName } from './shapes.ts';
 import { trajectory } from './stopmotion.ts';
 
 let layer: HTMLElement | null = null;
-export const setFxLayer = (el: HTMLElement | null) => (layer = el);
+export function setFxLayer(el: HTMLElement | null) {
+  layer = el;
+}
 
 export function spawn(html: string, w: number, h = w, cls = '') {
   const el = document.createElement('div');
