@@ -25,6 +25,7 @@ export function TitleSheet({ dealt, drawn }: { dealt: boolean; drawn: boolean })
         <h1 id="hello" tabIndex={-1} className="font-display text-[clamp(3.4rem,8.4vw,8rem)] leading-[.88] tracking-[-.01em]">
           {hero.title.map((line, i) => (
             <span key={i}>
+              {i > 0 && ' '}
               {i > 0 && <br />}
               {line}
             </span>
