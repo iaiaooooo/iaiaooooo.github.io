@@ -14,6 +14,9 @@ import { SwatchFace } from './SwatchFace.tsx';
 import { TitleSheet } from './TitleSheet.tsx';
 
 type Deck = { n: number; plans: PiecePlan[]; enter: boolean };
+// The title is the first thing on the page: on a slow phone it never waits more than 600 ms for the fonts (a late font
+// keeps this deal: Satt is preloaded, so it is rare).
+const fontsOrLate = () => Promise.race([document.fonts.ready, new Promise((done) => setTimeout(done, 600))]);
 
 export function HeroTable() {
   const table = useRef<HTMLElement>(null);
@@ -32,7 +35,7 @@ export function HeroTable() {
 
   useEffect(() => {
     let live = true;
-    document.fonts.ready.then(() => live && lay(true));
+    fontsOrLate().then(() => live && lay(true));
     let w = innerWidth;
     let t = 0;
     const resize = () => {
