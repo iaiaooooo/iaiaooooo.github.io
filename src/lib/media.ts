@@ -4,22 +4,26 @@ import type { ImageRef } from '../content.ts';
 export const NARROW = 900; // = --breakpoint-md in app.css
 export const narrow = () => innerWidth < NARROW;
 export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const saveData = () => (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
+// Loops play only where nobody asked for less: a mouse, no reduced motion, no data saving (D8).
+export const canLoop = () => matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced() && !saveData();
 
 export const CARD_SIZES = '(max-width: 899px) 92vw, 30vw';
 export const COVER_SIZES = '(max-width: 899px) 92vw, 56vw';
 export const PLATE_SIZES = '(max-width: 899px) 92vw, 880px';
 
-// Phase 0: two widths made by hand (480 and the original); from phase 1 images.ts writes the real set.
-export const imgUrl = (im: ImageRef) => `/img/${im.file}`;
-export const srcset = (im: ImageRef) =>
-  (im.w > 480 ? `/img/${im.file.replace(/\.jpg$/, '-480.jpg')} 480w, ` : '') + `${imgUrl(im)} ${im.w}w`;
+// Files are /img/<id>-<width>.webp, written by scripts/images.ts. A hotlinked draft image keeps its own URL.
+export const imgUrl = (im: ImageRef, w = im.w) => im.url ?? `/img/${im.id}-${w}.webp`;
+export const srcset = (im: ImageRef) => (im.url ? undefined : im.ws.map((w) => `${imgUrl(im, w)} ${w}w`).join(', '));
+// A JPEG for social crawlers, emitted for the covers and the site share image only.
+export const shareUrl = (im: ImageRef) => `/img/${im.id}-share.jpg`;
 
 const warmed = new Set<string>();
 // Warm the cache with the file the cover will pick, so the swap after the morph is instant.
 export function prefetch(im: ImageRef, sizes: string) {
-  if (warmed.has(im.file)) return;
-  warmed.add(im.file);
+  if (im.url || warmed.has(im.id)) return;
+  warmed.add(im.id);
   const i = new Image();
   i.sizes = sizes;
-  i.srcset = srcset(im);
+  i.srcset = srcset(im)!;
 }
