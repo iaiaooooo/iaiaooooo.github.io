@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/prerender.ts",
+    "images": "node scripts/images.ts",
+    "build": "node scripts/images.ts && tsc --noEmit && vite build && node scripts/prerender.ts",
     "preview": "vite preview --host"
   },
   "dependencies": {
