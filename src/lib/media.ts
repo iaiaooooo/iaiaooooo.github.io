@@ -4,9 +4,10 @@ import type { ImageRef } from '../content.ts';
 export const NARROW = 900; // = --breakpoint-md in app.css
 export const narrow = () => innerWidth < NARROW;
 export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 export const saveData = () => (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
 // Loops play only where nobody asked for less: a mouse, no reduced motion, no data saving (D8).
-export const canLoop = () => matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced() && !saveData();
+export const canLoop = () => fine() && !reduced() && !saveData();
 
 export const CARD_SIZES = '(max-width: 899px) 92vw, 30vw';
 export const COVER_SIZES = '(max-width: 899px) 92vw, 56vw';
