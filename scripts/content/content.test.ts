@@ -1,0 +1,75 @@
+// The loader and the build: Markdown subset, draft rules, lede, order, timeline fields.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { build, type Manifest } from './build.ts';
+import { tree } from './fixture.ts';
+import { loadContent } from './load.ts';
+import { inline } from './prose.ts';
+import { imageRefs } from './refs.ts';
+
+const resolve = (h: string) => (h.startsWith('https:') ? { href: h, external: true } : h.startsWith('project:') ? { href: `/work/${h.slice(8)}/`, external: false } : undefined);
+
+function make(over: Record<string, string | null> = {}, staging = false) {
+  const root = tree(over);
+  const loaded = loadContent(root);
+  assert.deepEqual(loaded.problems.filter((p) => p.level === 'error'), []);
+  const refs = imageRefs(loaded, root, staging);
+  const manifest: Manifest = Object.fromEntries(refs.filter((r) => !r.url).map((r, i) => [r.key, { id: `id${i}`, w: 100, h: 50, ws: [480], color: '#fff' }]));
+  return { content: build(loaded, manifest, staging, new Date('2031-05-05')), refs };
+}
+
+test('prose: em, strong and links become a tree; an unknown link keeps its text', () => {
+  const t = inline('a **b *c*** [x](https://e.org) [y](project:menu) [z](ftp://no) \\*', resolve);
+  assert.deepEqual(t[1], { t: 'strong', c: [{ t: 'text', v: 'b ' }, { t: 'em', c: [{ t: 'text', v: 'c' }] }] });
+  assert.deepEqual(t[3], { t: 'link', href: 'https://e.org', external: true, c: [{ t: 'text', v: 'x' }] });
+  assert.equal((t[5] as { href: string }).href, '/work/menu/');
+  assert.deepEqual(t.slice(6), [{ t: 'text', v: ' ' }, { t: 'text', v: 'z' }, { t: 'text', v: ' *' }]);
+});
+
+test('production removes a draft project, staging keeps it with its flag', () => {
+  assert.deepEqual(make().content.projects.map((p) => p.slug), ['menu']);
+  const staging = make({}, true).content;
+  assert.deepEqual(staging.projects.map((p) => [p.slug, p.draft]), [['lab-notes', true], ['menu', false]]); // the slug comes from "Lab Notes"
+});
+
+test('production: draft images are not listed, staging lists them', () => {
+  assert.equal(make().refs.some((r) => r.key.includes('Lab Notes')), false);
+  assert.equal(make({}, true).refs.some((r) => r.key.includes('Lab Notes')), true);
+});
+
+test('the first paragraph is the lede unless the front matter has one', () => {
+  const p = make().content.projects[0];
+  assert.equal(p.lede[0].t, 'text');
+  assert.equal(p.text.length, 1);
+  const own = make({ 'projects/menu/index.md': '---\ntitle: M\nkind: K\ntech: [digital]\ndraft: false\nlede: My own lede\ncover: cover.png\n---\nOnly paragraph.\n' }).content.projects[0];
+  assert.deepEqual(own.lede, [{ t: 'text', v: 'My own lede' }]);
+  assert.equal(own.text.length, 1);
+});
+
+test('alt falls back to the caption, then to "<title>, image N of M"; the cover says what it is', () => {
+  const p = make().content.projects[0];
+  assert.equal(p.finished[0].alt, 'First one');
+  assert.equal(p.finished[1].alt, 'Menu, image 2 of 2');
+  assert.equal(p.cover.alt, 'Menu: patterns');
+});
+
+test('timeline: newest first, dates derived, one current job, a draft entry loses its pull tab in production', () => {
+  const prod = make().content.timeline;
+  assert.deepEqual(prod.map((e) => [e.when, e.now]), [['2023 → now', true], ['2022 – 2023', false], ['2019 – 2022', false]]);
+  assert.equal(prod[0].more, undefined);
+  assert.equal(prod[0].see, undefined);
+  assert.equal(prod[2].more?.length, 3); // "Learned *things*."
+  const staging = make({}, true).content.timeline;
+  assert.equal(staging[0].see?.href, '/work/menu/');
+  assert.equal(staging[0].href, '/work/menu/');
+});
+
+test('site: tokens are filled, lines are split, the postcard badge is staging only', () => {
+  const prod = make().content.site;
+  assert.equal(prod.hero.hintLink, 'scroll for 1 works');
+  assert.equal(prod.contact.colophon, '© 2031 Name');
+  assert.deepEqual(prod.hero.title, ['Hello!', "I'm here."]);
+  assert.equal(prod.contact.draft, false);
+  assert.equal(make({}, true).content.site.contact.draft, true);
+  assert.equal(prod.meta.url, 'https://example.org');
+});

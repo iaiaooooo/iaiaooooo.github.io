@@ -1,0 +1,114 @@
+// The loaded content + the image manifest -> the typed data the site reads (draft rules, order, lede, derived timeline fields).
+import { aria } from '../../src/aria.ts';
+import type { Experience, ImageRef, Inline, Labels, Palette, Para, Project, Site, TableArt } from '../../src/content.ts';
+import { isDark } from '../lib/palette.ts';
+import { isUrl } from './refs.ts';
+import type { Image, Loaded } from './load.ts';
+import { inline, type Resolve } from './prose.ts';
+import { nfc, slugify } from './text.ts';
+
+export type Manifest = Record<string, { id: string; w: number; h: number; ws: number[]; color: string; draft?: boolean; video?: ImageRef['video'] }>;
+export type Content = { site: Site; labels: Labels; projects: Project[]; timeline: Experience[]; palettes: Palette[]; tableArt: TableArt[] };
+
+const token = (c: string) => (c === 'paper' || c === 'ink' ? `var(--${c})` : c);
+const year = (s: string) => +(/\d{4}/.exec(s)?.[0] ?? 0);
+
+export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new Date()): Content {
+  const { site, about, labels, timeline } = l;
+  if (!site || !about || !labels || !timeline || !l.palettes) throw new Error('build: the content has errors, run the check first');
+
+  const palettes: Palette[] = l.palettes.map((p) => ({
+    name: p.name, bg: p.bg, on: token(p.on), a1: token(p.a1), a2: token(p.a2 ?? 'paper'), mark: token(p.mark),
+    pool: !!p.pool, dark: p.dark ?? isDark(p.bg), ...(p.eve ? { eve: p.eve } : {}),
+  }));
+
+  const sources = l.projects
+    .filter((p) => (staging || !p.fm.draft) && (p.cover || p.finished.length)) // a draft with no picture yet cannot be drawn
+    .sort((a, b) => (a.fm.order ?? 0) - (b.fm.order ?? 0) || a.folder.localeCompare(b.folder));
+  const included = new Map(sources.map((p) => [p.slug, p]));
+  const slugOf = (name: string) => included.get(slugify(name))?.slug; // `project:` accepts the folder name or the address
+
+  const resolve: Resolve = (href) => {
+    if (href.startsWith('project:')) {
+      const slug = slugOf(href.slice(8));
+      return slug ? { href: `/work/${slug}/`, external: false } : undefined;
+    }
+    if (href.startsWith('#')) return { href: `/${href}`, external: false };
+    if (href.startsWith('mailto:')) return { href, external: false };
+    return /^https:\/\//.test(href) ? { href, external: true } : undefined;
+  };
+  const para = (text: string): Para => inline(text, resolve);
+
+  const image = (key: string, i: Image | undefined, alt: string, extra: Partial<ImageRef> = {}): ImageRef => {
+    const m = manifest[key];
+    const hero = i?.hero ? { hero: true } : {};
+    const caption = i?.caption ? { caption: i.caption } : {};
+    if (isUrl(key)) return { key, id: '', w: i?.w ?? 0, h: i?.h ?? 0, ws: [], color: '#cccccc', alt, url: key, ...caption, ...hero, ...extra };
+    if (!m) throw new Error(`build: no manifest entry for ${key} (run the image step first)`);
+    return { key, id: m.id, w: m.w, h: m.h, ws: m.ws, color: m.color, alt, ...(m.video ? { video: m.video } : {}), ...caption, ...hero, ...extra };
+  };
+
+  const projects: Project[] = sources.map((p) => {
+    const f = p.fm;
+    const dir = `projects/${p.folder}`;
+    const keyOf = (i: Image) => (isUrl(i.file) ? i.file : `${dir}/${nfc(i.poster && /\.mp4$/i.test(i.file) ? i.poster : i.file)}`);
+    const make = (i: Image, alt: string) => image(keyOf(i), i, i.alt ?? i.caption ?? alt, i.mobile ? { mobile: image(`${dir}/${nfc(i.mobile)}`, undefined, i.alt ?? i.caption ?? alt) } : {});
+    const cover = p.cover ?? p.finished[0];
+    const finished = p.cover ? p.finished : p.finished.slice(1);
+    const total = finished.length + p.process.length;
+    let n = 0;
+    const next = (i: Image) => make(i, aria.imageAlt(f.title, ++n, total));
+
+    const lede = f.lede ?? p.paras[0]?.text;
+    const text = (f.lede ? p.paras : p.paras.slice(1)).map((x) => para(x.text));
+    return {
+      slug: p.slug, title: f.title, kind: f.kind, tech: f.tech, palette: f.palette ?? site.defaultPalette,
+      ...(f.year ? { year: f.year } : {}), ...(f.context ? { context: f.context } : {}), ...(f.role ? { role: f.role } : {}), ...(f.with ? { with: f.with } : {}),
+      lede: lede ? para(lede) : [], text,
+      ...(f.link ? { link: { label: f.link.label, href: f.link.url } } : {}),
+      cover: make(cover, aria.coverAlt(f.title, f.kind)), finished: finished.map(next), process: p.process.map(next),
+      ...(f.processTitle ? { processTitle: f.processTitle } : {}), boards: !!f.boards, draft: f.draft,
+    };
+  });
+
+  // the newest first: by start year, then by end year (still going = latest)
+  const end = (e: { to?: string }) => (e.to ? year(e.to) : 9999);
+  const items = [...timeline].sort((a, b) => year(b.from) - year(a.from) || end(b) - end(a));
+  const experiences: Experience[] = items.map((e) => {
+    const draft = !!e.draft;
+    const hidden = draft && !staging; // a draft keeps its line but loses the pull tab
+    const to = e.to ? (e.to === e.from ? '' : ` – ${e.to}`) : ' → now';
+    const target = e.project ? slugOf(e.project) : undefined;
+    const seeSlug = e.see?.project ? slugOf(e.see.project) : undefined;
+    const seeHref = e.see?.url ?? (seeSlug ? `/work/${seeSlug}/` : undefined);
+    return {
+      kind: e.kind, when: e.when ?? `${e.from}${to}`, title: e.title, where: e.where, now: e.kind === 'work' && !e.to,
+      ...(target ? { href: `/work/${target}/` } : {}),
+      ...(e.more && !hidden ? { more: para(e.more) } : {}),
+      ...(e.see && seeHref && !hidden ? { see: { label: e.see.label, href: seeHref } } : {}),
+      draft,
+    };
+  });
+
+  const social = site.socials.find((s) => s.id === site.path.story.social)!;
+  const lines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean);
+  const tokens = (s: string, vars: Record<string, string | number>) => s.replace(/\{(count|year)\}/g, (m, k: string) => String(vars[k] ?? m));
+  const vars = { count: projects.length, year: now.getFullYear() };
+  const fileImage = (name: string, alt: string) => image(`files/${nfc(name)}`, undefined, alt);
+
+  const aboutText: Inline[][] = l.aboutParas.map((x) => para(x.text));
+  return {
+    site: {
+      name: site.name, defaultPalette: site.defaultPalette,
+      meta: { url: site.meta.url.replace(/\/+$/, ''), title: site.meta.title, description: site.meta.description, share: fileImage(site.meta.share, site.meta.title) },
+      hero: { ...site.hero, title: lines(site.hero.title), hintLink: tokens(site.hero.hintLink, vars) },
+      work: site.work,
+      about: { title: about.title, portrait: fileImage(about.portrait.file, about.portrait.alt), text: aboutText, note: about.note, tickets: about.tickets },
+      path: { title: site.path.title, intro: site.path.intro, story: { label: site.path.story.label, href: social.url } },
+      contact: { title: lines(site.contact.title), note: site.contact.note, draft: site.contact.draft && staging, email: site.contact.email, colophon: tokens(site.contact.colophon, vars) },
+      socials: site.socials,
+    },
+    labels, projects, timeline: experiences, palettes,
+    tableArt: projects.flatMap((p) => [p.cover, ...p.finished, ...p.process].filter((i) => i.hero).map((image) => ({ slug: p.slug, image }))),
+  };
+}
