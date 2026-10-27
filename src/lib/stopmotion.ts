@@ -10,12 +10,18 @@ const SMOOTH = 'cubic-bezier(0.23, 1, 0.32, 1)';
 type Frame = { transform: string; opacity?: number };
 
 // Sample a path into held keyframes; the element is removed when it is over.
+// Reduced motion: the effect stays where it is halfway and only fades in and out.
 export function trajectory(el: HTMLElement, duration: number, at: (t: number) => Frame, delay = 0) {
-  const n = frameCount(duration);
   const frames: Keyframe[] = [];
-  for (let i = 0; i <= n; i++) {
-    const s = at(i / n);
-    frames.push({ offset: i / n, transform: s.transform, opacity: s.opacity ?? 1, easing: HOLD });
+  if (reduced()) {
+    const { transform } = at(0.5);
+    frames.push({ opacity: 0, transform }, { offset: 0.2, opacity: 1, transform }, { offset: 0.8, opacity: 1, transform }, { opacity: 0, transform });
+  } else {
+    const n = frameCount(duration);
+    for (let i = 0; i <= n; i++) {
+      const s = at(i / n);
+      frames.push({ offset: i / n, transform: s.transform, opacity: s.opacity ?? 1, easing: HOLD });
+    }
   }
   const a = el.animate(frames, { duration, delay, fill: 'both' });
   a.finished.then(
