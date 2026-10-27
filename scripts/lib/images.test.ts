@@ -1,6 +1,6 @@
 // The image step on small generated files: EXIF rotation, no metadata, never upscaled, drafts kept out, upload checks.
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -49,6 +49,17 @@ test('production emits only published images, and keeps draft ids in the manifes
   assert.deepEqual(names.sort(), [`${pub.id}-480.webp`, `${pub.id}-900.webp`, `${pub.id}-share.jpg`].sort());
   const staging = await emit(refs, { cache: '.media', out: 'public/img', production: false, prune: false });
   assert.equal(staging.manifest['projects/p/secret.png'].ws.length, 2);
+});
+
+test('a video is copied as it is and its poster carries the public paths', async () => {
+  writeFileSync('content/projects/p/loop.mp4', 'not really a video');
+  writeFileSync('content/projects/p/poster.png', await solid(329, 224, '#222').png().toBuffer());
+  const poster = ref('poster.png', { poster: true, video: { mp4: 'projects/p/loop.mp4' } });
+  const { manifest } = await emit([poster], { cache: '.media', out: 'public/img', production: true, prune: false });
+  const e = manifest['projects/p/poster.png'];
+  assert.deepEqual([e.w, e.h, e.ws], [329, 224, [329]]);
+  assert.match(e.video!.mp4, /^\/img\/[0-9a-f]{10}\.mp4$/);
+  assert.equal(readFileSync('public' + e.video!.mp4, 'utf8'), 'not really a video');
 });
 
 test('the upload guard: formats, size, GIF over 1 MB with the ffmpeg command, duplicates, unused, small', async () => {
