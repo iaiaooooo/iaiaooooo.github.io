@@ -208,3 +208,11 @@ test('the reporter: GitHub annotations with the line, and the Markdown comment',
   assert.match(md2, /Forse intendevi "limoni"\?/);
   assert.match(lines.join('\n'), /1 errore e \d+ avvis(i|o)\. Il sito non si pubblica finché ci sono errori\./);
 });
+
+test('the project template is valid once its pictures are real', async () => {
+  const template = readFileSync('content/projects/_template/index.md', 'utf8');
+  const pictures = Object.fromEntries(['TODO-copertina.jpg', 'TODO-lavoro1.jpg', 'TODO-lavoro2.jpg'].map((f, i) => [`projects/modello/${f}`, png(`t${i}`)]));
+  const ps = await run({ 'projects/modello/index.md': template, ...pictures });
+  assert.deepEqual(ps.filter((p) => p.level === 'error'), []);
+  assert.equal(ps.filter((p) => p.key === 'placeholder').length >= 5, true); // every TODO is flagged until it is replaced
+});
