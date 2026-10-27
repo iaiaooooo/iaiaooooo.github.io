@@ -23,11 +23,23 @@ export function rng(seed: number, key: string): Rng {
   return { f: r, range: (a, b) => a + r() * (b - a), int: (n) => (r() * n) | 0, pick: (arr) => arr[(r() * arr.length) | 0] };
 }
 
+// Unseeded: a new draw on every call (a jitter on hover, a fresh shuffle).
+export const fresh = (key: string) => rng((Math.random() * 2 ** 31) | 0, key);
+
 // A tilt that is clearly crooked (>= min): near-straight looks like a mistake.
 export function tilt(r: Rng, max: number, min = 2) {
   const v = r.range(min, max);
   return r.f() < 0.5 ? -v : v;
 }
 
-let seed: number | undefined;
-export const loadSeed = () => (seed ??= Number(new URLSearchParams(location.search).get('s')) || (Math.random() * 1e4) | 0);
+// Fisher-Yates, so a seed gives the same order in every browser (a random sort comparator does not).
+export function shuffle<T>(r: Rng, arr: readonly T[]): T[] {
+  const out = [...arr];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = r.int(i + 1);
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+export const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));

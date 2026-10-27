@@ -1,7 +1,8 @@
 // A project card: a cut paper sheet, tilted by the seed. Its image is the sheet that grows into the project cover.
 import type { Project } from '../content.ts';
 import { CARD_SIZES, COVER_SIZES, imgUrl, narrow, prefetch, srcset } from '../lib/media.ts';
-import { rng, tilt, loadSeed } from '../lib/rng.ts';
+import { rng, tilt } from '../lib/rng.ts';
+import { seed } from '../lib/session.ts';
 
 const CUT_SHAPES = [
   'polygon(18px 0,100% 0,100% 100%,0 100%,0 18px)',
@@ -12,7 +13,7 @@ const CUT_SHAPES = [
 ];
 
 export function WorkCard({ project: p, as: Tag = 'li' }: { project: Project; as?: 'li' | 'div' }) {
-  const r = rng(loadSeed(), 'card-' + p.slug);
+  const r = rng(seed(), 'card-' + p.slug);
   const angle = r.f() < 0.2 ? 0 : tilt(r, narrow() ? 1.5 : 3, 0.8);
   const warm = () => prefetch(p.cover, COVER_SIZES);
   return (
