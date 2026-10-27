@@ -1,0 +1,168 @@
+/* The say-hi postcard: a cut-out on the picture side, the ways to reach her on the back. Ported from the mockup. */
+@layer components {
+  .postcard :focus-visible {
+    outline-color: var(--sheet-ink);
+  }
+  .postcard .mk path {
+    stroke: var(--sheet-ink);
+  }
+  [data-scheme='dark'] .postcard {
+    filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.45));
+  }
+
+  /* ---------- say hi: a postcard on the table, a cut-out on the picture side ---------- */
+  .postcard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    max-width: 900px;
+    margin: clamp(32px, 5vw, 56px) 0 0;
+    background: var(--sheet);
+    color: var(--sheet-ink);
+    rotate: var(--pc-tilt, -1.2deg);
+    filter: drop-shadow(0 2px 1.5px rgb(0 0 0 / 0.16));
+    transition:
+      rotate 250ms var(--ease-out),
+      translate 250ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .postcard:hover {
+      rotate: 0deg;
+      translate: 0 -4px;
+    }
+  }
+  .pc-pic {
+    padding: 12px;
+  }
+  .pc-field {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    background: var(--a1);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pc-art {
+    width: 60%;
+    aspect-ratio: 1;
+    filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.18));
+  }
+  .pc-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transition: transform 320ms var(--ease-paper);
+  }
+  .pc-back {
+    position: relative;
+    padding: clamp(22px, 3vw, 36px);
+    font: 400 clamp(1.15rem, 1.7vw, 1.45rem) / 1.3 var(--font-ui);
+    border-left: 1.5px dashed color-mix(in oklab, var(--sheet-ink) 30%, var(--sheet));
+  }
+  .pc-stamp {
+    position: absolute;
+    top: clamp(18px, 2.4vw, 28px);
+    right: clamp(18px, 2.4vw, 28px);
+    width: 56px;
+    height: 66px;
+    padding: 6px;
+    background: var(--paper);
+    outline: 1.5px dashed color-mix(in oklab, var(--ink) 35%, var(--paper));
+    outline-offset: -3px;
+  }
+  .pc-stamp svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .pc-note {
+    padding-right: 76px;
+    color: color-mix(in oklab, var(--sheet-ink) 76%, var(--sheet));
+  }
+  .pc-note .draft {
+    margin: 0 0 0 8px;
+    padding: 2px 5px;
+    font-size: 12px;
+    vertical-align: 2px;
+  }
+  .pc-lines {
+    margin: 22px 0 0;
+  }
+  .pc-lines li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 14px 0 8px;
+    border-bottom: 1px solid color-mix(in oklab, var(--sheet-ink) 22%, var(--sheet));
+  }
+  .pc-email {
+    font-family: var(--font-display);
+  }
+  .copy {
+    padding: 6px 10px;
+    border: 1.5px solid currentColor;
+    font: 400 14px/1 var(--font-ui);
+    cursor: pointer;
+    transition: transform 160ms var(--ease-out);
+  }
+  .copy:active {
+    transform: scale(0.96);
+    transition-duration: 100ms;
+  }
+  .copied {
+    padding: 6px 10px;
+    background: var(--sheet-ink);
+    color: var(--sheet);
+    font: 400 14px/1 var(--font-ui);
+    opacity: 0;
+    translate: 0 6px;
+    transition:
+      opacity 200ms var(--ease-out),
+      translate 200ms var(--ease-out);
+  }
+  .copied.on {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @media (max-width: 899px) {
+    .postcard {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pc-field {
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+    .pc-art {
+      width: 46%;
+    }
+    .pc-back {
+      border-left: 0;
+      border-top: 1.5px dashed color-mix(in oklab, var(--sheet-ink) 30%, var(--sheet));
+    }
+  }
+  @media (max-width: 520px) {
+    .pc-stamp {
+      width: 46px;
+      height: 54px;
+    }
+    .pc-note {
+      padding-right: 62px;
+    }
+  }
+
+  /* Reduced motion keeps the opacity and drops the movement. */
+  @media (prefers-reduced-motion: reduce) {
+    .postcard,
+    .pc-art svg,
+    .copy {
+      transition: none !important;
+    }
+    .copied {
+      translate: none;
+    }
+  }
+}
