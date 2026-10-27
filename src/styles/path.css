@@ -1,0 +1,288 @@
+/* "How I got here": offcuts of paper taped to the table, each with a pull tab underneath. Ported from the mockup. */
+@layer components {
+  .offcut :focus-visible {
+    outline-color: var(--sheet-ink);
+  }
+  .offcut .mk path {
+    stroke: var(--sheet-ink);
+  }
+  [data-scheme='dark'] .offcut {
+    filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.45));
+  }
+
+  /* ---------- the path: two columns on desktop, the head on the left and the offcuts on the right ---------- */
+  .path {
+    display: grid;
+    grid-template-columns: minmax(250px, 1fr) minmax(0, 1.8fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'head list' 'story list' '. list';
+    gap: 0 clamp(32px, 5vw, 80px);
+    align-items: start;
+    padding: clamp(60px, 10vh, 120px) var(--gutter);
+  }
+  .path-head {
+    grid-area: head;
+  }
+  .path-hint {
+    margin: 16px 0 0;
+    font: 400 16px/1.4 var(--font-ui);
+    max-width: 36ch;
+  }
+  .path-now {
+    margin: 24px 0 0;
+    font: 400 clamp(1.1rem, 1.5vw, 1.3rem) / 1.3 var(--font-ui);
+    max-width: 28ch;
+  }
+  .path-now b {
+    margin-right: 0.25em;
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+  .path-story {
+    grid-area: story;
+    margin: 32px 0 0;
+    font: 400 17px/1.3 var(--font-ui);
+  }
+  .tape-list {
+    grid-area: list;
+    max-width: 780px;
+    padding-left: 14px;
+  }
+
+  /* The random indent is a translate, not a margin: chance never moves the layout. */
+  .offcut {
+    --w: 100%;
+    --max: 36px;
+    --strip: color-mix(in oklab, var(--a1) 14%, var(--sheet));
+    position: relative;
+    width: calc(var(--w) - var(--max));
+    margin: 0 0 calc(clamp(48px, 4.6vw, 60px) + var(--room, 0px));
+    rotate: var(--tilt, 0deg);
+    translate: var(--shift, 0px) 0;
+    filter: drop-shadow(0 2px 1.5px rgb(0 0 0 / 0.16));
+    transition: translate 200ms var(--ease-out);
+  }
+  .offcut.open,
+  .offcut[data-pulling] {
+    z-index: 3;
+  }
+  .offcut[data-kind='study'] {
+    --w: 86%;
+  }
+  .offcut .paper {
+    position: relative;
+    padding: 24px 56px 24px 40px;
+    background: var(--sheet);
+    color: var(--sheet-ink);
+    clip-path: var(--cut);
+  }
+  .offcut .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    font: 400 13px/1 var(--font-ui);
+  }
+  .offcut .kicker {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .offcut .when {
+    font-size: 15px;
+  }
+  .offcut h3 {
+    margin: 14px 0 0;
+    font: 400 clamp(1.5rem, 2.3vw, 2rem) / 1.05 var(--font-display);
+  }
+  .offcut[data-kind='study'] h3 {
+    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  }
+  .offcut .where {
+    margin: 6px 0 0;
+    font-size: 16px;
+    line-height: 1.35;
+    color: color-mix(in oklab, var(--sheet-ink) 76%, var(--sheet));
+  }
+  .offcut-mark {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 26px;
+    height: 26px;
+  }
+  .offcut-mark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* The current job: this year is not coloured in yet. */
+  .offcut-mark.now svg * {
+    fill: none;
+    stroke: var(--a1);
+    stroke-width: 6;
+  }
+
+  /* The pull tab: a strip tucked under the offcut, only its tongue shows until you pull it out. */
+  .pull {
+    position: absolute;
+    z-index: -1;
+    left: 24px;
+    right: 24px;
+    bottom: 0;
+    display: flex;
+    flex-direction: column-reverse; /* the button comes first in the DOM, the strip is drawn above it */
+    align-items: flex-start;
+    transform: translateY(22px);
+    transition: transform 200ms var(--ease-out);
+  }
+  .offcut.open .pull {
+    transform: translateY(100%);
+    transition-duration: 360ms;
+  }
+  .pull-body {
+    align-self: stretch;
+    padding: 14px 16px 12px;
+    background: var(--strip);
+    color: var(--sheet-ink);
+    font: 400 15px/1.45 var(--font-ui);
+  }
+  .pull-body > p {
+    display: inline;
+  }
+  /* Closed, the strip is behind the paper: out of the reading order and the tab order too. */
+  .offcut:not(.open, [data-pulling]) .pull-body {
+    visibility: hidden;
+    transition: visibility 0s linear 360ms;
+  }
+  .pull-body .draft {
+    margin: 0 0 0 8px;
+    padding: 2px 5px;
+    font-size: 11px;
+    vertical-align: 1px;
+  }
+  .pull-tab {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 22px;
+    margin-left: 12px;
+    padding: 0;
+    border-radius: 0 0 6px 6px;
+    background: var(--strip);
+    color: var(--sheet-ink);
+    font: 400 14px/1 var(--font-ui);
+    cursor: grab;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 120ms var(--ease-out);
+  }
+  .pull-tab:active {
+    transform: scale(0.94);
+  }
+  .pull-tab i {
+    font-style: normal;
+    opacity: 0.65;
+    transition:
+      rotate 240ms var(--ease-out),
+      translate 200ms var(--ease-out),
+      opacity 150ms ease;
+  }
+  .offcut.open .pull-tab i {
+    rotate: 180deg;
+    opacity: 1;
+  }
+  /* Hovering anywhere on a closed offcut gives the tongue a little tug: it peeks out and bounces, then waits. */
+  @media (hover: hover) and (pointer: fine) {
+    .offcut:hover {
+      translate: var(--shift, 0px) -2px;
+    }
+    .offcut:not(.open):hover .pull {
+      transform: translateY(30px);
+      transition: transform 280ms var(--ease-paper);
+    }
+    .offcut:not(.open):hover .pull-tab i {
+      translate: 0 2px;
+      opacity: 1;
+      transition:
+        rotate 240ms var(--ease-out),
+        translate 280ms var(--ease-paper),
+        opacity 150ms ease;
+    }
+  }
+  .tape {
+    position: absolute;
+    z-index: 1;
+    width: var(--tl, 86px);
+    height: 28px;
+    translate: -50% -50%;
+    rotate: var(--ta, -40deg);
+    background: var(--a1);
+    opacity: 0.88;
+    clip-path: polygon(2% 0, 98% 0, 100% 18%, 97% 36%, 100% 54%, 97% 72%, 100% 90%, 98% 100%, 2% 100%, 0 82%, 3% 64%, 0 46%, 3% 28%, 0 10%);
+  }
+  .tape.t1 {
+    left: 8px;
+    top: 8px;
+  }
+  .tape.t2 {
+    left: calc(100% - 8px);
+    top: calc(100% - 8px);
+  }
+  .offcut[data-kind='study'] .tape {
+    background:
+      repeating-linear-gradient(-45deg, var(--a1) 0 3px, transparent 3px 7px),
+      color-mix(in oklab, var(--a1) 24%, var(--paper));
+  }
+  :root:not([data-scheme='dark']) .tape {
+    mix-blend-mode: multiply;
+  }
+
+  @media (max-width: 899px) {
+    .path {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-template-areas: 'head' 'list' 'story';
+    }
+    .path-head {
+      margin-bottom: 40px;
+    }
+    .path-now {
+      max-width: none;
+    }
+    .offcut {
+      --max: 10px;
+    }
+  }
+  @media (max-width: 520px) {
+    .offcut[data-kind='study'] {
+      --w: 94%;
+    }
+    .offcut .paper {
+      padding: 22px 46px 22px 34px;
+    }
+    .tape {
+      height: 24px;
+    }
+  }
+
+  /* Reduced motion keeps the opacity and drops the movement: the tongue stays put and only the arrow brightens. */
+  @media (prefers-reduced-motion: reduce) {
+    .offcut,
+    .pull,
+    .pull-tab {
+      transition: none !important;
+    }
+    .offcut:not(.open):hover .pull {
+      transform: translateY(22px);
+    }
+    .offcut:not(.open):hover .pull-tab i {
+      translate: none;
+    }
+    .pull-tab i {
+      transition: opacity 150ms ease !important;
+    }
+    .pull-tab:active {
+      transform: none;
+    }
+  }
+}
