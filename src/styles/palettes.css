@@ -1,0 +1,21 @@
+/* Phase 0: written once from the mockup palettes (Arduino with the D7 fix). From phase 1 the build generates it from palettes.json. */
+[data-palette="platti"] { --bg: #F093B5; --on: #1F1C1A; --a1: #265649; --a2: var(--paper); --mark: #265649; }
+[data-scheme="dark"][data-palette="platti"] { --bg: color-mix(in oklab, #F093B5 34%, #141210); --on: #EDE6D6; --a1: #F093B5; --a2: var(--paper); --mark: #F093B5; --sheet: color-mix(in oklab, var(--bg) 50%, #1E1B18); }
+[data-palette="lettering"] { --bg: #96D4EC; --on: #1F1C1A; --a1: #E4442D; --a2: #25456A; --mark: #25456A; }
+[data-scheme="dark"][data-palette="lettering"] { --bg: color-mix(in oklab, #96D4EC 34%, #141210); --on: #EDE6D6; --a1: #96D4EC; --a2: var(--paper); --mark: #96D4EC; --sheet: color-mix(in oklab, var(--bg) 50%, #1E1B18); }
+[data-palette="verde"] { --bg: #2B6A56; --on: #FBFAF7; --a1: #F093B5; --a2: var(--paper); --mark: #FBFAF7; }
+[data-scheme="dark"][data-palette="verde"] { --sheet: color-mix(in oklab, var(--bg) 50%, #1E1B18); }
+[data-palette="arancio"] { --bg: #E1A164; --on: #1F1C1A; --a1: #25456A; --a2: var(--paper); --mark: #25456A; }
+[data-scheme="dark"][data-palette="arancio"] { --bg: color-mix(in oklab, #E1A164 34%, #141210); --on: #EDE6D6; --a1: #E1A164; --a2: var(--paper); --mark: #E1A164; --sheet: color-mix(in oklab, var(--bg) 50%, #1E1B18); }
+[data-palette="kraft"] { --bg: #C58A5B; --on: #1F1C1A; --a1: #4E2A5A; --a2: var(--paper); --mark: #1F1C1A; }
+[data-scheme="dark"][data-palette="kraft"] { --bg: color-mix(in oklab, #C58A5B 34%, #141210); --on: #EDE6D6; --a1: #C58A5B; --a2: var(--paper); --mark: #C58A5B; --sheet: color-mix(in oklab, var(--bg) 50%, #1E1B18); }
+[data-palette="vetrina"] { --bg: #552C69; --on: #FBFAF7; --a1: #DBC600; --a2: var(--paper); --mark: #DBC600; }
+[data-scheme="dark"][data-palette="vetrina"] { --sheet: color-mix(in oklab, var(--bg) 50%, #1E1B18); }
+[data-palette="notte"] { --bg: #141210; --on: #EDE6D6; --a1: #96D4EC; --a2: #E1A164; --mark: #96D4EC; }
+[data-scheme="dark"][data-palette="notte"] { --sheet: #2D2A27; }
+[data-palette="limoni"] { --bg: #EEE392; --on: #1F1C1A; --a1: #6E5A00; --a2: #25456A; --mark: #6E5A00; }
+[data-scheme="dark"][data-palette="limoni"] { --bg: color-mix(in oklab, #EEE392 34%, #141210); --on: #EDE6D6; --a1: #EEE392; --a2: var(--paper); --mark: #EEE392; --sheet: color-mix(in oklab, var(--bg) 50%, #1E1B18); }
+[data-palette="arduino"] { --bg: #008184; --on: #FFFFFF; --a1: #F3C75F; --a2: var(--paper); --mark: #F7D060; }
+[data-scheme="dark"][data-palette="arduino"] { --sheet: color-mix(in oklab, var(--bg) 50%, #1E1B18); }
+[data-palette="fragola"] { --bg: #A62B2D; --on: #F2ECDB; --a1: #2E2C2C; --a2: #F2ECDB; --mark: #F2ECDB; }
+[data-scheme="dark"][data-palette="fragola"] { --bg: color-mix(in oklab, #A62B2D 34%, #141210); --on: #EDE6D6; --a1: #A62B2D; --a2: var(--paper); --mark: #EDE6D6; --sheet: #5A3430; }

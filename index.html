@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--head-->
+    <script>
+      // Before the first paint: follow the system scheme and deal this visit's palette.
+      // A project page already carries its own data-palette from the prerender, so it keeps it.
+      // Phase 0: the pools are copied from the mockup; from phase 1 the build writes them from palettes.json.
+      (function () {
+        var POOLS = {
+          light: ['platti', 'lettering', 'verde', 'arancio', 'kraft', 'vetrina', 'notte'],
+          dark: ['verde', 'vetrina', 'notte'],
+        };
+        var h = document.documentElement;
+        var scheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var pool = POOLS[scheme];
+        var name;
+        try {
+          name = sessionStorage.getItem('palette-' + scheme);
+          if (pool.indexOf(name) < 0) sessionStorage.setItem('palette-' + scheme, (name = pool[(Math.random() * pool.length) | 0]));
+        } catch (e) {
+          name = pool[0];
+        }
+        h.dataset.scheme = scheme;
+        h.dataset.session = name;
+        if (!h.dataset.palette) h.dataset.palette = name;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
