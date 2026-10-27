@@ -6,7 +6,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "node scripts/images.ts && node scripts/join.ts && vite",
+    "dev": "export SITE_ENV=staging && node scripts/images.ts && node scripts/join.ts && vite",
     "images": "node scripts/images.ts",
     "content": "node scripts/join.ts",
     "build": "node scripts/images.ts && node scripts/join.ts && tsc --noEmit && vite build && node scripts/prerender.ts",
