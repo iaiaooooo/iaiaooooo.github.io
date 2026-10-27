@@ -1,0 +1,16 @@
+/* Apfel Grotezk (Collletttivo), served from our own files as its licence asks. Each cut is its own family at weight 400. */
+@font-face {
+  font-family: 'Grotezk Satt';
+  src: url('/fonts/ApfelGrotezk-Satt.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Grotezk Mittel';
+  src: url('/fonts/ApfelGrotezk-Mittel.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Grotezk';
+  src: url('/fonts/ApfelGrotezk-Regular.woff2') format('woff2');
+  font-display: swap;
+}
