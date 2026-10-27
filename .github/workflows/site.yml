@@ -1,0 +1,64 @@
+# Check, build and publish the site. Every push builds (so the artifact is a private preview); only main of Ilaria's repo deploys.
+name: site
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }} # a deploy in progress is never cancelled
+
+env:
+  SITE_ENV: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }} # staging shows the drafts and adds noindex
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to comment the errors on the commit
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+
+      # First, so a mistake in the content is reported in a minute, before any image is encoded.
+      - id: validate
+        run: yarn validate
+
+      - name: Tell Ilaria what to fix
+        if: ${{ failure() && steps.validate.outcome == 'failure' && github.event_name == 'push' && hashFiles('node_modules/.cache/check-report.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/comments" -F body=@node_modules/.cache/check-report.md
+
+      # Only an added or changed picture (or the encoder) makes a new key: a text edit reuses the cache as it is.
+      - uses: actions/cache@v6
+        with:
+          path: .media
+          key: media-v1-${{ hashFiles('content/**', '!content/**/*.md', '!content/**/*.yaml', '!content/palettes.json', 'scripts/images.ts', 'scripts/lib/encode.ts', 'scripts/lib/emit.ts') }}
+          restore-keys: media-v1-
+
+      - run: yarn build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+          retention-days: 14
+
+  deploy:
+    needs: build
+    if: ${{ github.ref == 'refs/heads/main' && github.repository == 'iaiaooooo/iaiaooooo.github.io' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
