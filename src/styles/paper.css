@@ -296,7 +296,40 @@ body {
   -webkit-user-drag: none;
 }
 
-/* ---------- work cards ---------- */
+/* ---------- work: filter chips, shuffle, cards ---------- */
+.chip-btn {
+  font: inherit;
+  color: var(--on);
+  background: none;
+  border: 2px solid currentColor;
+  padding: 9px 14px;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.chip-btn[aria-pressed='true'] {
+  background: var(--on);
+  color: var(--bg);
+}
+.shuffle {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0 0 6px;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+.chip-btn:active,
+.shuffle:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
+}
+.card.lifting {
+  z-index: 10;
+}
 .card a {
   display: block;
   text-decoration: none;
@@ -337,6 +370,15 @@ body {
 .card a:active .card-tilt {
   transform: translateY(-6px) rotate(0deg) scale(0.985);
   transition-duration: 100ms;
+}
+/* Picked up: it leans with the drag and casts a deeper shadow; let go, it springs back (lib/drag.ts liftable). */
+.card a.lifted {
+  cursor: grabbing;
+}
+.card a.lifted .card-tilt {
+  transform: rotate(calc(var(--tilt, 0deg) + var(--lean, 0deg))) scale(1.04);
+  transition: transform 160ms var(--ease-out);
+  filter: drop-shadow(0 18px 16px rgb(0 0 0 / 0.22));
 }
 
 /* ---------- the effects layer (confetti, cards, clams, notes) ---------- */
