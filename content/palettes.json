@@ -1,0 +1,14 @@
+{
+  "palettes": [
+    {"name":"platti","bg":"#F093B5","on":"#1F1C1A","a1":"#265649","mark":"#265649","pool":true},
+    {"name":"lettering","bg":"#96D4EC","on":"#1F1C1A","a1":"#E4442D","a2":"#25456A","mark":"#25456A","pool":true},
+    {"name":"verde","bg":"#2B6A56","on":"#FBFAF7","a1":"#F093B5","mark":"#FBFAF7","pool":true,"dark":true},
+    {"name":"arancio","bg":"#E1A164","on":"#1F1C1A","a1":"#25456A","mark":"#25456A","pool":true},
+    {"name":"kraft","bg":"#C58A5B","on":"#1F1C1A","a1":"#4E2A5A","mark":"#1F1C1A","pool":true},
+    {"name":"vetrina","bg":"#552C69","on":"#FBFAF7","a1":"#DBC600","mark":"#DBC600","pool":true,"dark":true},
+    {"name":"notte","bg":"#141210","on":"#EDE6D6","a1":"#96D4EC","a2":"#E1A164","mark":"#96D4EC","pool":true,"dark":true,"eve":{"sheet":"#2D2A27"}},
+    {"name":"limoni","bg":"#EEE392","on":"#1F1C1A","a1":"#6E5A00","a2":"#25456A","mark":"#6E5A00"},
+    {"name":"arduino","bg":"#008184","on":"#FFFFFF","a1":"#F3C75F","mark":"#F7D060","dark":true},
+    {"name":"fragola","bg":"#A62B2D","on":"#F2ECDB","a1":"#2E2C2C","a2":"#F2ECDB","mark":"#F2ECDB","eve":{"sheet":"#5A3430","mark":"#EDE6D6"}}
+  ]
+}

@@ -1,0 +1,58 @@
+# Il percorso "How I got here": una riga per ogni esperienza. L'ordine lo calcola il sito (dal più recente).
+# kind: work (lavoro) oppure study (studio).
+# from / to: anno di inizio e di fine. Se "to" manca, è l'esperienza in corso ("Now"): al massimo un lavoro così.
+# when: (facoltativo) per scrivere a mano le date, per esempio "May 2023 – Present".
+# title, where: titolo e luogo. project: (facoltativo) il nome della cartella di un progetto: "where" diventa un link.
+# more: il testo che esce dalla linguetta. see: (facoltativo) un link dopo il testo, con project: oppure url:.
+# draft: true = esperienza da controllare: sul sito pubblicato resta la riga ma senza linguetta.
+# Se un testo contiene i due punti ":" va scritto tra virgolette.
+
+items:
+  - kind: work
+    from: 2026
+    title: Marketing specialist
+    where: Visual team, Arduino, a Qualcomm company
+    more: Visuals for Arduino’s campaigns, product launches and social channels.
+    draft: true
+
+  - kind: work
+    from: 2025
+    to: 2026
+    title: Designer and illustrator
+    where: Arduino
+    more: Illustrations and visual assets for products, kits and the brand.
+    draft: true
+
+  - kind: work
+    from: 2023
+    to: 2025
+    title: Junior designer
+    where: Arduino
+    more: Drew the characters and the oversized hands of the new Arduino illustration system.
+    see: { label: See the project, project: arduino-illustration-system }
+    draft: true
+
+  - kind: work
+    from: 2022
+    to: 2023
+    title: Internship
+    where: Arduino
+    more: A first year in the visual team, between layouts, icons and illustrations.
+    draft: true
+
+  - kind: study
+    from: 2022
+    to: 2022
+    title: Thesis
+    where: A new identity for Caffè Platti
+    project: caffe-platti
+    more: A rebranding and four seasonal packagings that turn food into board-game pieces.
+    draft: true
+
+  - kind: study
+    from: 2019
+    to: 2022
+    title: Graphic design
+    where: IED Torino
+    more: Three years of illustration, editorial and brand design, from collage to type.
+    draft: true

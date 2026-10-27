@@ -1,0 +1,38 @@
+# Le piccole scritte dell'interfaccia: menu, filtri, bottoni. Non servono quasi mai modifiche.
+# Dove c'è {n} il sito mette un numero. Non scrivere frecce (↗ ↓ →): le aggiunge il sito.
+
+navWork: Work
+navAbout: About
+navHi: Say hi
+
+filterAll: All
+filterHandmade: Handmade
+filterDigital: Digital
+shuffle: Shuffle the deck
+swatch: colours        # la parola sulla cartina dei colori
+
+now: "Now:"
+kindWork: Work
+kindStudy: Study
+
+copy: Copy
+copied: Copied!
+
+# La pagina di un progetto.
+back: Back to the table
+myPart: "My part:"
+with: with
+workTable: On the work table
+sheets: "{n} sheets"
+more: "+{n} more"
+fewer: Show fewer
+nextOnTable: Next on the table
+allWork: All work
+
+# I cartellini tratteggiati che si vedono solo nell'anteprima.
+draft: Bozza
+draftProject: "Bozza: testo da scrivere con Ilaria"
+
+# La pagina "non trovata" (404).
+notFound: Nothing on this table.
+notFoundTitle: Page not found
