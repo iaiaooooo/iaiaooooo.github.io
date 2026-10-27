@@ -20,11 +20,14 @@ export default function App() {
 
   return (
     <>
-      <SiteHeader current={route.page === 'project' ? 'work' : undefined} />
-      {homeSeen && <HomePage hidden={route.page !== 'home'} />}
-      {route.page === 'project' && <ProjectPage key={route.slug} project={bySlug[route.slug]} handoff={handoff} />}
-      {route.page === 'missing' && <NotFound />}
-      <SayHi />
+      {/* A real clip: tape, tilted sheets and entrances may hang past the screen edge but must never widen the page (body's own clip goes to the viewport). */}
+      <div className="overflow-x-clip">
+        <SiteHeader current={route.page === 'project' ? 'work' : undefined} />
+        {homeSeen && <HomePage hidden={route.page !== 'home'} />}
+        {route.page === 'project' && <ProjectPage key={route.slug} project={bySlug[route.slug]} handoff={handoff} />}
+        {route.page === 'missing' && <NotFound />}
+        <SayHi />
+      </div>
       <FxLayer />
     </>
   );
