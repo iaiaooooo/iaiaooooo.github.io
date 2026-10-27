@@ -1,0 +1,81 @@
+// The table: the title sheet and the hint, and around them prints and paper pieces dealt from the seed. Always a full
+// screen, so the work never peeks into the first view; a tall table gets more pieces. Dealt again on a real resize.
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { rectsIn } from '../components/Margins.tsx';
+import { ShapePiece } from '../components/ShapePiece.tsx';
+import { tableArt } from '../content.ts';
+import { useBoilPause } from '../hooks/useBoilPause.ts';
+import { deal, type PiecePlan } from '../lib/deal.ts';
+import { narrow, reduced } from '../lib/media.ts';
+import { seed } from '../lib/session.ts';
+import { dropIn } from '../lib/stopmotion.ts';
+import { PrintPiece } from './PrintPiece.tsx';
+import { SwatchFace } from './SwatchFace.tsx';
+import { TitleSheet } from './TitleSheet.tsx';
+
+type Deck = { n: number; plans: PiecePlan[]; enter: boolean };
+
+export function HeroTable() {
+  const table = useRef<HTMLElement>(null);
+  const [deck, setDeck] = useState<Deck>({ n: 0, plans: [], enter: false });
+  const [drawn, setDrawn] = useState(false);
+  useBoilPause(table);
+
+  // Measured once the fonts are in: the title sheet's height decides where the pieces may land.
+  const lay = (enter: boolean) => {
+    const el = table.current;
+    if (!el?.offsetHeight) return; // hidden behind a project page: keep the table as it is
+    const blocked = rectsIn(el, el.querySelectorAll('.title-sheet, .hint'), 16);
+    const plans = deal({ W: el.clientWidth, H: el.clientHeight, narrow: narrow(), blocked, seed: seed(), art: tableArt });
+    setDeck((d) => ({ n: d.n + 1, plans, enter }));
+  };
+
+  useEffect(() => {
+    let live = true;
+    document.fonts.ready.then(() => live && lay(true));
+    let w = innerWidth;
+    let t = 0;
+    const resize = () => {
+      clearTimeout(t);
+      t = window.setTimeout(() => {
+        if (Math.abs(innerWidth - w) < 40) return;
+        w = innerWidth;
+        lay(false);
+      }, 250);
+    };
+    addEventListener('resize', resize);
+    return () => {
+      live = false;
+      clearTimeout(t);
+      removeEventListener('resize', resize);
+    };
+  }, []);
+
+  // Dealt onto the table: the sheets and the pieces drop in, then the hand underlines the scroll invitation once.
+  useLayoutEffect(() => {
+    if (!deck.enter) return;
+    const el = table.current!;
+    const sheets = [...el.querySelectorAll<HTMLElement>('[data-enter]')];
+    const inners = [...el.querySelectorAll<HTMLElement>(':scope > .piece .inner')];
+    dropIn([...sheets, ...inners], [...sheets.map(() => 0), ...deck.plans.map((p) => p.tilt)], 0);
+    const t = setTimeout(() => setDrawn(true), reduced() ? 0 : 1400);
+    return () => clearTimeout(t);
+  }, [deck]);
+
+  return (
+    <section
+      id="top"
+      ref={table}
+      aria-labelledby="hello"
+      className="relative min-h-[940px] px-(--gutter) pt-[3vh] md:min-h-[max(660px,calc(100svh-76px))]"
+    >
+      <TitleSheet dealt={deck.n > 0} drawn={drawn} />
+      {deck.plans.map((p) => {
+        const key = `${deck.n}-${p.id}`;
+        if (p.kind === 'swatch') return <SwatchFace key={key} plan={p} />;
+        if (p.kind === 'print') return <PrintPiece key={key} plan={p} slug={p.slug} image={p.image} />;
+        return <ShapePiece key={key} plan={p} />;
+      })}
+    </section>
+  );
+}
