@@ -1,12 +1,13 @@
-// The site: header, the home page (kept mounted once shown, like the mockup), then the project page or the 404.
+// The site: header, the home page (kept mounted once shown, like the mockup), then the project page or the 404, the footer, the effects layer.
 import { useLayoutEffect, useState } from 'react';
 import { bySlug } from './content.ts';
 import { parse, startRouter, type Route } from './lib/router.ts';
+import { FxLayer } from './components/FxLayer.tsx';
 import { SiteHeader } from './components/SiteHeader.tsx';
+import { SayHi } from './footer/SayHi.tsx';
 import { HomePage } from './home/HomePage.tsx';
-import { ProjectPage } from './project/ProjectPage.tsx';
 import { NotFound } from './NotFound.tsx';
-import { DebugBadge } from './DebugBadge.tsx';
+import { ProjectPage } from './project/ProjectPage.tsx';
 
 type Nav = { route: Route; handoff?: string };
 
@@ -19,11 +20,12 @@ export default function App() {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader current={route.page === 'project' ? 'work' : undefined} />
       {homeSeen && <HomePage hidden={route.page !== 'home'} />}
       {route.page === 'project' && <ProjectPage key={route.slug} project={bySlug[route.slug]} handoff={handoff} />}
       {route.page === 'missing' && <NotFound />}
-      <DebugBadge />
+      <SayHi />
+      <FxLayer />
     </>
   );
 }

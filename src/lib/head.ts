@@ -1,26 +1,31 @@
 // Title, description and social preview of each page: the prerender writes all the tags, the router sets the title.
-import { bySlug, site, type ImageRef } from '../content.ts';
-import { COVER_SIZES, imgUrl, srcset } from './media.ts';
+import { bySlug, labels, site, type ImageRef, type Para } from '../content.ts';
+import { COVER_SIZES, shareUrl, srcset } from './media.ts';
 import type { Route } from './router.ts';
 
 type Head = { title: string; description: string; path: string; image: string; cover?: ImageRef; noindex?: boolean };
 
+const plain = (p: Para): string => p.map((n) => (n.t === 'text' ? n.v : plain(n.c))).join('');
+// A hotlinked draft image is already an absolute URL.
+const share = (im: ImageRef) => im.url ?? site.meta.url + shareUrl(im);
+
 export function headFor(r: Route): Head {
   if (r.page === 'project') {
     const p = bySlug[r.slug];
-    const description = p.lede ?? p.text[0];
-    return { title: `${p.title} — ${site.name}`, description, path: `/work/${p.slug}/`, image: imgUrl(p.cover), cover: p.cover };
+    return { title: `${p.title} — ${site.name}`, description: plain(p.lede), path: `/work/${p.slug}/`, image: share(p.cover), cover: p.cover };
   }
+  const { title, description, share: img } = site.meta;
   if (r.page === 'missing') {
-    return { title: `Page not found — ${site.name}`, description: site.description, path: '/', image: site.image, noindex: true };
+    return { title: `${labels.notFoundTitle} — ${site.name}`, description, path: '/', image: share(img), noindex: true };
   }
-  return { title: site.title, description: site.description, path: '/', image: site.image };
+  return { title, description, path: '/', image: share(img) };
 }
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export function headTags(h: Head) {
-  const url = site.url + h.path;
+  const url = site.meta.url + h.path;
+  const c = h.cover;
   return [
     `<title>${esc(h.title)}</title>`,
     `<meta name="description" content="${esc(h.description)}">`,
@@ -29,10 +34,9 @@ export function headTags(h: Head) {
     `<meta property="og:title" content="${esc(h.title)}">`,
     `<meta property="og:description" content="${esc(h.description)}">`,
     `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${site.url + h.image}">`,
+    `<meta property="og:image" content="${esc(h.image)}">`,
     '<meta name="twitter:card" content="summary_large_image">',
-    h.cover &&
-      `<link rel="preload" as="image" imagesrcset="${srcset(h.cover)}" imagesizes="${COVER_SIZES}" fetchpriority="high">`,
+    c && !c.url && `<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset(c)}" imagesizes="${COVER_SIZES}" fetchpriority="high">`,
   ]
     .filter(Boolean)
     .join('\n    ');
