@@ -10,7 +10,7 @@
     "validate": "node scripts/check.ts",
     "images": "node scripts/images.ts",
     "content": "node scripts/join.ts",
-    "build": "node scripts/check.ts && node scripts/images.ts && node scripts/join.ts && tsc --noEmit && vite build && node scripts/prerender.ts",
+    "build": "node scripts/check.ts && node scripts/images.ts && node scripts/join.ts && tsc --noEmit && vite build && node scripts/prerender.ts && node scripts/leak-check.ts",
     "test": "node --test 'scripts/**/*.test.ts' 'src/**/*.test.ts'",
     "preview": "vite preview --host"
   },

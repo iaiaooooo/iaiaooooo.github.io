@@ -125,6 +125,8 @@ export function message(p: Problem): string[] {
       return [a.kind === 'title' ? 'Questa riga comincia con # ma il sito non fa i titoli: si vedrebbe il simbolo #.' : a.kind === 'list' ? 'Il sito non fa gli elenchi: si vedrebbe il simbolo iniziale.' : a.kind === 'image' ? 'Il sito non mostra immagini dentro il testo: usa i campi finished e process.' : 'Il sito non usa HTML: si vedrebbero i simboli < >.', 'Scrivi solo testo: i paragrafi si separano con una riga vuota.'];
     case 'placeholder':
       return [`Sembra un testo provvisorio: ${q(a.text)}.`, p.level === 'error' ? 'Va sostituito prima di pubblicare.' : 'Il sito si pubblica lo stesso, ma controllalo.'];
+    case 'leak.found':
+      return [`Nel sito pubblicato c'è ${a.kind === 'indirizzo' ? 'l\'indirizzo' : a.kind === 'testo' ? 'un testo' : a.kind === 'immagine' ? 'un\'immagine' : 'un link'} di una bozza: ${q(a.what)}.`, `Viene dal progetto o dall'esperienza ${q(a.title)}, che è ancora una bozza e non deve comparire.`, 'La pubblicazione è stata fermata. Scrivi a Luca.'];
     default:
       return mediaMessage(p) ?? [`Problema ${p.key}: ${JSON.stringify(p.args)}`, 'Scrivi a Luca.'];
   }
