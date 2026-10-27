@@ -1,4 +1,4 @@
-/* Tokens and Tailwind. The paper material lives in paper.css, the page transition in motion.css. */
+/* Tokens and Tailwind. The paper material lives in paper.css; the page transition, the boil and reduced motion in motion.css. */
 @import 'tailwindcss';
 @import '../generated/palettes.css';
 @import './paper.css' layer(components); /* utilities in the JSX can still override the material */

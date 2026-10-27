@@ -59,7 +59,7 @@ export function WorkSection() {
     const leaving = cards.filter((c) => !c.hidden && !match(c));
     const entering = cards.filter((c) => c.hidden && match(c));
     const out = leaving.map(
-      (c) => c.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 150, easing: 'ease-out', fill: 'forwards' }).finished
+      (c) => c.animate([{ opacity: 1 }, { opacity: 0, transform: reduced() ? 'none' : 'scale(.96)' }], { duration: 150, easing: 'ease-out', fill: 'forwards' }).finished
     );
     Promise.allSettled(out).then(() => {
       if (id !== run.current) return; // a newer click took over
