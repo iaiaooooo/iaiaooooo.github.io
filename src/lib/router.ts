@@ -19,6 +19,7 @@ let commit: Commit;
 let shown: Route = { page: 'missing' };
 let homeScroll = 0;
 let cameFromHome = false;
+let restored = false; // the last render put home back where it was left (back/forward)
 
 const same = (a: Route, b: Route) => a.page === b.page && (a.page !== 'project' || a.slug === (b as typeof a).slug);
 const cover = () => document.querySelector<HTMLElement>('.project-cover .img');
@@ -53,6 +54,7 @@ function render(handoff: string | undefined, restore: boolean) {
   const next = parse(location.pathname);
   if (shown.page === 'home' && next.page !== 'home') homeScroll = scrollY;
   cameFromHome = shown.page === 'home';
+  restored = restore;
   setPalette(next);
   flushSync(() => commit(next, handoff));
   if (next.page !== 'home') scrollTo(0, 0);
@@ -65,14 +67,25 @@ function render(handoff: string | undefined, restore: boolean) {
 
 let waiting = false;
 
+// Focus lands where the user can see it: the card we came back from, the heading of the section an anchor points to, else the page's h1.
+function focusPage(prev: Route) {
+  let el: HTMLElement | null = null;
+  if (shown.page === 'home') {
+    const target = hashTarget(location.hash);
+    if (restored && prev.page === 'project') el = document.querySelector<HTMLElement>(`#cards [data-slug="${prev.slug}"]:not([hidden]) a`);
+    else if (target) el = target.matches('h1, h2') ? target : (target.querySelector<HTMLElement>('h1, h2') ?? target);
+  }
+  el ??= document.querySelector<HTMLElement>('main:not([hidden]) h1');
+  if (el && !el.hasAttribute('tabindex') && el.tabIndex < 0) el.tabIndex = -1; // a heading takes focus without joining the tab order
+  el?.focus({ preventScroll: true });
+}
+
 // `wait` is the cover decoding (print or project to another project): the transition starts when it is ready.
 function navigate(update: () => void, from: HTMLElement | null, wait?: Promise<unknown>) {
   const run = () => {
     const prev = shown;
     const target = () => (shown.page !== 'home' ? cover() : prev.page === 'project' ? card(prev.slug) : null);
-    transition(update, from, target).then(() => {
-      document.querySelector<HTMLElement>('main:not([hidden]) h1')?.focus({ preventScroll: true });
-    });
+    transition(update, from, target).then(() => focusPage(prev));
   };
   if (!wait) return run();
   waiting = true;
