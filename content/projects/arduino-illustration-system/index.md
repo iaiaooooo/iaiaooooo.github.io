@@ -4,11 +4,12 @@ kind: Illustration system
 tech: [digital]
 palette: arduino
 order: 10
+year: "2024"
+context: Arduino
 credits:
   - "Art direction: Fabrizio Garda"
   - "Illustration: me"
   - "Original puppets: Giorgio Olivero & Vanessa Poli"
-  - "2024 · Arduino"
 link: { label: See the full project on Behance, url: "https://www.behance.net/gallery/200744531/Arduino-Illustration-System" }
 boards: true
 draft: true

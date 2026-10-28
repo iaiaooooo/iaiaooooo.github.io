@@ -4,7 +4,7 @@ kind: Object & window display
 tech: [handmade]
 palette: vetrina
 order: 70
-credits: "2021"
+year: "2021"
 processTitle: Window variants
 draft: false
 cover: { file: chess.jpg, hero: true }

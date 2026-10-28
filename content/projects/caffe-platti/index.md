@@ -4,7 +4,7 @@ kind: Rebranding & packaging
 tech: [handmade, digital]
 palette: platti
 order: 20
-credits: "2022"
+year: "2022"
 boards: true
 draft: false
 cover: caffeplatti8.png

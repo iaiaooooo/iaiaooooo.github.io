@@ -3,7 +3,7 @@ title: Ciapaciuc
 kind: Stickers
 tech: [digital]
 order: 75
-credits: "2022"
+year: "2022"
 draft: true
 ---
 ## A collection of stickers born from words.
