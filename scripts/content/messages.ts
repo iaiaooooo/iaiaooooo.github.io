@@ -118,7 +118,7 @@ export function message(p: Problem): string[] {
     case 'text.missing':
       return ['Il progetto non ha nessun testo.', 'Scrivi almeno un paragrafo sotto la seconda riga di ---.'];
     case 'credits.year':
-      return [`${q(a.text)} comincia con un anno: l'anno non va sul post-it piccolo.`, 'Scrivilo nel campo  year: "2022"  : compare nella riga sopra il titolo, accanto al tipo di lavoro.', ...(/^\d{4}$/.test(String(a.text)) ? [] : ['Il resto della riga, per chi o dove, va nel campo  context:'])];
+      return [`${q(a.text)} comincia con un anno: l'anno non va sul cartellino dei credits.`, 'Scrivilo nel campo  year: "2022"  : compare nella riga sopra il titolo, accanto al tipo di lavoro.', ...(/^\d{4}$/.test(String(a.text)) ? [] : ['Il resto della riga, per chi o dove, va nel campo  context:'])];
     case 'check.long':
       return [`Questa lista di spunte ha ${a.count} righe: su un post-it ne stanno bene al massimo 5.`, 'Si pubblica lo stesso, ma prova ad accorciarla o a dividerla tra due note.'];
     case 'notes.unpaired':

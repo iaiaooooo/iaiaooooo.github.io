@@ -40,14 +40,15 @@ test('production: draft images are not listed, staging lists them', () => {
 test('a text without titles is one note; "## title" starts a post-it; lines, lists and checklists keep their shape', () => {
   assert.deepEqual(make().content.projects[0].notes.map((n) => [n.title, n.blocks.map((b) => b.t)]), [[undefined, ['p', 'p']]]);
   const body = 'Opening, line one.\nLine two.\n\n## The box\nFour editions.\n- **Spring:** pastries\n- Summer\n\n- [x] observe\n- [ ] simplify\n';
-  const p = make({ 'projects/menu/index.md': '---\ntitle: M\nkind: K\ntech: [digital]\ndraft: false\ncover: cover.png\ncredits: "2022"\n---\n' + body }).content.projects[0];
+  const p = make({ 'projects/menu/index.md': '---\ntitle: M\nkind: K\ntech: [digital]\ndraft: false\ncover: cover.png\ncredits: ["Art direction: Someone", "[A studio](https://e.org)"]\n---\n' + body }).content.projects[0];
   assert.deepEqual(p.notes.map((n) => n.title), [undefined, 'The box']);
   assert.deepEqual(p.notes[0].blocks, [{ t: 'p', lines: [[{ t: 'text', v: 'Opening, line one.' }], [{ t: 'text', v: 'Line two.' }]] }]);
   const [para, list, check] = p.notes[1].blocks;
   assert.equal(para.t, 'p');
   assert.deepEqual(list.t === 'list' && list.items[0][0], { t: 'strong', c: [{ t: 'text', v: 'Spring:' }] });
   assert.deepEqual(check.t === 'check' && check.items.map((i) => i.done), [true, false]);
-  assert.deepEqual(p.credits, [[{ t: 'text', v: '2022' }]]);
+  assert.deepEqual(p.credits[0], { role: 'Art direction', name: [{ t: 'text', v: 'Someone' }] });
+  assert.equal(p.credits[1].role, undefined); // the colon of https: is not a role
 });
 
 test('alt falls back to the caption, then to "<title>, image N of M"; the cover says what it is', () => {

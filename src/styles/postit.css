@@ -32,7 +32,7 @@
     stroke: var(--ink);
   }
 
-  /* Beside the cover: the checklist under the sheet, the credits under the text. */
+  /* Beside the cover: the checklist under the sheet. */
   .pj-notes > .ticks {
     width: min(72%, 250px);
     aspect-ratio: 1;
@@ -40,18 +40,6 @@
   }
   .pj-notes > .note {
     max-width: 400px;
-  }
-  .pj-notes > .credits {
-    width: fit-content;
-    min-width: 104px;
-    aspect-ratio: 1; /* a small square pad even for just a year */
-    max-width: min(72%, 240px);
-    margin: -14px auto 0 8%;
-    padding: 14px 16px 16px;
-    font-size: 0.95rem;
-  }
-  .credits p + p {
-    margin-top: 0.3em;
   }
 
   /* The lines she wrote stay lines. A titled note grows into a tall pad when its text is long. */

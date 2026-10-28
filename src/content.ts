@@ -41,7 +41,7 @@ export type Project = {
   role?: string;
   with?: string;
   notes: Note[];
-  credits: Para[]; // the small post-it: who, for whom, when (one entry per line)
+  credits: { role?: string; name: Para }[]; // the label under the cover, one entry per line: "Art direction: Fabrizio Garda"
   link?: { label: string; href: string };
   cover: ImageRef;
   finished: ImageRef[];

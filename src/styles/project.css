@@ -70,6 +70,40 @@
     font: 400 14px/1.2 var(--font-ui);
     rotate: -1.5deg;
   }
+  /* The credits: the label beside a work in a museum, on the same paper as the mat. */
+  .credits-label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 5px 14px;
+    width: fit-content;
+    max-width: min(100%, 440px);
+    margin: 16px 0 0 8px;
+    padding: 11px 15px 12px;
+    list-style: none;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 14px/1.3 var(--font-ui);
+    rotate: -1.2deg;
+    filter: drop-shadow(0 2px 1.5px rgb(0 0 0 / 0.16));
+  }
+  .credits-label li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+  .credits-label .role {
+    padding-top: 2px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+  .credits-label .name:only-child {
+    grid-column: 1 / -1;
+  }
+  .credits-label .mk path {
+    stroke: var(--ink);
+  }
   /* She composed these boards herself: no second frame. */
   .boards .mat {
     background: none;

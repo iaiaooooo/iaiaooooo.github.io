@@ -1,8 +1,7 @@
-// Beside the cover: the opening text on a sheet with its checklist on a post-it, or the first titled post-it;
-// then the small post-it with the credits. The optional link (Behance) and the draft badge go with the text.
+// Beside the cover: the opening text on a sheet with its checklist on a post-it, or the first titled post-it.
+// The optional link (Behance) and the draft badge go with the text.
 import { Draft } from '../components/Draft.tsx';
 import { MarkerLink } from '../components/MarkerLink.tsx';
-import { Inlines } from '../components/Prose.tsx';
 import { PostIt } from '../components/PostIt.tsx';
 import { labels, type Block, type Note, type Project } from '../content.ts';
 import { Blocks, NotePostIt } from './Notes.tsx';
@@ -34,15 +33,6 @@ export function Opening({ project: p, first, lede, checks }: Props) {
       {checks.length > 0 && (
         <PostIt id={`${p.slug}-checks`} className="ticks">
           <Blocks id={`${p.slug}-checks`} blocks={checks} />
-        </PostIt>
-      )}
-      {p.credits.length > 0 && (
-        <PostIt id={`${p.slug}-credits`} className="credits">
-          {p.credits.map((c, i) => (
-            <p key={i}>
-              <Inlines c={c} />
-            </p>
-          ))}
         </PostIt>
       )}
     </div>

@@ -38,6 +38,11 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
     return /^https:\/\//.test(href) ? { href, external: true } : undefined;
   };
   const para = (text: string): Para => inline(text.replace(/ →/g, '\u00a0→'), resolve); // an arrow stays on the line of the word before it
+  // "Role: Name" -> both parts; a line without a role (or a link's https:) stays whole
+  const credit = (line: string) => {
+    const m = /^([^:[\]()]+):\s+(.+)$/.exec(line);
+    return m ? { role: m[1].trim(), name: para(m[2]) } : { name: para(line) };
+  };
 
   const image = (key: string, i: Image | undefined, alt: string, extra: Partial<ImageRef> = {}): ImageRef => {
     const m = manifest[key];
@@ -67,7 +72,7 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
       slug: p.slug, title: f.title, kind: f.kind, tech: f.tech, palette: f.palette ?? site.defaultPalette,
       ...(f.year ? { year: f.year } : {}), ...(f.context ? { context: f.context } : {}), ...(f.role ? { role: f.role } : {}), ...(f.with ? { with: f.with } : {}),
       notes: p.notes.map((n) => ({ ...(n.title ? { title: n.title.text } : {}), blocks: n.blocks.map(block) })),
-      credits: (f.credits ?? []).map(para),
+      credits: (f.credits ?? []).map(credit),
       ...(f.link ? { link: { label: f.link.label, href: f.link.url } } : {}),
       cover: make(cover, aria.coverAlt(f.title, f.kind)), finished: finished.map(next), process: p.process.map(next),
       ...(f.processTitle ? { processTitle: f.processTitle } : {}), boards: !!f.boards, draft: f.draft,
