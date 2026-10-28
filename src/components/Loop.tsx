@@ -1,4 +1,4 @@
-// A muted loop (the umbrella) on desktop; on touch, reduced motion or data saving, its poster. Paused when off-screen.
+// A muted loop (the umbrella); with reduced motion or data saving, its poster. Paused when off-screen.
 import { useEffect, useRef, useState } from 'react';
 import type { ImageRef } from '../content.ts';
 import { canLoop, imgUrl } from '../lib/media.ts';

@@ -6,8 +6,8 @@ export const narrow = () => innerWidth < NARROW;
 export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 export const saveData = () => (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
-// Loops play only where nobody asked for less: a mouse, no reduced motion, no data saving (D8).
-export const canLoop = () => fine() && !reduced() && !saveData();
+// Loops play only where nobody asked for less: no reduced motion, no data saving. Phones too: the umbrella is an animation.
+export const canLoop = () => !reduced() && !saveData();
 
 export const CARD_SIZES = '(max-width: 899px) 92vw, 30vw';
 export const COVER_SIZES = '(max-width: 899px) 92vw, 56vw';

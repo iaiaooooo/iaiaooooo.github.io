@@ -56,6 +56,7 @@
     margin: 0;
   }
   .plate img,
+  .plate video,
   .wt-sheets img {
     width: 100%;
     -webkit-user-drag: none;
