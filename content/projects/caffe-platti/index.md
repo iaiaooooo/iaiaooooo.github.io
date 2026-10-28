@@ -4,22 +4,46 @@ kind: Rebranding & packaging
 tech: [handmade, digital]
 palette: platti
 order: 20
-year: "2022"
-context: Thesis, IED Torino
-role: identity, packaging, illustration
+credits: "2022"
 boards: true
 draft: false
 cover: caffeplatti8.png
 finished:
-  - { file: caffeplatti1.png }
   - { file: caffeplatti6.png }
   - { file: caffeplatti7.png }
+  - { file: caffeplatti1.png }
 process:
   - { file: caffeplatti3.png }
   - { file: caffeplatti2.png }
   - { file: caffeplatti4.png }
   - { file: caffeplatti5.png, hero: true }
 ---
-Caffè Platti is a historic café in Turin. Starting from their request for a rebranding for my thesis project, I developed a new visual identity and created four seasonal packaging designs that transform food into pieces for board games: sandwiches for Terni Lapilli, pastries for Alquerque, crackers for Tria and chocolates for Chess.
+## Renewing an institution
+Caffè Platti is a historic café in Turin, full of mirrors, sparkling lights and elaborate decorations. It asked for a new identity, and that request became my thesis project.
+My idea was to create a new tradition inside the café, bringing together two worlds that have always brought people together: cafés and board games.
 
-I also designed illustrated coasters and a concept for the shop windows, drawing inspiration from the elegance of the café and playing with the contrast between tradition and simple geometries.
+## The box is the board, the food is the pieces.
+Four limited editions, one for each season. Each box works as a game board, and the food inside becomes the pieces.
+- **Spring:** Alquerque with pastries
+- **Summer:** Terni Lapilli with sandwiches
+- **Autumn:** Tria with savoury snacks
+- **Winter:** Chess with chocolates
+Finally, you can really “eat” your opponent’s pieces.
+
+## Synthesis first.
+I studied the shapes of the four game boards and reduced them to simple geometry.
+Overlaps, transparencies and rotations of these basic shapes became the language of the whole project, including the “Caffè Platti” lettering, built from the elements of each game.
+
+- [x] observe
+- [x] simplify
+- [x] simplify again
+- [x] build with geometry
+
+## Contrast as a way to look
+Simple geometry in a place full of decoration: the difference makes the café’s beauty stand out even more.
+The colours come from the café’s historic sign: pink for spring, red for summer, green for autumn and gold for winter.
+
+## Beyond the boxes
+A general packaging, which combines the shapes of all four games, for the products outside the seasonal edition.
+Coasters made by overlapping the board shapes.
+And the windows on corso Vittorio Emanuele II and corso Re Umberto: interlocking plexiglass panels that play with reflections and transparency, and hold the café’s products on their shelves.

@@ -7,4 +7,10 @@ order: 100
 draft: false
 cover: { file: cezanne.jpeg, hero: true }
 ---
-A still life after Cézanne, worked with markers.
+A study of Cézanne’s paintings and technique.
+I reproduced some of his works to understand how he builds shapes, colour and volume, then reinterpreted them in my own way.
+Copying first, then letting go.
+
+- [x] look closely
+- [x] reproduce
+- [x] reinterpret

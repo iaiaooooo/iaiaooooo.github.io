@@ -4,10 +4,11 @@ kind: Illustration system
 tech: [digital]
 palette: arduino
 order: 10
-year: "2024"
-context: Arduino, visual design team
-role: illustration
-with: Fabrizio Garda (art direction)
+credits:
+  - "Art direction: Fabrizio Garda"
+  - "Illustration: me"
+  - "Original puppets: Giorgio Olivero & Vanessa Poli"
+  - "2024 · Arduino"
 link: { label: See the full project on Behance, url: "https://www.behance.net/gallery/200744531/Arduino-Illustration-System" }
 boards: true
 draft: true
@@ -20,8 +21,19 @@ process:
   - { file: "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/2a530a200744531.666857d1858cc.jpg", w: 1200, h: 1255 }
   - { file: "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/7df1ff200744531.6667fe793d304.jpg", w: 1200, h: 1370 }
 ---
-With the Arduino visual design team I expanded the brand’s illustration system. The original “living” electronic components, the puppets, now share the stage with oversized hands and a cast of characters for a community of millions of makers, teachers and students.
+Arduino’s visual world started with “puppets”: electronic components that come to life.
+As the brand grew, those little characters weren’t enough to tell every story.
+Instead of starting over, we expanded the existing system with new characters, colours and details, so it could grow without losing its personality.
 
-The characters have no faces, and every head has its own shape, so that anyone can see themselves in them. For the Pro line we zoomed out once more: the boards become floating platforms that carry factories, cargo and production lines.
+## Who is it for?
+A global community of millions of people who use Arduino for work, school, hobbies or pure curiosity.
+So the characters have no faces and no gender. Each one has a differently shaped head, a way to represent different ways of thinking.
+Anyone can see themselves in them.
 
-The original puppets were designed by Giorgio Olivero and Vanessa Poli.
+## The trick: zooming out.
+From the puppets, to oversized hands that build, assemble and hold the products, and finally to full characters.
+For the Pro line, which is about industry and complex systems, we zoomed out once more: the boards become floating platforms that host factories, cargo and production lines.
+
+- [x] keep the puppets
+- [x] zoom out
+- [x] zoom out again

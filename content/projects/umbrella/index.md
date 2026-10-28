@@ -13,4 +13,10 @@ process:
   - { file: ombrellino2.png, hero: true }
   - { file: ombrellino3.png }
 ---
-A frame-by-frame animation drawn with crayons: a square becomes an octagon, the octagon becomes an umbrella.
+A hand-drawn animation: every frame is a different drawing.
+All done with pastels on paper, then scanned one sheet at a time and put together in sequence.
+Slow to make, quick to watch.
+
+- [x] draw · draw · draw (and draw again)
+- [x] scan every sheet
+- [x] press play

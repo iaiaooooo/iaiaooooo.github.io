@@ -11,4 +11,10 @@ finished:
   - { file: texturegelato.png }
   - { file: texturecostume.png }
 ---
-This project stems from an experiment with textures. Starting with a sheet cut into a simple shape like a triangle, I created three different illustrations, each with its own texture. Using collage, I wanted to explore how each texture can transform and interact with the shape, adding depth and character to each of them.
+One sheet of paper, cut into a simple shape: a triangle.
+From it, three illustrations, each with its own texture.
+I wanted to see how a texture can change the way we read a shape. The triangle stays the same, but each surface gives it a new character, and the three pieces start talking to each other.
+
+- [x] cut the shape
+- [x] gelato · costume · pizza
+- [x] let the texture do the talking
