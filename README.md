@@ -44,7 +44,7 @@ Il testo sta in `index.md`, sotto la seconda riga di `---`. Si scrive come un me
 
 Senza nessun `## `, il primo paragrafo va sul foglio accanto alla copertina e le spunte su un post-it attaccato sotto. Con i `## `, il primo post-it va accanto alla copertina e dal secondo in poi ognuno si attacca a un'immagine di `finished`, nell'ordine in cui le hai scritte. Per cambiare quale immagine va con quale post-it, cambia l'ordine delle righe in `finished`.
 
-Il post-it piccolo (con chi, per chi, quando) è il campo `credits:` in cima al file. Il modello spiega come si scrive.
+Il post-it piccolo (con chi e per chi hai lavorato) è il campo `credits:` in cima al file. Il modello spiega come si scrive. L'anno non va lì: scrivilo nel campo `year:`, che compare nella riga sopra il titolo, accanto al tipo di lavoro.
 
 ## Aggiungere un progetto
 

@@ -51,10 +51,11 @@ role: TODO identity, illustration
 # Con chi hai lavorato: compare come "· with ...". (facoltativo, togli il # per usarlo)
 # with: Nome Cognome (art direction)
 
-# Il post-it piccolo: con chi, per chi, quando. Una riga per voce; se una riga contiene ":", mettila tra virgolette. (facoltativo, togli i # per usarlo)
+# Il post-it piccolo: con chi e per chi hai lavorato. Una riga per voce; se una riga contiene ":", mettila tra virgolette.
+# L'anno qui no: va nel campo year, più sopra. (facoltativo, togli i # per usarlo)
 # credits:
 #   - "Art direction: Nome Cognome"
-#   - "2025"
+#   - "for Fondazione Nome"
 
 # Un link dopo la frase d'apertura, per esempio al progetto su Behance. (facoltativo, togli il # per usarlo)
 # link: { label: See the full project on Behance, url: "https://www.behance.net/gallery/..." }

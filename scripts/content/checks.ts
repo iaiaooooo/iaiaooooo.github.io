@@ -80,6 +80,8 @@ export function checkContent(l: Loaded): Problem[] {
     if (p.notes.some((n) => n.title) && (p.cover || p.finished.length) && alone > 0) {
       add('warn', file, p.doc, p.notes[pictures + 1].title?.line ?? 1, 'notes.unpaired', { count: alone, notes: p.notes.length, pictures });
     }
+    // the year is a fact of the page (the line above the title), not a credit
+    (f.credits ?? []).forEach((c, i) => /^\d{4}\b/.test(c) && add('warn', file, p.doc, p.doc.lineOf(['credits', i]) ?? p.doc.lineOf(['credits']) ?? 1, 'credits.year', { text: c }));
     if (f.link && !linkOk(f.link.url)) add('error', file, p.doc, ['link', 'url'], 'link.scheme', { field: 'link.url', href: f.link.url });
 
     const texts: [string, number | undefined, string | undefined][] = [
