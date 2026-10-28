@@ -9,9 +9,10 @@ boards: true
 draft: false
 cover: caffeplatti8.png
 finished:
+  - { file: pack.gif }
   - { file: caffeplatti6.png }
-  - { file: caffeplatti7.png }
   - { file: caffeplatti1.png }
+  - { file: caffeplatti7.png }
 process:
   - { file: caffeplatti3.png }
   - { file: caffeplatti2.png }
