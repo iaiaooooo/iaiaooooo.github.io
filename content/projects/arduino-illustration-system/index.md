@@ -8,7 +8,7 @@ year: "2024"
 context: Arduino
 credits:
   - "Art direction: Fabrizio Garda"
-  - "Illustration: me"
+  - "Illustration: Ilaria Bocca"
   - "Original puppets: Giorgio Olivero & Vanessa Poli"
 link: { label: See the full project on Behance, url: "https://www.behance.net/gallery/200744531/Arduino-Illustration-System" }
 boards: true

@@ -4,9 +4,9 @@ kind: Rebranding
 tech: [digital]
 order: 25
 credits:
-  - "Made together with Fabrizio Garda, Fabio Ferrero and Antonio Iorio"
-  - "A pro bono project by the Arduino Design Team, made outside working hours"
-  - "for Fondazione Natale Capellaro"
+  - "Team: Arduino Design Team, pro bono, outside working hours"
+  - "With: Fabrizio Garda, Fabio Ferrero, Antonio Iorio"
+  - "For: Fondazione Natale Capellaro"
 draft: true
 ---
 A new identity for the museum in Ivrea, which had just taken the name Museo Innovazione Olivetti.
