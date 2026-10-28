@@ -101,7 +101,8 @@ export function Offcut({ entry: e, i, open, onPull }: Props) {
           <button ref={tab} type="button" className="pull-tab" aria-expanded={open} aria-controls={body} aria-label={aria.moreAbout(e.title)} onClick={() => onPull(!open)}>
             <i aria-hidden="true">↓</i>
           </button>
-          <div id={body} className="pull-body">
+          {/* Closed, the strip waits behind the paper: inert keeps it out of the reading and tab order, but its edge still peeks out on a tug. */}
+          <div id={body} className="pull-body" inert={!open}>
             <Prose text={[e.more]} />
             {e.see && (
               <>

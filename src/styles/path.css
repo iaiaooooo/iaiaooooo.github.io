@@ -149,11 +149,6 @@
   .pull-body > p {
     display: inline;
   }
-  /* Closed, the strip is behind the paper: out of the reading order and the tab order too. */
-  .offcut:not(.open, [data-pulling]) .pull-body {
-    visibility: hidden;
-    transition: visibility 0s linear 360ms;
-  }
   .pull-body .draft {
     margin: 0 0 0 8px;
     padding: 2px 5px;
