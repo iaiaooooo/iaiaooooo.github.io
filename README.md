@@ -33,6 +33,19 @@ Le righe che cominciano con `#` sono appunti: il sito le ignora.
 4. Clicca **Commit changes** (in verde), poi di nuovo **Commit changes**.
 5. Aspetta la spunta verde (vedi sotto). Dopo qualche minuto il sito è aggiornato.
 
+## Il testo di un progetto: fogli e post-it
+
+Il testo sta in `index.md`, sotto la seconda riga di `---`. Si scrive come un messaggio:
+
+- **Se vai a capo, sul sito va a capo.** Una riga vuota separa i paragrafi.
+- **Una spunta disegnata:** comincia la riga con `- [x] `. Più righe di fila fanno una lista di spunte su un post-it.
+- **Un elenco semplice:** comincia la riga con `- `. Per esempio `- **Spring:** Alquerque with pastries`.
+- **Più post-it:** una riga che comincia con `## ` è il titolo di un post-it. Tutto quello che segue, fino al prossimo `## `, va dentro quel post-it.
+
+Senza nessun `## `, il primo paragrafo va sul foglio accanto alla copertina e le spunte su un post-it attaccato sotto. Con i `## `, il primo post-it va accanto alla copertina e dal secondo in poi ognuno si attacca a un'immagine di `finished`, nell'ordine in cui le hai scritte. Per cambiare quale immagine va con quale post-it, cambia l'ordine delle righe in `finished`.
+
+Il post-it piccolo (con chi, per chi, quando) è il campo `credits:` in cima al file. Il modello spiega come si scrive.
+
 ## Aggiungere un progetto
 
 1. **Sul tuo computer** crea una cartella. Il suo nome diventa l'indirizzo: la cartella `caffe-platti` diventa `/work/caffe-platti/`. Usa solo minuscole, senza spazi e senza accenti.
