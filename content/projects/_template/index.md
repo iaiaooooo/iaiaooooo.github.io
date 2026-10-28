@@ -7,9 +7,15 @@
 #  3. Le righe che cominciano con # sono appunti per te: il sito le ignora. Puoi cancellarle.
 #  4. Dove c'è scritto TODO, sostituisci il testo. Se un campo facoltativo non ti serve, cancella tutta la riga.
 #  5. Se un testo contiene i due punti ":" oppure un cancelletto "#", scrivilo tra virgolette:  context: "Tesi: IED Torino"
-#  6. Il testo del progetto va SOTTO la seconda riga di trattini (---), un paragrafo alla volta, con una riga vuota in mezzo.
-#     Nel testo puoi scrivere: *corsivo* (un asterisco), **grassetto** (due asterischi), un link [così](https://www.esempio.it),
-#     un altro progetto [così](project:nome-della-cartella) e il percorso [così](#path). Niente titoli, elenchi o immagini nel testo.
+#  6. Il testo del progetto va SOTTO la seconda riga di trattini (---). Se vai a capo, sul sito va a capo; una riga vuota
+#     separa i paragrafi. Nel testo puoi scrivere: *corsivo* (un asterisco), **grassetto** (due asterischi),
+#     un link [così](https://www.esempio.it), un altro progetto [così](project:nome-della-cartella) e il percorso [così](#path).
+#     Un elenco: ogni riga comincia con "- ". Una lista di spunte disegnate su un post-it: ogni riga comincia con "- [x] ".
+#     Niente immagini nel testo.
+#  7. PIÙ POST-IT: una riga che comincia con "## " è il titolo di un post-it, per esempio  ## Synthesis first.
+#     Tutto quello che segue, fino al prossimo "## ", va dentro quel post-it. Il primo post-it sta accanto alla copertina;
+#     dal secondo in poi ognuno si attacca a un'immagine di finished, nell'ordine in cui le hai scritte.
+#     Senza nessun "## ", il testo va sul foglio accanto alla copertina e le spunte su un post-it attaccato sotto.
 #
 # Il nome della CARTELLA diventa l'indirizzo del progetto: la cartella "caffe-platti" diventa /work/caffe-platti/.
 # Meglio solo minuscole, senza spazi e senza accenti. Dopo la pubblicazione non cambiarlo più.
@@ -45,8 +51,10 @@ role: TODO identity, illustration
 # Con chi hai lavorato: compare come "· with ...". (facoltativo, togli il # per usarlo)
 # with: Nome Cognome (art direction)
 
-# La frase d'apertura, grande, accanto alla copertina. Se cancelli la riga, il sito usa il primo paragrafo del testo. (facoltativo)
-lede: TODO Una frase che racconta il progetto.
+# Il post-it piccolo: con chi, per chi, quando. Una riga per voce; se una riga contiene ":", mettila tra virgolette. (facoltativo, togli i # per usarlo)
+# credits:
+#   - "Art direction: Nome Cognome"
+#   - "2025"
 
 # Un link dopo la frase d'apertura, per esempio al progetto su Behance. (facoltativo, togli il # per usarlo)
 # link: { label: See the full project on Behance, url: "https://www.behance.net/gallery/..." }
@@ -82,6 +90,8 @@ finished:
 #   - { file: schizzo1.jpg }
 #   - { file: schizzo2.jpg }
 ---
-TODO Qui, sotto la seconda riga di trattini, scrivi il testo del progetto: un paragrafo alla volta.
+TODO Qui, sotto la seconda riga di trattini, scrivi il testo del progetto: va sul foglio accanto alla copertina.
+TODO Se vai a capo, sul sito va a capo. Cancella queste righe quando hai scritto il tuo testo.
 
-TODO Tra un paragrafo e l'altro lascia una riga vuota. Cancella queste due righe quando hai scritto il tuo testo.
+- [x] TODO una spunta disegnata
+- [x] TODO un'altra spunta

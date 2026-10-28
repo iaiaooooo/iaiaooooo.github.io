@@ -47,6 +47,47 @@ export function paragraphs(body: string, firstLine: number) {
   return out;
 }
 
+export type Line = { text: string; line: number };
+export type BlockSrc = { t: 'p'; lines: Line[] } | { t: 'list'; items: Line[] } | { t: 'check'; items: (Line & { done: boolean })[] };
+export type NoteSrc = { title?: Line; blocks: BlockSrc[] };
+
+const HEADING = /^#{1,6}\s+(.+)$/;
+const CHECK = /^[-*+]\s+\[([ xX])\]\s+(.+)$/;
+const ITEM = /^[-*+]\s+(.+)$/;
+
+// A project text: "## title" starts a note (a post-it); inside, paragraphs keep the lines as she wrote them,
+// "- item" makes a list and "- [x] item" a checklist. A blank line closes a block.
+export function notes(body: string, firstLine: number): NoteSrc[] {
+  const out: NoteSrc[] = [];
+  let block: BlockSrc | undefined;
+  const open = (b: BlockSrc) => {
+    if (!out.length) out.push({ blocks: [] });
+    out[out.length - 1].blocks.push((block = b));
+  };
+  body.split('\n').forEach((raw, i) => {
+    const row = raw.trim();
+    const line = firstLine + i;
+    const h = HEADING.exec(row);
+    if (!row || h) {
+      if (h) out.push({ title: { text: h[1].trim(), line }, blocks: [] });
+      return void (block = undefined);
+    }
+    const c = CHECK.exec(row);
+    const item = ITEM.exec(row);
+    const kind = c ? 'check' : item ? 'list' : 'p';
+    if (block?.t !== kind) open(kind === 'p' ? { t: 'p', lines: [] } : kind === 'list' ? { t: 'list', items: [] } : { t: 'check', items: [] });
+    const b = block!;
+    if (b.t === 'p') b.lines.push({ text: row, line });
+    else if (b.t === 'list') b.items.push({ text: item![1].trim(), line });
+    else b.items.push({ text: c![2].trim(), line, done: c![1] !== ' ' });
+  });
+  return out;
+}
+
+// Every line of text in the notes (titles, paragraph lines, items): what the checks and the leak check read.
+export const textLines = (ns: NoteSrc[]): Line[] =>
+  ns.flatMap((n) => [...(n.title ? [n.title] : []), ...n.blocks.flatMap((b) => (b.t === 'p' ? b.lines : b.items))]);
+
 // What the site does not draw: told to the author instead of showing the raw characters.
 export const unsupported = (text: string) =>
   /^#{1,6}\s/.test(text) ? 'titolo' : /^([-*+]|\d+\.)\s/.test(text) ? 'elenco' : /!\[/.test(text) ? 'immagine' : /<\/?[a-z][^>]*>/i.test(text) ? 'html' : undefined;

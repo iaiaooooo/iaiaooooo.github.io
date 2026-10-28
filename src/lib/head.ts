@@ -1,18 +1,23 @@
 // Title, description and social preview of each page: the prerender writes all the tags, the router sets the title.
-import { bySlug, labels, site, type ImageRef, type Para } from '../content.ts';
+import { bySlug, labels, site, type ImageRef, type Para, type Project } from '../content.ts';
 import { COVER_SIZES, shareUrl, srcset } from './media.ts';
 import type { Route } from './router.ts';
 
 type Head = { title: string; description: string; path: string; image: string; cover?: ImageRef; noindex?: boolean };
 
 const plain = (p: Para): string => p.map((n) => (n.t === 'text' ? n.v : plain(n.c))).join('');
+// The page description: the first paragraph of the text.
+const opening = (p: Project) => {
+  const first = p.notes.flatMap((n) => n.blocks).find((b) => b.t === 'p');
+  return first?.t === 'p' ? first.lines.map(plain).join(' ') : p.kind;
+};
 // A hotlinked draft image is already an absolute URL.
 const share = (im: ImageRef) => im.url ?? site.meta.url + shareUrl(im);
 
 export function headFor(r: Route): Head {
   if (r.page === 'project') {
     const p = bySlug[r.slug];
-    return { title: `${p.title} — ${site.name}`, description: plain(p.lede), path: `/work/${p.slug}/`, image: share(p.cover), cover: p.cover };
+    return { title: `${p.title} — ${site.name}`, description: opening(p), path: `/work/${p.slug}/`, image: share(p.cover), cover: p.cover };
   }
   const { title, description, share: img } = site.meta;
   if (r.page === 'missing') {

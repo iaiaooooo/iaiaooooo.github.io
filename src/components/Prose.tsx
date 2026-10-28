@@ -2,7 +2,7 @@
 import type { Inline, Para } from '../content.ts';
 import { MarkerLink } from './MarkerLink.tsx';
 
-function Inlines({ c }: { c: Inline[] }) {
+export function Inlines({ c }: { c: Inline[] }) {
   return c.map((n, i) => {
     if (n.t === 'text') return n.v;
     if (n.t !== 'link') {

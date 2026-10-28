@@ -72,12 +72,20 @@ export function checkContent(l: Loaded): Problem[] {
     if (!f.palette) add('warn', file, p.doc, [], 'palette.missing', { default: l.site?.defaultPalette, allowed: palettes });
     else if (!palettes.includes(f.palette)) add('error', file, p.doc, ['palette'], 'ref.palette', { value: f.palette, allowed: palettes, suggestion: closest(f.palette, palettes), default: l.site?.defaultPalette });
     if (!p.cover && !p.finished.length) add(level, file, p.doc, [], 'cover.missing', {});
-    if (!f.lede && !p.paras.length) add(level, file, p.doc, [], 'text.missing', {});
+    if (!p.paras.length) add(level, file, p.doc, [], 'text.missing', {});
+    for (const b of p.notes.flatMap((n) => n.blocks)) if (b.t === 'check' && b.items.length > 5) add('warn', file, p.doc, b.items[0].line, 'check.long', { count: b.items.length });
+    // from the second note on, each post-it sits beside a finished image, in order
+    const pictures = p.cover ? p.finished.length : Math.max(0, p.finished.length - 1);
+    const alone = p.notes.length - 1 - pictures;
+    if (p.notes.some((n) => n.title) && (p.cover || p.finished.length) && alone > 0) {
+      add('warn', file, p.doc, p.notes[pictures + 1].title?.line ?? 1, 'notes.unpaired', { count: alone, notes: p.notes.length, pictures });
+    }
     if (f.link && !linkOk(f.link.url)) add('error', file, p.doc, ['link', 'url'], 'link.scheme', { field: 'link.url', href: f.link.url });
 
     const texts: [string, number | undefined, string | undefined][] = [
-      ['title', p.doc.lineOf(['title']), f.title], ['kind', p.doc.lineOf(['kind']), f.kind], ['lede', p.doc.lineOf(['lede']), f.lede],
+      ['title', p.doc.lineOf(['title']), f.title], ['kind', p.doc.lineOf(['kind']), f.kind],
       ['context', p.doc.lineOf(['context']), f.context], ['role', p.doc.lineOf(['role']), f.role],
+      ...(f.credits ?? []).map((c): [string, number | undefined, string] => ['credits', p.doc.lineOf(['credits']), c]),
       ...p.paras.map((x): [string, number, string] => ['text', x.line, x.text]),
     ];
     for (const [field, line, text] of texts) {
@@ -85,7 +93,7 @@ export function checkContent(l: Loaded): Problem[] {
       if (found) add('warn', file, p.doc, line ?? 1, 'placeholder', { field, text: text!.length > 60 ? text!.slice(0, 57) + '...' : text, found });
     }
     for (const x of p.paras) {
-      const kind = /^#{1,6}\s/.test(x.text) ? 'title' : /^([-*+]|\d+\.)\s/.test(x.text) ? 'list' : /!\[/.test(x.text) ? 'image' : /<\/?[a-z][^>]*>/i.test(x.text) ? 'html' : undefined;
+      const kind = /^\d+\.\s/.test(x.text) ? 'list' : /!\[/.test(x.text) ? 'image' : /<\/?[a-z][^>]*>/i.test(x.text) ? 'html' : undefined;
       if (kind) add('warn', file, p.doc, x.line, 'prose.unsupported', { kind });
       for (const [, href] of x.text.matchAll(/\]\(([^)\s]+)\)/g)) {
         if (!linkOk(href)) add('error', file, p.doc, x.line, 'link.scheme', { field: 'text', href });

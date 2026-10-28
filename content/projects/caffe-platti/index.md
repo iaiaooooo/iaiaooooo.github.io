@@ -7,7 +7,6 @@ order: 20
 year: "2022"
 context: Thesis, IED Torino
 role: identity, packaging, illustration
-lede: A new identity for a historic café in Turin, and four seasonal packagings that turn food into board-game pieces.
 boards: true
 draft: false
 cover: caffeplatti8.png

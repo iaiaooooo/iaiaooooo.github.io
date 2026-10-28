@@ -1,10 +1,10 @@
-// The loaded content + the image manifest -> the typed data the site reads (draft rules, order, lede, derived timeline fields).
+// The loaded content + the image manifest -> the typed data the site reads (draft rules, order, notes, derived timeline fields).
 import { aria } from '../../src/aria.ts';
-import type { Experience, ImageRef, Inline, Labels, Palette, Para, Project, Site, TableArt } from '../../src/content.ts';
+import type { Block, Experience, ImageRef, Inline, Labels, Palette, Para, Project, Site, TableArt } from '../../src/content.ts';
 import { isDark } from '../lib/palette.ts';
 import { isUrl } from './refs.ts';
 import type { Image, Loaded } from './load.ts';
-import { inline, type Resolve } from './prose.ts';
+import { inline, type BlockSrc, type Resolve } from './prose.ts';
 import { nfc, slugify } from './text.ts';
 
 export type Manifest = Record<string, { id: string; w: number; h: number; ws: number[]; color: string; draft?: boolean; video?: ImageRef['video'] }>;
@@ -37,7 +37,7 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
     if (href.startsWith('mailto:')) return { href, external: false };
     return /^https:\/\//.test(href) ? { href, external: true } : undefined;
   };
-  const para = (text: string): Para => inline(text, resolve);
+  const para = (text: string): Para => inline(text.replace(/ →/g, '\u00a0→'), resolve); // an arrow stays on the line of the word before it
 
   const image = (key: string, i: Image | undefined, alt: string, extra: Partial<ImageRef> = {}): ImageRef => {
     const m = manifest[key];
@@ -59,12 +59,15 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
     let n = 0;
     const next = (i: Image) => make(i, aria.imageAlt(f.title, ++n, total));
 
-    const lede = f.lede ?? p.paras[0]?.text;
-    const text = (f.lede ? p.paras : p.paras.slice(1)).map((x) => para(x.text));
+    const block = (b: BlockSrc): Block =>
+      b.t === 'p' ? { t: 'p', lines: b.lines.map((x) => para(x.text)) }
+      : b.t === 'list' ? { t: 'list', items: b.items.map((x) => para(x.text)) }
+      : { t: 'check', items: b.items.map((x) => ({ done: x.done, c: para(x.text) })) };
     return {
       slug: p.slug, title: f.title, kind: f.kind, tech: f.tech, palette: f.palette ?? site.defaultPalette,
       ...(f.year ? { year: f.year } : {}), ...(f.context ? { context: f.context } : {}), ...(f.role ? { role: f.role } : {}), ...(f.with ? { with: f.with } : {}),
-      lede: lede ? para(lede) : [], text,
+      notes: p.notes.map((n) => ({ ...(n.title ? { title: n.title.text } : {}), blocks: n.blocks.map(block) })),
+      credits: (f.credits ?? []).map(para),
       ...(f.link ? { link: { label: f.link.label, href: f.link.url } } : {}),
       cover: make(cover, aria.coverAlt(f.title, f.kind)), finished: finished.map(next), process: p.process.map(next),
       ...(f.processTitle ? { processTitle: f.processTitle } : {}), boards: !!f.boards, draft: f.draft,

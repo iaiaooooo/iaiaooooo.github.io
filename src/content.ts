@@ -24,6 +24,12 @@ export type Inline =
   | { t: 'em' | 'strong'; c: Inline[] }
   | { t: 'link'; href: string; external: boolean; c: Inline[] }; // project:slug -> /work/slug/, #path -> /#path
 export type Para = Inline[];
+export type Block =
+  | { t: 'p'; lines: Para[] } // one entry per line, as she wrote it
+  | { t: 'list'; items: Para[] }
+  | { t: 'check'; items: { done: boolean; c: Para }[] };
+// A post-it: "## title" starts one. A text without titles is a single untitled note (the sheet beside the cover).
+export type Note = { title?: string; blocks: Block[] };
 export type Project = {
   slug: string;
   title: string;
@@ -34,8 +40,8 @@ export type Project = {
   context?: string;
   role?: string;
   with?: string;
-  lede: Para; // front matter `lede`, else the first paragraph (then removed from text)
-  text: Para[];
+  notes: Note[];
+  credits: Para[]; // the small post-it: who, for whom, when (one entry per line)
   link?: { label: string; href: string };
   cover: ImageRef;
   finished: ImageRef[];

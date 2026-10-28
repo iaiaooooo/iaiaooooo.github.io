@@ -8,7 +8,6 @@ year: "2024"
 context: Arduino, visual design team
 role: illustration
 with: Fabrizio Garda (art direction)
-lede: New characters, oversized hands and floating platforms for Arduino’s illustration system.
 link: { label: See the full project on Behance, url: "https://www.behance.net/gallery/200744531/Arduino-Illustration-System" }
 boards: true
 draft: true

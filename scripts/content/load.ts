@@ -4,14 +4,14 @@ import { z } from 'zod';
 import type { Problem } from './problem.ts';
 import { parseYaml, type Parsed, type Path } from './yaml.ts';
 import { About, check, Labels, Palettes, Project, Site, Timeline } from './schema.ts';
-import { paragraphs } from './prose.ts';
+import { notes, paragraphs, textLines, type NoteSrc } from './prose.ts';
 import { slugify } from './text.ts';
 
 export type Image = { file: string; caption?: string; alt?: string; hero?: boolean; mobile?: string; poster?: string; webm?: string; w?: number; h?: number; path: Path };
 export type Para = { text: string; line: number };
 export type ProjectSrc = {
   folder: string; slug: string; dir: string; file: string; fm: z.output<typeof Project>; doc: Parsed;
-  cover?: Image; finished: Image[]; process: Image[]; paras: Para[]; files: string[];
+  cover?: Image; finished: Image[]; process: Image[]; notes: NoteSrc[]; paras: Para[]; files: string[]; // paras: every line of the notes
 };
 export type Loaded = {
   problems: Problem[]; projects: ProjectSrc[];
@@ -91,11 +91,12 @@ export function loadContent(root = 'content'): Loaded {
     if (!fm) continue;
     const { data, doc } = fm;
     const cover = typeof data.cover === 'string' ? image({ file: data.cover }, ['cover']) : data.cover ? image(data.cover, ['cover', 'file']) : undefined;
+    const ns = notes(parts.body, parts.bodyLine);
     out.projects.push({
       folder, slug: slugify(folder), dir, file: indexFile, fm: data, doc, cover, files,
       finished: (data.finished ?? []).map((v, i) => image(v, ['finished', i, 'file'])),
       process: (data.process ?? []).map((v, i) => image(v, ['process', i, 'file'])),
-      paras: paragraphs(parts.body, parts.bodyLine),
+      notes: ns, paras: textLines(ns),
     });
   }
   return out;

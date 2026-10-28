@@ -116,13 +116,17 @@ export function message(p: Problem): string[] {
     case 'cover.missing':
       return ['Il progetto non ha nessuna immagine di copertina.', 'Scrivi  cover: nomefile.png  (oppure metti almeno un\'immagine in finished).'];
     case 'text.missing':
-      return ['Il progetto non ha nessun testo.', 'Scrivi almeno un paragrafo sotto la seconda riga di ---, oppure il campo lede:.'];
+      return ['Il progetto non ha nessun testo.', 'Scrivi almeno un paragrafo sotto la seconda riga di ---.'];
+    case 'check.long':
+      return [`Questa lista di spunte ha ${a.count} righe: su un post-it ne stanno bene al massimo 5.`, 'Si pubblica lo stesso, ma prova ad accorciarla o a dividerla tra due note.'];
+    case 'notes.unpaired':
+      return [`${a.count === 1 ? 'Una nota resta' : `${a.count} note restano`} senza un'immagine accanto: ci sono ${a.notes} note e ${a.pictures} immagini in finished.`, 'La prima nota va accanto alla copertina; dalla seconda in poi ogni nota si attacca a un\'immagine di finished, nell\'ordine. Le note in più restano da sole, dopo le altre.', 'Si pubblica lo stesso. Se vuoi, aggiungi un\'immagine in finished.'];
     case 'order.tie':
       return [`Questi progetti hanno lo stesso order (${a.order}): ${list(a.titles)}.`, 'Si pubblica lo stesso, ma l\'ordine tra loro è quello alfabetico. Dai a ognuno un numero diverso.'];
     case 'alt.missing':
       return [a.total === 1 ? 'L\'immagine non ha una descrizione.' : a.count === a.total ? `Nessuna delle ${a.total} immagini ha una descrizione.` : `${a.count} immagini su ${a.total} non hanno una descrizione.`, 'Si pubblica lo stesso, ma chi non vede lo schermo sentirà solo "Titolo, immagine 2 di 5".', 'Scrivi così:  - { file: foto.png, alt: Quattro scatole su un tavolo rosa }'];
     case 'prose.unsupported':
-      return [a.kind === 'title' ? 'Questa riga comincia con # ma il sito non fa i titoli: si vedrebbe il simbolo #.' : a.kind === 'list' ? 'Il sito non fa gli elenchi: si vedrebbe il simbolo iniziale.' : a.kind === 'image' ? 'Il sito non mostra immagini dentro il testo: usa i campi finished e process.' : 'Il sito non usa HTML: si vedrebbero i simboli < >.', 'Scrivi solo testo: i paragrafi si separano con una riga vuota.'];
+      return [a.kind === 'list' ? 'Il sito non fa gli elenchi numerati: si vedrebbe il numero iniziale.' : a.kind === 'image' ? 'Il sito non mostra immagini dentro il testo: usa i campi finished e process.' : 'Il sito non usa HTML: si vedrebbero i simboli < >.', a.kind === 'list' ? 'Comincia la riga con - e uno spazio:  - prima voce' : 'Scrivi solo testo: i paragrafi si separano con una riga vuota.'];
     case 'placeholder':
       return [`Sembra un testo provvisorio: ${q(a.text)}.`, p.level === 'error' ? 'Va sostituito prima di pubblicare.' : 'Il sito si pubblica lo stesso, ma controllalo.'];
     case 'leak.found':

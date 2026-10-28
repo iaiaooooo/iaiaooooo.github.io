@@ -21,7 +21,8 @@ export const Project = z.strictObject({
   title: Text, kind: Text,
   tech: z.preprocess((v) => (typeof v === 'string' ? [v] : v), z.array(z.enum(techs)).min(1)),
   palette: Text.optional(), order: z.number().optional(), year: Text.optional(), context: Text.optional(), role: Text.optional(),
-  with: Text.optional(), lede: Text.optional(), link: z.strictObject({ label: Text, url: Text }).optional(),
+  with: Text.optional(), credits: z.preprocess((v) => (typeof v === 'string' ? [v] : v), z.array(Text).min(1)).optional(),
+  link: z.strictObject({ label: Text, url: Text }).optional(),
   boards: Bool.optional(), processTitle: Text.optional(), draft: Bool,
   cover: z.union([Text, Img]).optional(), finished: z.array(Item).optional(), process: z.array(Item).optional(),
 });

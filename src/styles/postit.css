@@ -1,0 +1,193 @@
+/* The post-its of a project page: square yellow paper, its top flat on the glue, the bottom corner lifting. The checklist
+   is drawn by hand; its ticks are drawn when it comes into view (PostIt.tsx). Layout stays in Tailwind classes. */
+@layer components {
+  .postit {
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    padding: 24px 18px 26px 16px;
+    color: var(--ink);
+    rotate: var(--pi-tilt, -2deg);
+    font: 400 1.15rem/1.25 var(--font-ui);
+    background-color: #f8e47e;
+    background-image: linear-gradient(180deg, rgb(0 0 0 / 0.05), transparent 20%), linear-gradient(168deg, transparent 70%, rgb(0 0 0 / 0.07));
+    border-bottom-right-radius: 100% 14px;
+    box-shadow:
+      0 1px 1px rgb(0 0 0 / 0.14),
+      0 18px 18px -14px rgb(0 0 0 / 0.5);
+  }
+  [data-scheme='dark'] .postit {
+    filter: brightness(0.87);
+    box-shadow:
+      0 1px 1px rgb(0 0 0 / 0.3),
+      0 20px 22px -12px rgb(0 0 0 / 0.75);
+  }
+  .postit p {
+    margin: 0;
+  }
+  .postit :focus-visible {
+    outline-color: var(--ink);
+  }
+  .postit .mk path {
+    stroke: var(--ink);
+  }
+
+  /* Beside the cover: the checklist under the sheet, the credits under the text. */
+  .pj-notes > .ticks {
+    width: min(72%, 250px);
+    aspect-ratio: 1;
+    margin: -30px 6% 0 auto;
+  }
+  .pj-notes > .note {
+    max-width: 400px;
+  }
+  .pj-notes > .credits {
+    width: fit-content;
+    min-width: 104px;
+    aspect-ratio: 1; /* a small square pad even for just a year */
+    max-width: min(72%, 240px);
+    margin: -14px auto 0 8%;
+    padding: 14px 16px 16px;
+    font-size: 0.95rem;
+  }
+  .credits p + p {
+    margin-top: 0.3em;
+  }
+
+  /* The lines she wrote stay lines. A titled note grows into a tall pad when its text is long. */
+  .ln {
+    display: block;
+  }
+  .ln + .ln {
+    margin-top: 0.45em;
+  }
+  .note {
+    padding: 22px 20px 28px;
+    font: 400 1rem/1.4 var(--font-body);
+  }
+  .note .ln + .ln,
+  .note > :is(p, ul) + :is(p, ul) {
+    margin-top: 0.6em;
+  }
+  .note-title {
+    margin: 0 0 0.6em;
+    font: 400 1.3rem/1.15 var(--font-display);
+  }
+  .note-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .note-list strong {
+    font-weight: 400;
+    font-family: var(--font-ui);
+  }
+
+  /* The drawn checklist: open rings, ticks that leave them. */
+  .checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .checks li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: start;
+  }
+  .checks li + li {
+    margin-top: 12px;
+  }
+  .checks svg {
+    width: 28px;
+    height: 28px;
+    margin-top: -4px;
+    overflow: visible;
+  }
+  .checks path {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .checks .ring {
+    stroke-width: 1.5;
+    opacity: 0.8;
+  }
+  .checks .tick {
+    stroke-width: 2.3;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 220ms cubic-bezier(0.5, 0, 0.3, 1) calc(var(--i) * 280ms + 200ms);
+  }
+  .checks.ticked .tick {
+    stroke-dashoffset: 0;
+  }
+  .note .checks {
+    font-family: var(--font-ui);
+  }
+  .note .checks li {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+  .note .checks li + li {
+    margin-top: 6px;
+  }
+  .note .checks svg {
+    width: 24px;
+    height: 24px;
+    margin-top: -2px;
+  }
+
+  /* The note tour: a plate and its post-it, the sides alternating. On a phone the post-it overlaps the plate's foot. */
+  .stop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+    align-items: start;
+  }
+  .stop > .plate {
+    grid-area: 1 / 1;
+  }
+  .stop > .note {
+    grid-area: 1 / 2;
+    margin: clamp(32px, 7vw, 96px) 0 0 -28px;
+  }
+  .stop.flip {
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  }
+  .stop.flip > .plate {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+  .stop.flip > .note {
+    grid-area: 1 / 1;
+    margin: clamp(32px, 7vw, 96px) -28px 0 0;
+  }
+  @media (max-width: 899px) {
+    .pj-notes > .ticks {
+      margin-top: -24px;
+    }
+    .stop,
+    .stop.flip {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stop > .plate,
+    .stop.flip > .plate {
+      grid-area: 1 / 1;
+    }
+    .stop > .note,
+    .stop.flip > .note {
+      grid-area: 2 / 1;
+      width: min(90%, 360px);
+      margin: -32px 0 0 auto;
+    }
+    .stop.flip > .note {
+      margin: -32px auto 0 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .checks .tick {
+      stroke-dashoffset: 0;
+      transition: none;
+    }
+  }
+}

@@ -37,7 +37,7 @@ export function leakCheck(dist: string, l: Loaded): Problem[] {
   for (const p of drafts) {
     const t = p.fm.title;
     needles.push({ kind: 'indirizzo', what: `/work/${p.slug}/`, title: t, forms: [`/work/${p.slug}/`, `/work/${p.slug}"`] });
-    for (const x of [p.fm.lede, ...p.paras.map((x) => x.text)]) for (const s of x ? sentences(x) : []) needles.push({ kind: 'testo', what: s, title: t, forms: [s, json(s)] });
+    for (const x of [...(p.fm.credits ?? []), ...p.paras.map((x) => x.text)]) for (const s of sentences(x)) needles.push({ kind: 'testo', what: s, title: t, forms: [s, json(s)] });
     for (const id of new Set(ids(p))) if (!live.has(id)) needles.push({ kind: 'immagine', what: id, title: t, forms: [id] });
     const urls = [p.fm.link?.url, ...[p.cover, ...p.finished, ...p.process].map((i) => i?.file)].filter((u): u is string => !!u && isUrl(u));
     for (const u of urls) needles.push({ kind: 'link', what: u, title: t, forms: [u] });
