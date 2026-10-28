@@ -8,7 +8,7 @@ boards: true
 draft: false
 cover: animation.jpg
 finished:
-  - { file: videoombrellino.mp4, poster: videoombrellino-poster.png }
+  - { file: videoombrellino.mp4, poster: videoombrellino-poster.png, hero: true }
 process:
   - { file: ombrellino0.png }
   - { file: ombrellino1.png }
