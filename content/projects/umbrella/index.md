@@ -7,6 +7,8 @@ order: 80
 boards: true
 draft: false
 cover: animation.jpg
+finished:
+  - { file: videoombrellino.mp4, poster: videoombrellino-poster.png }
 process:
   - { file: ombrellino0.png }
   - { file: ombrellino1.png }
