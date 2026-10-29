@@ -2,7 +2,7 @@
 // The body stays empty (D2); the tags of a page come from src/lib/head.ts, so the router and the build never disagree.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { bySlug, projects, site, timeline, type Block, type ImageRef, type Inline } from '../src/content.ts';
-import { headFor, headTags } from '../src/lib/head.ts';
+import { headFor, headTags, structuredData } from '../src/lib/head.ts';
 import { imgUrl } from '../src/lib/media.ts';
 import type { Route } from '../src/lib/router.ts';
 import { staging } from './content/env.ts';
@@ -54,7 +54,7 @@ function fallback(route: Route) {
 const page = (route: Route, palette?: string) => {
   const head = headFor(route);
   return template
-    .replace('<!--head-->', headTags({ ...head, noindex: head.noindex || staging() }))
+    .replace('<!--head-->', headTags({ ...head, noindex: head.noindex || staging() }, structuredData(route)))
     .replace('<!--noscript-->', fallback(route))
     .replace('<html lang="en">', palette ? `<html lang="en" data-palette="${palette}">` : '<html lang="en">');
 };

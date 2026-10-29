@@ -1,6 +1,6 @@
-// Title, description and social preview of each page: the prerender writes all the tags, the router sets the title.
+// Title, description, social preview and structured data of each page: the prerender writes all the tags, the router sets the title.
 import { bySlug, labels, site, type ImageRef, type Para, type Project } from '../content.ts';
-import { COVER_SIZES, shareUrl, srcset } from './media.ts';
+import { COVER_SIZES, imgUrl, shareUrl, srcset } from './media.ts';
 import type { Route } from './router.ts';
 
 type Head = { title: string; description: string; path: string; image: string; cover?: ImageRef; noindex?: boolean };
@@ -38,9 +38,25 @@ export function headFor(r: Route): Head {
   return { title, description, path: '/', image: share(img) };
 }
 
+// Who made the site and each work, for search engines (schema.org JSON-LD). Only the prerender needs it.
+export function structuredData(r: Route): object | undefined {
+  const home = site.meta.url + '/';
+  const ilaria = { '@type': 'Person', '@id': `${home}#ilaria`, name: site.name, url: home };
+  if (r.page === 'project') {
+    const p = bySlug[r.slug];
+    return {
+      '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title, genre: p.kind, description: opening(p),
+      url: `${site.meta.url}/work/${p.slug}/`, image: share(p.cover), creator: ilaria, ...(p.year ? { dateCreated: p.year } : {}),
+    };
+  }
+  if (r.page !== 'home') return undefined;
+  const person = { ...ilaria, jobTitle: site.hero.eyebrow, image: site.meta.url + imgUrl(site.about.portrait), sameAs: site.socials.map((s) => s.url) };
+  return { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebSite', url: home, name: site.name }, person] };
+}
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-export function headTags(h: Head) {
+export function headTags(h: Head, data?: object) {
   const url = site.meta.url + h.path;
   const c = h.cover;
   return [
@@ -54,6 +70,7 @@ export function headTags(h: Head) {
     `<meta property="og:image" content="${esc(h.image)}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     c && !c.url && `<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset(c)}" imagesizes="${COVER_SIZES}" fetchpriority="high">`,
+    data && `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
   ]
     .filter(Boolean)
     .join('\n    ');
