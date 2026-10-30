@@ -8,7 +8,7 @@ credits:
   - "Team: Arduino Design Team, pro bono, outside working hours"
   - "With: Fabrizio Garda, Fabio Ferrero, Antonio Iorio"
   - "For: Fondazione Natale Capellaro"
-draft: true
+draft: false
 cover: { file: mio-tote-o.jpg, alt: A cotton tote bag with four O's in blue and yellow and the MIO logo, on a yellow background }
 finished:
   - { file: mio-logo-blue.jpg, alt: The MIO logo with a blue O }
