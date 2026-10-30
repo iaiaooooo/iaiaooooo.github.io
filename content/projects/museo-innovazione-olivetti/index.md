@@ -2,6 +2,7 @@
 title: Museo Innovazione Olivetti
 kind: Rebranding
 tech: [digital]
+palette: olivetti
 order: 25
 credits:
   - "Team: Arduino Design Team, pro bono, outside working hours"
