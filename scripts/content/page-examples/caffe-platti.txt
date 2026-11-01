@@ -2,7 +2,7 @@ title: Caffè Platti
 kind: Rebranding & packaging
 tech: handmade, digital
 palette: platti
-order: 20
+# the order of the projects is in content/ordine.txt
 year: 2022
 boards: true
 draft: false

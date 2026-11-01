@@ -96,6 +96,20 @@ test('a HEIC photo', async () => {
   assert.match(say(p), /Esportala in JPG \(qualità 85\)/);
 });
 
+test('content/ordine.txt: a project left out, a name with no folder, a name twice', async () => {
+  const sea = { 'projects/sea/progetto.txt': page(HEAD.replace('Menu', 'Sea'), '--- cover\nc.png\nsheet:\nA text.\n---'), 'projects/sea/c.png': png('sea') };
+  const missing = one(await run(sea), 'order.missing');
+  assert.equal(missing.level, 'error');
+  assert.match(say(missing), /Aggiungi questa riga nel punto della lista dove vuoi la sua card:  sea$/m);
+  const draft = { ...sea, 'projects/sea/progetto.txt': sea['projects/sea/progetto.txt'].replace('draft: false', 'draft: true') };
+  assert.equal(one(await run(draft), 'order.missing').level, 'warn');
+  const ps = await run({ 'ordine.txt': 'Lab Notes\n\nmenuu\n_template\nLab Notes\nmenu\n' });
+  const unknown = ps.filter((p) => p.key === 'order.unknown');
+  assert.deepEqual(unknown.map((p) => p.line), [3, 4]);
+  assert.match(say(unknown[0]), /Forse intendevi "menu"\?/);
+  assert.equal(one(ps, 'order.twice').line, 5);
+});
+
 test('a picture in the folder that the page never names: an error when published, a warning in a draft', async () => {
   const forgotten = { 'projects/menu/forgotten.png': png('f') };
   assert.equal(one(await run(forgotten), 'image.unused').level, 'error');

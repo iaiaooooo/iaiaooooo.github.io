@@ -110,6 +110,7 @@ test('the head: a link with its address below, a field twice, a capital, a field
   assert.deepEqual(said(head + 'link: See it\nyear: 2021\n'), ['3 link.url']);
   assert.deepEqual(said(head + 'link: https://e.org/x\n'), ['3 link.url']);
   assert.deepEqual(said(head + 'title: Again\n'), ['3 head.twice']);
+  assert.deepEqual(said(head + 'order: 30\n'), ['3 head.order']); // the order is in content/ordine.txt now
   assert.deepEqual(said(head + 'Kind: Collage\n'), ['3 word.case']);
   assert.deepEqual(said(head + 'titel: X\n'), ['3 word.unknown']);
   assert.deepEqual(said(head + 'A sentence.\nAnother one.\n'), ['3 head.line']);

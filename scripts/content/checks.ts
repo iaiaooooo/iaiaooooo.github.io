@@ -39,7 +39,6 @@ export function checkContent(l: Loaded): Problem[] {
   };
 
   // ---- projects
-  const orders = new Map<number, string[]>();
   for (const p of l.projects) {
     const f = p.fm;
     const file = p.file;
@@ -98,9 +97,18 @@ export function checkContent(l: Loaded): Problem[] {
     const loose = p.blocks.filter((b) => b.type !== 'cover').flatMap((b) => b.images.filter((i) => !i.alt && !(b.type === 'image' && b.labels.length)));
     const total = p.blocks.filter((b) => b.type !== 'cover').flatMap((b) => b.images).length;
     if (loose.length) add('warn', file, p.doc, loose[0].line, 'alt.missing', { count: loose.length, total });
-    if (f.order !== undefined || !draft) orders.set(f.order ?? 0, [...(orders.get(f.order ?? 0) ?? []), f.title]);
   }
-  for (const [order, titles] of orders) if (titles.length > 1) add('warn', 'content/projects', undefined, [], 'order.tie', { order, titles });
+
+  // ---- the order: content/ordine.txt names every project folder, once
+  const order = 'content/ordine.txt';
+  const listed = new Map<string, number>();
+  for (const x of l.order) {
+    const name = nfc(x.text);
+    if (listed.has(name)) add('error', order, undefined, x.line, 'order.twice', { name: x.text, first: listed.get(name) });
+    else if (!l.folders.some((f) => nfc(f) === name)) add('error', order, undefined, x.line, 'order.unknown', { name: x.text, suggestion: closest(x.text, l.folders) });
+    listed.set(name, listed.get(name) ?? x.line);
+  }
+  for (const p of l.projects) if (!listed.has(nfc(p.folder))) add(p.fm.draft ? 'warn' : 'error', order, undefined, [], 'order.missing', { folder: p.folder });
 
   // ---- timeline
   l.timeline?.forEach((e, i) => {

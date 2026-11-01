@@ -1,7 +1,6 @@
 title: Ciapaciuc
 kind: Stickers
 tech: digital
-order: 75
 year: 2022
 draft: true
 

@@ -2,7 +2,7 @@ title: Cézanne
 kind: Still-life study
 tech: handmade
 palette: arancio
-order: 100
+# the order of the projects is in content/ordine.txt
 year: 2021
 draft: false
 

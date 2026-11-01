@@ -2,7 +2,6 @@ title: Menù
 kind: Pattern collection
 tech: digital
 palette: limoni
-order: 40
 draft: false
 
 --- cover

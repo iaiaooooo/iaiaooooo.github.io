@@ -2,7 +2,7 @@ title: Texture
 kind: Collage
 tech: handmade
 palette: kraft
-order: 30
+# the order of the projects is in content/ordine.txt
 draft: false
 
 --- cover

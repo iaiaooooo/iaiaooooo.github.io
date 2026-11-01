@@ -2,7 +2,6 @@ title: Cézanne
 kind: Still-life study
 tech: handmade
 palette: arancio
-order: 100
 year: 2021
 draft: false
 

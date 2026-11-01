@@ -2,7 +2,6 @@ title: Museo Innovazione Olivetti
 kind: Rebranding
 tech: digital
 palette: olivetti
-order: 25
 draft: false
 
 --- cover

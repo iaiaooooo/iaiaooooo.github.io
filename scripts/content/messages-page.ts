@@ -4,7 +4,7 @@ import type { Problem } from './problem.ts';
 const q = (s: unknown) => `"${s}"`;
 const didYouMean = (s: unknown) => (s ? [`Forse intendevi ${q(`${s}:`)}?`] : []);
 const TEXT = 'Se invece è una riga del testo, metti uno spazio all\'inizio della riga.';
-const FIELDS = 'title:, kind:, tech:, palette:, order:, year:, context:, role:, with:, boards:, draft:, link:';
+const FIELDS = 'title:, kind:, tech:, palette:, year:, context:, role:, with:, boards:, draft:, link:';
 
 function size(type: unknown, n: number) {
   if (!n) return [`Il blocco  --- ${type}  non ha immagini.`, `Scrivi i nomi dei file sotto  --- ${type}, uno per riga.`];
@@ -17,6 +17,8 @@ export function pageMessage(p: Problem): string[] | undefined {
   switch (p.key) {
     case 'head.line':
       return [`Questa riga non è un campo: ${q(a.text)}.`, 'In cima al file vanno solo i campi del progetto, uno per riga, come  title: Cézanne. Le immagini e i testi vanno nei blocchi, a partire da  --- cover.'];
+    case 'head.order':
+      return ['order: non serve più: l\'ordine dei progetti è in content/ordine.txt.', 'Togli questa riga, e se vuoi spostare il progetto, sposta il nome della sua cartella in content/ordine.txt.'];
     case 'head.twice':
       return [`Il campo ${q(`${a.word}:`)} è già scritto alla riga ${a.first}. Tieni una riga sola.`];
     case 'head.late':

@@ -120,8 +120,12 @@ export function message(p: Problem): string[] {
       return [`${q(a.text)} comincia con un anno: l'anno non va sul cartellino dei credits.`, 'Scrivilo nel campo  year: 2022  in cima al file: compare nella riga sopra il titolo, accanto al tipo di lavoro.', ...(/^\d{4}$/.test(String(a.text)) ? [] : ['Il resto della riga, per chi o dove, va nel campo  context:'])];
     case 'check.long':
       return [`Questa lista di spunte ha ${a.count} righe: su un post-it ne stanno bene al massimo 5.`, 'Si pubblica lo stesso, ma prova ad accorciarla o a dividerla tra due note.'];
-    case 'order.tie':
-      return [`Questi progetti hanno lo stesso order (${a.order}): ${list(a.titles)}.`, 'Si pubblica lo stesso, ma l\'ordine tra loro è quello alfabetico. Dai a ognuno un numero diverso.'];
+    case 'order.missing':
+      return [`Il progetto ${q(a.folder)} non è in content/ordine.txt: per ora la sua card va in fondo, dopo le altre.`, `Aggiungi questa riga nel punto della lista dove vuoi la sua card:  ${a.folder}`];
+    case 'order.unknown':
+      return [`In content/ordine.txt c'è ${q(a.name)}, ma in content/projects non c'è una cartella con questo nome.`, ...didYouMean(a.suggestion), 'Scrivi il nome della cartella esattamente com\'è, oppure togli la riga.'];
+    case 'order.twice':
+      return [`${q(a.name)} è già nella lista alla riga ${a.first}: ogni progetto si scrive una volta sola.`, 'Cancella una delle due righe.'];
     case 'alt.missing':
       return [a.total === 1 ? 'L\'immagine non ha una descrizione.' : a.count === a.total ? `Nessuna delle ${a.total} immagini ha una descrizione.` : `${a.count} immagini su ${a.total} non hanno una descrizione.`, 'Si pubblica lo stesso, ma chi non vede lo schermo sentirà solo "Titolo, immagine 2 di 5".', 'Scrivila dopo il nome del file e i due punti:  foto.png: Quattro scatole su un tavolo rosa'];
     case 'prose.unsupported':

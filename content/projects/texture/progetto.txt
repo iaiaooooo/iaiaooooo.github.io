@@ -2,7 +2,6 @@ title: Texture
 kind: Collage
 tech: handmade
 palette: kraft
-order: 30
 draft: false
 
 --- cover

@@ -1,9 +1,9 @@
-// The loader and the build: Markdown subset, draft rules, lede, order, timeline fields.
+// The loader and the build: Markdown subset, draft rules, lede, the order of content/ordine.txt, timeline fields.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Project } from '../../src/content.ts';
 import { build, type Manifest } from './build.ts';
-import { png, tree } from './fixture.ts';
+import { png, project, tree } from './fixture.ts';
 import { loadContent } from './load.ts';
 import { inline } from './prose.ts';
 import { imageRefs } from './refs.ts';
@@ -32,6 +32,13 @@ test('production removes a draft project, staging keeps it with its flag', () =>
   assert.deepEqual(make().content.projects.map((p) => p.slug), ['menu']);
   const staging = make({}, true).content;
   assert.deepEqual(staging.projects.map((p) => [p.slug, p.draft]), [['lab-notes', true], ['menu', false]]); // the slug comes from "Lab Notes"
+});
+
+test('the order of content/ordine.txt; a project left out goes after the others, alphabetically', () => {
+  const files = (title: string) => Object.fromEntries(['cover', 'a', 'b'].map((n) => [`projects/${title}/${n}.png`, png(title + n)]));
+  const extra = (title: string) => ({ [`projects/${title}/progetto.txt`]: project().replace('title: Menu', `title: ${title}`), ...files(title) });
+  const over = { ...extra('zeta'), ...extra('alfa'), ...extra('beta'), 'ordine.txt': 'beta\nmenu\nLab Notes\n' };
+  assert.deepEqual(make(over, true).content.projects.map((p) => p.slug), ['beta', 'menu', 'lab-notes', 'alfa', 'zeta']);
 });
 
 test('production: draft images are not listed, staging lists them', () => {

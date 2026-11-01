@@ -3,7 +3,7 @@ import { aria } from '../../src/aria.ts';
 import type { Block, Experience, ImageRef, Inline, Labels, Note, Palette, Para, Project, ProjectBlock, Site, TableArt } from '../../src/content.ts';
 import { isDark } from '../lib/palette.ts';
 import { isUrl } from './refs.ts';
-import { coverOf, type Image, type Loaded } from './load.ts';
+import { coverOf, type Image, type Loaded, type ProjectSrc } from './load.ts';
 import type { PageNote } from './page.ts';
 import { inline, textBlocks, type BlockSrc, type Resolve } from './prose.ts';
 import { nfc, slugify } from './text.ts';
@@ -23,9 +23,15 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
     pool: !!p.pool, dark: p.dark ?? isDark(p.bg), ...(p.eve ? { eve: p.eve } : {}),
   }));
 
+  // the order of content/ordine.txt; a project missing from it goes after the others, alphabetically
+  const listed = l.order.map((x) => nfc(x.text));
+  const rank = (p: ProjectSrc) => {
+    const i = listed.indexOf(nfc(p.folder));
+    return i < 0 ? listed.length : i;
+  };
   const sources = l.projects
     .filter((p) => (staging || !p.fm.draft) && coverOf(p)) // a draft with no cover yet cannot be drawn
-    .sort((a, b) => (a.fm.order ?? 0) - (b.fm.order ?? 0) || a.folder.localeCompare(b.folder));
+    .sort((a, b) => rank(a) - rank(b) || a.folder.localeCompare(b.folder));
   const included = new Map(sources.map((p) => [p.slug, p]));
   const slugOf = (name: string) => included.get(slugify(name))?.slug; // `project:` accepts the folder name or the address
 

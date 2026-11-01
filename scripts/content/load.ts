@@ -20,6 +20,7 @@ export type Loaded = {
   site?: z.output<typeof Site>; siteDoc?: Parsed; about?: z.output<typeof About>; aboutDoc?: Parsed; aboutParas: Para[];
   labels?: z.output<typeof Labels>; labelsDoc?: Parsed; timeline?: z.output<typeof Timeline>['items']; timelineDoc?: Parsed;
   palettes?: z.output<typeof Palettes>['palettes']; palettesText: string; files: string[];
+  folders: string[]; order: Para[]; // every project folder; the names in content/ordine.txt, top to bottom
 };
 
 const read = (f: string) => readFileSync(f, 'utf8').replace(/^﻿/, '').replace(/\r\n?/g, '\n'); // BOM and Windows line ends
@@ -34,17 +35,16 @@ function split(text: string, file: string): { fm?: string; body: string; bodyLin
   return { fm: rows.slice(1, end).join('\n'), body: rows.slice(end + 1).join('\n'), bodyLine: end + 2 };
 }
 
-// The fields on top as zod reads them: tech is a list, order a number, boards and draft true or false.
+// The fields on top as zod reads them: tech is a list, boards and draft true or false.
 const value = (k: string, v: string): unknown =>
   k === 'tech' ? v.split(',').map((t) => t.trim()).filter(Boolean)
-  : (k === 'boards' || k === 'draft') && /^(true|false)$/.test(v) ? v === 'true'
-  : k === 'order' && /^-?\d+$/.test(v) ? +v : v;
+  : (k === 'boards' || k === 'draft') && /^(true|false)$/.test(v) ? v === 'true' : v;
 
 export const coverOf = (p: ProjectSrc) => p.blocks.find((b) => b.type === 'cover')?.images[0];
 export const imagesOf = (p: ProjectSrc) => p.blocks.flatMap((b) => b.images);
 
 export function loadContent(root = 'content'): Loaded {
-  const out: Loaded = { problems: [], projects: [], aboutParas: [], palettesText: '', files: [] };
+  const out: Loaded = { problems: [], projects: [], aboutParas: [], palettesText: '', files: [], folders: [], order: [] };
   const put = (p: Problem[]) => out.problems.push(...p);
 
   // a YAML file (or the front matter of a .md): parse, then check the shape
@@ -86,7 +86,12 @@ export function loadContent(root = 'content'): Loaded {
 
   out.files = existsSync(file('files')) ? readdirSync(file('files')) : [];
 
-  for (const folder of dirs(file('projects'))) {
+  // one project folder per line; blank lines and # comments do not count
+  const orderFile = file('ordine.txt');
+  if (existsSync(orderFile)) out.order = read(orderFile).split('\n').map((t, i) => ({ text: t.trim(), line: i + 1 })).filter((x) => x.text && !x.text.startsWith('#'));
+
+  out.folders = dirs(file('projects'));
+  for (const folder of out.folders) {
     const dir = `${root}/projects/${folder}`;
     const pageFile = `${dir}/progetto.txt`;
     const files = readdirSync(dir).filter((n) => !n.startsWith('.') && statSync(`${dir}/${n}`).isFile());

@@ -69,7 +69,7 @@ b.png
 export function tree(over: Record<string, string | Buffer | null> = {}) {
   const files: Record<string, string | Buffer | null> = {
     'site.yaml': site, 'labels.yaml': LABELS.map((k) => `${k}: "${k === 'sheets' || k === 'more' ? k + ' {n}' : k}"`).join('\n') + '\n', 'about.md': about, 'timeline.yaml': timeline,
-    'palettes.json': palettes, 'files/profile.png': png('p'), 'files/share.png': png('s'),
+    'palettes.json': palettes, 'files/profile.png': png('p'), 'files/share.png': png('s'), 'ordine.txt': '# the order\nLab Notes\nmenu\n',
     'projects/menu/progetto.txt': project(), 'projects/menu/cover.png': png('c'), 'projects/menu/a.png': png('a'), 'projects/menu/b.png': png('b'),
     'projects/Lab Notes/progetto.txt': project('', true).replace('title: Menu', 'title: Lab'), 'projects/Lab Notes/cover.png': png('l'), 'projects/Lab Notes/a.png': png('la'), 'projects/Lab Notes/b.png': png('lb'),
     ...over,

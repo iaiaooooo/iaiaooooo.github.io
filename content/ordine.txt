@@ -1,0 +1,20 @@
+# L'ORDINE DEI PROGETTI
+#
+# Un progetto per riga: il nome della sua cartella. L'ordine di questa lista è l'ordine delle card nella home,
+# e decide anche quale progetto compare in fondo alla pagina, in "Next on the table".
+# Per spostare un progetto, sposta la sua riga.
+# Un progetto nuovo va scritto qui, anche se è ancora una bozza.
+# Le righe vuote e quelle che cominciano con # non contano.
+
+arduino-illustration-system
+caffe-platti
+museo-innovazione-olivetti
+texture
+menu
+lettering
+strawberries
+chessboard
+ciapaciuc
+umbrella
+teresa-batista
+cezanne

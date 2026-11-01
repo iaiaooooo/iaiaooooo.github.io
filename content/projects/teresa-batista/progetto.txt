@@ -2,7 +2,6 @@ title: Teresa Batista
 kind: Book cover
 tech: digital
 palette: notte
-order: 90
 draft: false
 
 --- cover

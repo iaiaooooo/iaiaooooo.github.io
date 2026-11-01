@@ -2,7 +2,6 @@ title: Illustrated lettering
 kind: Paper collage
 tech: handmade
 palette: lettering
-order: 50
 draft: false
 
 --- cover

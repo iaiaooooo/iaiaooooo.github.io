@@ -2,7 +2,6 @@ title: Chessboard
 kind: Object & window display
 tech: handmade
 palette: vetrina
-order: 70
 year: 2021
 draft: false
 

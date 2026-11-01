@@ -28,8 +28,7 @@ tech: handmade, digital
 # Se cancelli la riga, il progetto usa i colori di riserva e il controllo ti mostra un avviso.
 palette: platti
 
-# La posizione nella home: il numero più piccolo va per primo. Se cancelli la riga, il progetto va in testa. (facoltativo)
-order: 100
+# L'ordine dei progetti nella home non si scrive qui: è nel file content/ordine.txt.
 
 # L'anno. Può essere anche un periodo: 2022-23. (facoltativo)
 year: 2025

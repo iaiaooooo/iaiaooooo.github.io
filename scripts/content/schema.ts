@@ -12,10 +12,10 @@ const Bool = z.boolean();
 
 const techs = ['handmade', 'digital'] as const satisfies readonly Tech[];
 
-// The fields on top of progetto.txt (the loader has already turned tech into a list, order into a number, true/false into booleans).
+// The fields on top of progetto.txt (the loader has already turned tech into a list, true/false into booleans).
 export const Project = z.strictObject({
   title: Text, kind: Text, tech: z.array(z.enum(techs)).min(1),
-  palette: Text.optional(), order: z.number().optional(), year: Text.optional(), context: Text.optional(), role: Text.optional(),
+  palette: Text.optional(), year: Text.optional(), context: Text.optional(), role: Text.optional(),
   with: Text.optional(), link: z.strictObject({ label: Text, url: Text }).optional(), boards: Bool.optional(), draft: Bool,
 });
 

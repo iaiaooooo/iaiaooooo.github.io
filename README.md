@@ -7,6 +7,7 @@ Questa cartella contiene il sito. Tutto quello che si legge sul sito (testi, imm
 | Cosa | Dove | A cosa serve |
 |---|---|---|
 | I progetti | `content/projects/<nome>/progetto.txt` | Una cartella per progetto: la pagina e, accanto, le immagini. |
+| L'ordine dei progetti | `content/ordine.txt` | Un nome di cartella per riga: dall'alto in basso, l'ordine delle card nella home. Per spostare un progetto, sposta la sua riga. |
 | Il modello | `content/projects/_template/progetto.txt` | Da copiare per fare un progetto nuovo. Ha un esempio di ogni blocco, con un commento che spiega cosa scrivere. |
 | La prima pagina e la cartolina | `content/site.yaml` | I testi del foglio di benvenuto, del percorso, della cartolina, i link social. |
 | Chi sono | `content/about.md` | I paragrafi di "It's me" e i biglietti. |
@@ -111,7 +112,8 @@ schizzo3.jpg
 4. Apri `progetto.txt` e compila i campi e i blocchi. I commenti in italiano spiegano ogni riga. Dove c'è scritto `TODO`, sostituisci il testo; i blocchi che non ti servono, cancellali. `draft: true` è già scritto: il progetto resta nascosto.
 5. Su GitHub vai in `content/projects`, clicca **Add file**, poi **Upload files**.
 6. **Trascina la cartella intera** (con `progetto.txt` e le immagini dentro) e clicca **Commit changes**.
-7. Aspetta la spunta verde (vedi sotto).
+7. Apri `content/ordine.txt`, clicca la matita e scrivi il nome della cartella nel punto della lista dove vuoi la sua card, anche se è ancora una bozza. Clicca **Commit changes**.
+8. Aspetta la spunta verde (vedi sotto).
 
 ## Pubblicare un progetto
 
@@ -164,6 +166,7 @@ Gli errori che capitano più spesso:
 | "La riga comincia con ... e viene letta come una parola" | Una riga di testo comincia con una parola minuscola e i due punti. | Metti uno spazio all'inizio della riga, oppure la maiuscola. |
 | "Un gruppo ha da 2 a 6 immagini" | Un gruppo ha troppe o troppo poche immagini. | Dividilo in due gruppi, oppure per un'immagine sola scrivi `--- image`. |
 | "Il file ... non è nella cartella" | Il nome dell'immagine è scritto diverso da come si chiama davvero. | Copia il nome che ti suggerisce il messaggio. |
+| "Il progetto ... non è in content/ordine.txt" | La cartella del progetto non è nella lista dell'ordine. | Aggiungi in `content/ordine.txt` la riga che ti suggerisce il messaggio, nel punto dove vuoi la card. |
 | "Il file è nella cartella, ma progetto.txt non lo nomina" | Hai caricato un'immagine e non l'hai messa in nessun blocco. | Scrivi il suo nome in un blocco, oppure cancellala dalla cartella. |
 | "palette ... non esiste" | Il nome dei colori è sbagliato. | Scegli uno dei nomi dell'elenco nel messaggio. |
 | "... non è ammesso. Valori possibili: ..." | Hai scritto un valore che il sito non conosce (per esempio `tech: digitale`). | Scrivi uno dei valori dell'elenco (`digital`). |
