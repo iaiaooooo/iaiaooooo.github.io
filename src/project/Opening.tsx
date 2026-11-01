@@ -6,9 +6,9 @@ import { PostIt } from '../components/PostIt.tsx';
 import { labels, type Block, type Note, type Project } from '../content.ts';
 import { Blocks, NotePostIt } from './Notes.tsx';
 
-type Props = { project: Project; first?: Note; lede?: Block; checks: Block[] };
+type Props = { project: Project; first?: Note; text: Block[]; checks: Block[] };
 
-export function Opening({ project: p, first, lede, checks }: Props) {
+export function Opening({ project: p, first, text, checks }: Props) {
   const link = p.link && (
     <p className="mt-4.5 text-base">
       <MarkerLink href={p.link.href} target="_blank" rel="noopener">
@@ -26,7 +26,7 @@ export function Opening({ project: p, first, lede, checks }: Props) {
       ) : (
         <div className="copy-sheet pj-lede rotate-[.6deg] p-[clamp(22px,3vw,36px)] font-ui text-[clamp(1.1rem,1.45vw,1.3rem)] leading-[1.35] md:rotate-[1.2deg]">
           {p.draft && <Draft>{labels.draftProject}</Draft>}
-          {lede && <Blocks id={`${p.slug}-lede`} blocks={[lede]} />}
+          {text.length > 0 && <Blocks id={`${p.slug}-lede`} blocks={text} />}
           {link}
         </div>
       )}

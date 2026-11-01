@@ -81,15 +81,17 @@ test('the five edits of the brief read clean; their usual slips say what is wron
   assert.deepEqual(said(edit('--- image\nmontagne.jpeg', studies.replace('---\n', '\n') + '--- image\nmontagne.jpeg') + '---\n'), ['76 block.unclosed', '106 block.stray']);
 });
 
-test('image lines: hero, an alt with colons, a video and its poster, an image and its phone version', () => {
-  const [b] = parsePage('--- section Bits\nhero a.png\nb.jpeg: Apples: four, on blue\nhero umbrella.mp4 + umbrella-poster.png: An umbrella\nwide.png+wide-phone.png\nc.jpeg:\n---').blocks;
+test('image lines: hero, an alt with colons, a video and its poster, an image and its phone version, a hotlinked image and its size', () => {
+  const [b] = parsePage('--- section Bits\nhero a.png\nb.jpeg: Apples: four, on blue\nhero umbrella.mp4 + umbrella-poster.png: An umbrella\nwide.png+wide-phone.png\nc.jpeg:\nhttps://x.org/d.png 1200x800: Far\n---').blocks;
   assert.deepEqual(b.images.map(({ file, alt, hero, poster, mobile }) => [file, alt, hero, poster, mobile]), [
     ['a.png', undefined, true, undefined, undefined],
     ['b.jpeg', 'Apples: four, on blue', false, undefined, undefined],
     ['umbrella.mp4', 'An umbrella', true, 'umbrella-poster.png', undefined],
     ['wide.png', undefined, false, undefined, 'wide-phone.png'],
     ['c.jpeg', undefined, false, undefined, undefined],
+    ['https://x.org/d.png', 'Far', false, undefined, undefined],
   ]);
+  assert.deepEqual([b.images[5].w, b.images[5].h], [1200, 800]); // a hotlinked draft image carries its size
 });
 
 test('in a post-it: blank lines are paragraphs, a leading space makes any line text, links stay text', () => {

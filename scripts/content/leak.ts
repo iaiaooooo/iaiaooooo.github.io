@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { hashOf } from '../lib/encode.ts';
-import type { Image, Loaded, ProjectSrc } from './load.ts';
+import { imagesOf, type Loaded, type ProjectSrc } from './load.ts';
 import type { Problem } from './problem.ts';
 import { inline } from './prose.ts';
 import { isUrl, isVideo } from './refs.ts';
@@ -20,9 +20,8 @@ const sentences = (text: string) => words(inline(text, () => undefined)).filter(
 // every file of a project, by the content id the image step gives it (video files are named differently)
 function ids(p: ProjectSrc) {
   const out: string[] = [];
-  const images: Image[] = [...(p.cover ? [p.cover] : []), ...p.finished, ...p.process];
-  for (const i of images) {
-    for (const name of [i.file, i.poster, i.mobile, i.webm]) {
+  for (const i of imagesOf(p)) {
+    for (const name of [i.file, i.poster, i.mobile]) {
       const file = name && !isUrl(name) ? join(p.dir, nfc(name)) : '';
       if (file && existsSync(file)) out.push(hashOf(readFileSync(file), isVideo(name!) || /\.webm$/i.test(name!) ? 'video' : undefined));
     }
@@ -37,9 +36,9 @@ export function leakCheck(dist: string, l: Loaded): Problem[] {
   for (const p of drafts) {
     const t = p.fm.title;
     needles.push({ kind: 'indirizzo', what: `/work/${p.slug}/`, title: t, forms: [`/work/${p.slug}/`, `/work/${p.slug}"`] });
-    for (const x of [...(p.fm.credits ?? []), ...p.paras.map((x) => x.text)]) for (const s of sentences(x)) needles.push({ kind: 'testo', what: s, title: t, forms: [s, json(s)] });
+    for (const x of p.paras.map((x) => x.text)) for (const s of sentences(x)) needles.push({ kind: 'testo', what: s, title: t, forms: [s, json(s)] });
     for (const id of new Set(ids(p))) if (!live.has(id)) needles.push({ kind: 'immagine', what: id, title: t, forms: [id] });
-    const urls = [p.fm.link?.url, ...[p.cover, ...p.finished, ...p.process].map((i) => i?.file)].filter((u): u is string => !!u && isUrl(u));
+    const urls = [p.fm.link?.url, ...imagesOf(p).map((i) => i.file)].filter((u): u is string => !!u && isUrl(u));
     for (const u of urls) needles.push({ kind: 'link', what: u, title: t, forms: [u] });
   }
   for (const e of l.timeline ?? []) {

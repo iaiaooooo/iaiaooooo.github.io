@@ -40,7 +40,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: .media
-          key: media-v1-${{ hashFiles('content/**', '!content/**/*.md', '!content/**/*.yaml', '!content/palettes.json', 'scripts/images.ts', 'scripts/lib/encode.ts', 'scripts/lib/emit.ts') }}
+          key: media-v1-${{ hashFiles('content/**', '!content/**/*.md', '!content/**/*.txt', '!content/**/*.yaml', '!content/palettes.json', 'scripts/images.ts', 'scripts/lib/encode.ts', 'scripts/lib/emit.ts') }}
           restore-keys: media-v1-
 
       - run: yarn build

@@ -10,21 +10,13 @@ const Text = z.preprocess((v) => (typeof v === 'number' ? String(v) : v), z.stri
 const Color = z.string().regex(/^(#[0-9a-fA-F]{6}|paper|ink|var\(--(paper|ink)\))$/);
 const Bool = z.boolean();
 
-const Img = z.strictObject({
-  file: Text, caption: Text.optional(), alt: Text.optional(), hero: Bool.optional(), mobile: Text.optional(),
-  poster: Text.optional(), webm: Text.optional(), w: z.number().optional(), h: z.number().optional(),
-});
-const Item = z.preprocess((v) => (typeof v === 'string' ? { file: v } : v), Img); // "- photo.png" is as good as "- { file: photo.png }"
 const techs = ['handmade', 'digital'] as const satisfies readonly Tech[];
 
+// The fields on top of progetto.txt (the loader has already turned tech into a list, order into a number, true/false into booleans).
 export const Project = z.strictObject({
-  title: Text, kind: Text,
-  tech: z.preprocess((v) => (typeof v === 'string' ? [v] : v), z.array(z.enum(techs)).min(1)),
+  title: Text, kind: Text, tech: z.array(z.enum(techs)).min(1),
   palette: Text.optional(), order: z.number().optional(), year: Text.optional(), context: Text.optional(), role: Text.optional(),
-  with: Text.optional(), credits: z.preprocess((v) => (typeof v === 'string' ? [v] : v), z.array(Text).min(1)).optional(),
-  link: z.strictObject({ label: Text, url: Text }).optional(),
-  boards: Bool.optional(), processTitle: Text.optional(), draft: Bool,
-  cover: z.union([Text, Img]).optional(), finished: z.array(Item).optional(), process: z.array(Item).optional(),
+  with: Text.optional(), link: z.strictObject({ label: Text, url: Text }).optional(), boards: Bool.optional(), draft: Bool,
 });
 
 const Entry = z.strictObject({
@@ -55,7 +47,7 @@ export const Site = z.strictObject({
 
 export const LABELS = [
   'navWork', 'navAbout', 'navHi', 'filterAll', 'filterHandmade', 'filterDigital', 'shuffle', 'swatch', 'now', 'kindWork',
-  'kindStudy', 'copy', 'copied', 'back', 'myPart', 'with', 'workTable', 'sheets', 'more', 'fewer', 'nextOnTable', 'allWork',
+  'kindStudy', 'copy', 'copied', 'back', 'myPart', 'with', 'sheets', 'more', 'fewer', 'nextOnTable', 'allWork',
   'draft', 'draftProject', 'notFound', 'notFoundTitle',
 ] as const;
 export const Labels = z.strictObject(Object.fromEntries(LABELS.map((k) => [k, Text])) as Record<(typeof LABELS)[number], typeof Text>);
@@ -96,7 +88,7 @@ function allowedAt(schema: unknown, path: Path): string[] {
 }
 
 const at = (data: unknown, path: Path) => path.reduce<any>((v, k) => v?.[k], data);
-// "finished[2].file"
+// "socials[2].url"
 export const name = (path: Path) => path.reduce<string>((s, p) => (typeof p === 'number' ? `${s}[${p + 1}]` : s ? `${s}.${p}` : String(p)), '');
 
 export function check<S extends z.ZodType>(schema: S, data: unknown, file: string, doc: Parsed): { data?: z.output<S>; problems: Problem[] } {

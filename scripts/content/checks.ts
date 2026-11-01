@@ -1,6 +1,7 @@
 // What a file alone cannot tell: does the named picture exist, the palette, the project, the link? One Problem per finding.
 import type { Problem } from './problem.ts';
-import type { Image, Loaded, ProjectSrc } from './load.ts';
+import { imagesOf, type Loaded, type ProjectSrc } from './load.ts';
+import { textBlocks } from './prose.ts';
 import { isUrl, isVideo } from './refs.ts';
 import { closest, nfc } from './text.ts';
 import type { Parsed, Path } from './yaml.ts';
@@ -46,19 +47,16 @@ export function checkContent(l: Loaded): Problem[] {
     const level = draft ? 'warn' : 'error'; // a half-written draft is allowed to be incomplete
     const exists = (name: string) => p.files.some((x) => nfc(x) === nfc(name));
 
-    const refs: { name: string; path: Path; field: string }[] = [];
-    const images: Image[] = [...(p.cover ? [p.cover] : []), ...p.finished, ...p.process];
-    for (const i of images) {
-      const last = i.path;
-      const prefix = i.path.length === 1 ? [] : i.path.slice(0, -1); // a cover written as a plain name has no `file` key
+    const refs: { name: string; line: number }[] = [];
+    for (const i of imagesOf(p)) {
       if (isUrl(i.file)) {
-        if (!draft) add('error', file, p.doc, last, 'url.remote', { file: i.file });
-        else if (!i.w || !i.h) add('error', file, p.doc, last, 'url.size', { file: i.file });
+        if (!draft) add('error', file, p.doc, i.line, 'url.remote', { file: i.file });
+        else if (!i.w || !i.h) add('error', file, p.doc, i.line, 'url.size', { file: i.file });
         continue;
       }
-      refs.push({ name: i.file, path: last, field: String(i.path[0]) });
-      if (isVideo(i.file) && !i.poster) add('error', file, p.doc, last, 'video.poster', { file: i.file });
-      for (const k of ['poster', 'mobile', 'webm'] as const) if (i[k]) refs.push({ name: i[k]!, path: [...prefix, k], field: String(i.path[0]) });
+      refs.push({ name: i.file, line: i.line });
+      if (isVideo(i.file) && !i.poster) add('error', file, p.doc, i.line, 'video.poster', { file: i.file });
+      for (const k of ['poster', 'mobile'] as const) if (i[k]) refs.push({ name: i[k]!, line: i.line });
     }
     // between two equally close names, suggest the file nobody uses yet ("ombrellino02.png": 0 is taken, 2 is free)
     const named = new Set(refs.map((r) => nfc(r.name)));
@@ -66,28 +64,22 @@ export function checkContent(l: Loaded): Problem[] {
     for (const r of refs) {
       if (exists(r.name)) continue;
       const near = closest(r.name, media);
-      add('error', file, p.doc, r.path, 'ref.file', { file: r.name, near, caseOnly: !!near && nfc(near).toLowerCase() === nfc(r.name).toLowerCase(), files: [...media].sort() });
+      add('error', file, p.doc, r.line, 'ref.file', { file: r.name, near, caseOnly: !!near && nfc(near).toLowerCase() === nfc(r.name).toLowerCase(), files: [...media].sort() });
     }
 
     if (!f.palette) add('warn', file, p.doc, [], 'palette.missing', { default: l.site?.defaultPalette, allowed: palettes });
     else if (!palettes.includes(f.palette)) add('error', file, p.doc, ['palette'], 'ref.palette', { value: f.palette, allowed: palettes, suggestion: closest(f.palette, palettes), default: l.site?.defaultPalette });
-    if (!p.cover && !p.finished.length) add(level, file, p.doc, [], 'cover.missing', {});
-    if (!p.paras.length) add(level, file, p.doc, [], 'text.missing', {});
-    for (const b of p.notes.flatMap((n) => n.blocks)) if (b.t === 'check' && b.items.length > 5) add('warn', file, p.doc, b.items[0].line, 'check.long', { count: b.items.length });
-    // from the second note on, each post-it sits beside a finished image, in order: one without an image is not shown
-    const pictures = p.cover ? p.finished.length : Math.max(0, p.finished.length - 1);
-    const alone = p.notes.length - 1 - pictures;
-    if (p.notes.some((n) => n.title) && (p.cover || p.finished.length) && alone > 0) {
-      add(level, file, p.doc, p.notes[pictures + 1].title?.line ?? 1, 'notes.unpaired', { count: alone, notes: p.notes.length, pictures });
-    }
+    const notes = p.blocks.flatMap((b) => (b.note ? [b.note] : []));
+    if (!notes.some((n) => n.text.some((x) => x.text))) add(level, file, p.doc, [], 'text.missing', {});
+    for (const b of notes.flatMap((n) => textBlocks(n.text))) if (b.t === 'check' && b.items.length > 5) add('warn', file, p.doc, b.items[0].line, 'check.long', { count: b.items.length });
     // the year is a fact of the page (the line above the title), not a credit
-    (f.credits ?? []).forEach((c, i) => /^\d{4}\b/.test(c) && add('warn', file, p.doc, p.doc.lineOf(['credits', i]) ?? p.doc.lineOf(['credits']) ?? 1, 'credits.year', { text: c }));
+    const credits = p.blocks.find((b) => b.type === 'cover')?.labels ?? [];
+    for (const c of credits) if (/^\d{4}\b/.test(c.text)) add('warn', file, p.doc, c.line, 'credits.year', { text: c.text });
     if (f.link && !linkOk(f.link.url)) add('error', file, p.doc, ['link', 'url'], 'link.scheme', { field: 'link.url', href: f.link.url });
 
     const texts: [string, number | undefined, string | undefined][] = [
       ['title', p.doc.lineOf(['title']), f.title], ['kind', p.doc.lineOf(['kind']), f.kind],
       ['context', p.doc.lineOf(['context']), f.context], ['role', p.doc.lineOf(['role']), f.role],
-      ...(f.credits ?? []).map((c): [string, number | undefined, string] => ['credits', p.doc.lineOf(['credits']), c]),
       ...p.paras.map((x): [string, number, string] => ['text', x.line, x.text]),
     ];
     for (const [field, line, text] of texts) {
@@ -95,15 +87,17 @@ export function checkContent(l: Loaded): Problem[] {
       if (found) add('warn', file, p.doc, line ?? 1, 'placeholder', { field, text: text!.length > 60 ? text!.slice(0, 57) + '...' : text, found });
     }
     for (const x of p.paras) {
-      const kind = /^\d+\.\s/.test(x.text) ? 'list' : /!\[/.test(x.text) ? 'image' : /<\/?[a-z][^>]*>/i.test(x.text) ? 'html' : undefined;
+      const kind = /^\d+\.\s/.test(x.text) ? 'list' : /!\[/.test(x.text) ? 'image' : undefined; // HTML is a rule of page.ts
       if (kind) add('warn', file, p.doc, x.line, 'prose.unsupported', { kind });
       for (const [, href] of x.text.matchAll(/\]\(([^)\s]+)\)/g)) {
         if (!linkOk(href)) add('error', file, p.doc, x.line, 'link.scheme', { field: 'text', href });
         else if (href.startsWith('project:')) project(file, p.doc, x.line, href.slice(8), 'text', f);
       }
     }
-    const loose = [...p.finished, ...p.process].filter((i) => !i.alt && !i.caption).length;
-    if (loose) add('warn', file, p.doc, [], 'alt.missing', { count: loose, total: p.finished.length + p.process.length });
+    // the cover says what it is by itself; under an image, its label is a description too
+    const loose = p.blocks.filter((b) => b.type !== 'cover').flatMap((b) => b.images.filter((i) => !i.alt && !(b.type === 'image' && b.labels.length)));
+    const total = p.blocks.filter((b) => b.type !== 'cover').flatMap((b) => b.images).length;
+    if (loose.length) add('warn', file, p.doc, loose[0].line, 'alt.missing', { count: loose.length, total });
     if (f.order !== undefined || !draft) orders.set(f.order ?? 0, [...(orders.get(f.order ?? 0) ?? []), f.title]);
   }
   for (const [order, titles] of orders) if (titles.length > 1) add('warn', 'content/projects', undefined, [], 'order.tie', { order, titles });

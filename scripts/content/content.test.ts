@@ -39,13 +39,14 @@ test('production: draft images are not listed, staging lists them', () => {
   assert.equal(make({}, true).refs.some((r) => r.key.includes('Lab Notes')), true);
 });
 
-test('a text without titles is the sheet beside the cover; "## title" starts a post-it; lines, lists and checklists keep their shape', () => {
+test('the sheet or the post-it beside the cover, a post-it beside an image; lines, lists and checklists keep their shape', () => {
   const sheet = make().content.projects[0].opening;
   assert.deepEqual([sheet?.sheet, sheet?.title, sheet?.blocks.map((b) => b.t)], [true, undefined, ['p', 'p']]);
-  const body = 'Opening, line one.\nLine two.\n\n## The box\nFour editions.\n- **Spring:** pastries\n- Summer\n\n- [x] observe\n- [ ] simplify\n';
-  const p = make({ 'projects/menu/index.md': '---\ntitle: M\nkind: K\ntech: [digital]\ndraft: false\ncover: cover.png\nfinished: [a.png]\ncredits: ["Art direction: Someone", "[A studio](https://e.org)"]\n---\n' + body }).content.projects[0];
-  assert.deepEqual([p.opening?.sheet, p.opening?.title], [false, undefined]); // beside a titled note, the first text is a post-it too
-  assert.deepEqual(p.opening?.blocks, [{ t: 'p', lines: [[{ t: 'text', v: 'Opening, line one.' }], [{ t: 'text', v: 'Line two.' }]] }]);
+  const cover = '--- cover\ncover.png\nlabel: Art direction: Someone\nlabel: [A studio](https://e.org)\nnote: Opening\nLine one.\nLine two.\n---';
+  const box = '--- image\na.png\nnote: The box\nFour editions.\n- **Spring:** pastries\n- Summer\n\n- [x] observe\n- [ ] simplify\n---';
+  const p = make({ 'projects/menu/progetto.txt': `title: M\nkind: K\ntech: digital\ndraft: false\n\n${cover}\n\n${box}\n` }).content.projects[0];
+  assert.deepEqual([p.opening?.sheet, p.opening?.title], [false, 'Opening']);
+  assert.deepEqual(p.opening?.blocks, [{ t: 'p', lines: [[{ t: 'text', v: 'Line one.' }], [{ t: 'text', v: 'Line two.' }]] }]);
   const [first] = p.blocks;
   assert.equal(first.t === 'image' && first.note?.title, 'The box');
   const [para, list, check] = first.t === 'image' ? first.note!.blocks : [];
@@ -56,21 +57,22 @@ test('a text without titles is the sheet beside the cover; "## title" starts a p
   assert.equal(p.credits[1].role, undefined); // the colon of https: is not a role
 });
 
-test('alt falls back to the caption, then to "<title>, image N of M"; the cover says what it is', () => {
+test('alt falls back to the label under the image, then to "<title>, image N of M"; the cover says what it is', () => {
   const [cover, a, b] = pictures(make().content.projects[0]);
   assert.equal(a.alt, 'First one');
   assert.equal(b.alt, 'Menu, image 2 of 2');
   assert.equal(cover.alt, 'Menu: patterns');
 });
 
-test('index.md as blocks: post-its beside the finished images in order; 4 process images make a section, fewer join the plates', () => {
-  const sheets = Object.fromEntries(['p1', 'p2', 'p3', 'p4'].map((n) => [`projects/menu/${n}.png`, png(n)]));
-  const page = (process: string) =>
-    make({ ...sheets, 'projects/menu/index.md': `---\ntitle: M\nkind: K\ntech: [digital]\ndraft: false\ncover: cover.png\nfinished: [a.png, b.png]\n${process}---\n## One\nx\n\n## Two\ny\n` }).content.projects[0];
-  const shape = (p: Project) => [p.opening?.title, ...p.blocks.map((x) => (x.t === 'section' ? `${x.title} ${x.images.length}` : x.t === 'image' ? (x.note?.title ?? 'image') : 'group'))];
-  assert.deepEqual(shape(page('process: [p1.png, p2.png, p3.png, p4.png]\nprocessTitle: Variants\n')), ['One', 'Two', 'image', 'Variants 4']);
-  assert.deepEqual(shape(page('process: [p1.png, p2.png, p3.png, p4.png]\n')), ['One', 'Two', 'image', 'workTable 4']); // the label of the fixture
-  assert.deepEqual(shape(page('process: [p1.png, p2.png]\n')), ['One', 'Two', 'image', 'image', 'image']);
+test('the blocks in her order; a draft that breaks the rules is still drawn (an empty block is left out, a group of one is an image)', () => {
+  const sheets = Object.fromEntries(['p1', 'p2', 'p3'].map((n) => [`projects/menu/${n}.png`, png(n)]));
+  const shape = (draft: boolean, blocks: string) =>
+    make({ ...sheets, 'projects/menu/progetto.txt': `title: M\nkind: K\ntech: digital\ndraft: ${draft}\n\n--- cover\ncover.png\n---\n\n${blocks}` }, true)
+      .content.projects.find((p) => p.title === 'M')!
+      .blocks.map((b) => (b.t === 'section' ? `section:${b.title}:${b.images.length}` : b.t === 'group' ? `group:${b.images.length}:${b.label}:${b.note?.title}` : `image:${b.label}`));
+  const page = '--- group\np1.png\np2.png\nlabel: Two\nnote: N\nx\n---\n\n--- image\na.png\nlabel: Caption\n---\n\n--- section Sketches\np3.png\nb.png\n---\n';
+  assert.deepEqual(shape(false, page), ['group:2:Two:N', 'image:Caption', 'section:Sketches:2']);
+  assert.deepEqual(shape(true, '--- group\np1.png\n---\n\n--- image\n---\n\n--- section\np2.png\n---\n'), ['image:undefined', 'section::1']);
 });
 
 test('timeline: newest first, dates derived, one current job, a draft entry loses its pull tab in production', () => {

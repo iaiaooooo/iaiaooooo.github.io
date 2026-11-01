@@ -6,8 +6,8 @@ Questa cartella contiene il sito. Tutto quello che si legge sul sito (testi, imm
 
 | Cosa | Dove | A cosa serve |
 |---|---|---|
-| I progetti | `content/projects/<nome>/index.md` | Una cartella per progetto: il testo e, accanto, le immagini. |
-| Il modello | `content/projects/_template/index.md` | Da copiare per fare un progetto nuovo. Ogni riga ha un commento che spiega cosa scrivere. |
+| I progetti | `content/projects/<nome>/progetto.txt` | Una cartella per progetto: la pagina e, accanto, le immagini. |
+| Il modello | `content/projects/_template/progetto.txt` | Da copiare per fare un progetto nuovo. Ha un esempio di ogni blocco, con un commento che spiega cosa scrivere. |
 | La prima pagina e la cartolina | `content/site.yaml` | I testi del foglio di benvenuto, del percorso, della cartolina, i link social. |
 | Chi sono | `content/about.md` | I paragrafi di "It's me" e i biglietti. |
 | Il percorso | `content/timeline.yaml` | Le esperienze di "How I got here". |
@@ -19,9 +19,9 @@ Questa cartella contiene il sito. Tutto quello che si legge sul sito (testi, imm
 
 Ogni file ha dei campi nella forma `nome: valore`. Cambia sempre e solo **quello che sta dopo i due punti**.
 
-1. **Due punti e cancelletto vanno tra virgolette.** Se il testo contiene `:` oppure `#`, scrivilo così: `context: "Tesi: IED Torino"`.
-2. **Gli spazi a inizio riga contano.** Usa gli spazi, mai il tasto Tab, e allinea le righe di un elenco una sotto l'altra.
-3. **I nomi dei file si scrivono esattamente come sono.** `Foto1.PNG` non è `foto1.png`.
+1. **Nei file `.yaml` e in `about.md`, due punti e cancelletto vanno tra virgolette.** Se il testo contiene `:` oppure `#`, scrivilo così: `context: "Tesi: IED Torino"`. In `progetto.txt` invece no: due punti, virgolette e `&` sono testo normale.
+2. **Nei file `.yaml` gli spazi a inizio riga contano.** Usa gli spazi, mai il tasto Tab, e allinea le righe di un elenco una sotto l'altra.
+3. **I nomi dei file si scrivono esattamente come sono.** `Foto1.PNG` non è `foto1.png`. E niente spazi nei nomi dei file.
 
 Le righe che cominciano con `#` sono appunti: il sito le ignora.
 
@@ -33,34 +33,91 @@ Le righe che cominciano con `#` sono appunti: il sito le ignora.
 4. Clicca **Commit changes** (in verde), poi di nuovo **Commit changes**.
 5. Aspetta la spunta verde (vedi sotto). Dopo qualche minuto il sito è aggiornato.
 
-## Il testo di un progetto: fogli e post-it
+## La pagina di un progetto: `progetto.txt`
 
-Il testo sta in `index.md`, sotto la seconda riga di `---`. Si scrive come un messaggio:
+**In una frase:** in cima ci sono i campi del progetto; sotto, la pagina è fatta di **blocchi**, dall'alto in basso, e ogni blocco comincia con una riga `--- tipo` e finisce con una riga `---` da sola.
+
+Un esempio completo:
+
+```
+title: Texture
+kind: Collage
+tech: handmade
+palette: kraft
+year: 2023
+draft: false
+
+--- cover
+texture.png
+label: Photos: Nome Cognome
+sheet:
+One sheet of paper, cut into a simple shape: a triangle.
+From it, three illustrations, each with its own texture.
+
+- [x] cut the shape
+- [x] let the texture do the talking
+---
+
+--- image
+texturepizza.png: A slice of pizza cut from red paper
+label: Pizza, collage on kraft paper
+---
+
+--- group
+texturegelato.png
+texturecostume.png
+label: Two more textures
+note: Why a triangle?
+The shape stays the same: only the surface changes.
+---
+
+--- section Sketches
+schizzo1.jpg
+schizzo2.jpg
+schizzo3.jpg
+---
+```
+
+**I blocchi:**
+
+| Blocco | Cosa mostra | Immagini |
+|---|---|---|
+| `--- cover` | La copertina: il primo blocco, uno solo. Accanto, il testo d'apertura. | 1 |
+| `--- image` | Un'immagine grande, da sola sulla sua riga. | 1 |
+| `--- group` | Un gruppo di fogli più piccoli, sparsi sul tavolo: toccandone uno si ingrandisce. | da 2 a 6 |
+| `--- section Titolo` | Una sezione con il suo titolo, come un tavolo di lavoro: fogli piccoli, 4 per riga. | quante vuoi |
+
+**Dentro un blocco**, sempre in quest'ordine:
+
+1. **le immagini**, una per riga, di fila (senza righe vuote in mezzo). Dopo il nome e i due punti puoi scrivere la descrizione per chi non vede lo schermo: `texturepizza.png: A slice of pizza cut from red paper`;
+2. **`label:`**, se vuoi, il cartellino: sotto la copertina sono i credits, una riga `label:` per voce nella forma `Ruolo: Nome`; sotto un'immagine è la didascalia; sotto un gruppo il cartellino corto. Una sezione non ha label;
+3. **il testo**, se vuoi: `note: Titolo` è un post-it (il titolo serve sempre), con il testo nelle righe sotto, fino alla `---`. Nella copertina puoi scrivere invece `sheet:`: il testo va su un foglio di carta, e le spunte su un post-it attaccato sotto. Una sezione non ha testo.
+
+**Il testo** si scrive come un messaggio:
 
 - **Se vai a capo, sul sito va a capo.** Una riga vuota separa i paragrafi.
-- **Una spunta disegnata:** comincia la riga con `- [x] `. Più righe di fila fanno una lista di spunte su un post-it.
-- **Un elenco semplice:** comincia la riga con `- `. Per esempio `- **Spring:** Alquerque with pastries`.
-- **Più post-it:** una riga che comincia con `## ` è il titolo di un post-it. Tutto quello che segue, fino al prossimo `## `, va dentro quel post-it.
+- **Una spunta disegnata:** comincia la riga con `- [x] `. **Un elenco semplice:** comincia la riga con `- `.
+- `*corsivo*`, `**grassetto**`, un link `[così](https://www.esempio.it)`, un altro progetto `[così](project:nome-della-cartella)`.
 
-Senza nessun `## `, il primo paragrafo va sul foglio accanto alla copertina e le spunte su un post-it attaccato sotto. Con i `## `, il primo post-it va accanto alla copertina e dal secondo in poi ognuno si attacca a un'immagine di `finished`, nell'ordine in cui le hai scritte. Per cambiare quale immagine va con quale post-it, cambia l'ordine delle righe in `finished`.
+**Per spostare un blocco**, seleziona dalla sua riga `--- tipo` fino alla sua riga `---` compresa, taglia e incolla dove vuoi.
 
-I credits (con chi e per chi hai lavorato) sono il campo `credits:` in cima al file: compaiono su un cartellino sotto la copertina, come accanto a un'opera in un museo. Una riga per voce, nella forma `"Ruolo: Nome"`. Il modello spiega come si scrive. L'anno non va lì: scrivilo nel campo `year:`, che compare nella riga sopra il titolo, accanto al tipo di lavoro.
+**Una sola trappola:** una riga di testo che comincia con una parola minuscola e i due punti, per esempio `result: it worked`, viene letta come una parola del formato e dà errore. Metti uno spazio all'inizio della riga, oppure la maiuscola: `Result: it worked`.
 
 ## Aggiungere un progetto
 
 1. **Sul tuo computer** crea una cartella. Il suo nome diventa l'indirizzo: la cartella `caffe-platti` diventa `/work/caffe-platti/`. Usa solo minuscole, senza spazi e senza accenti.
 2. Metti nella cartella le immagini. Vanno bene **JPG e PNG**. Non vanno bene le foto HEIC dell'iPhone: esportale in JPG. Ogni immagine deve pesare meno di 20 MB.
-3. Su GitHub apri `content/projects/_template/index.md`, clicca **Raw**, copia tutto il testo e salvalo come `index.md` **dentro la tua cartella**.
-4. Apri `index.md` e compila i campi. I commenti in italiano spiegano ogni riga. Dove c'è scritto `TODO`, sostituisci il testo. `draft: true` è già scritto: il progetto resta nascosto.
+3. Su GitHub apri `content/projects/_template/progetto.txt`, clicca **Raw**, copia tutto il testo e salvalo come `progetto.txt` **dentro la tua cartella**.
+4. Apri `progetto.txt` e compila i campi e i blocchi. I commenti in italiano spiegano ogni riga. Dove c'è scritto `TODO`, sostituisci il testo; i blocchi che non ti servono, cancellali. `draft: true` è già scritto: il progetto resta nascosto.
 5. Su GitHub vai in `content/projects`, clicca **Add file**, poi **Upload files**.
-6. **Trascina la cartella intera** (con `index.md` e le immagini dentro) e clicca **Commit changes**.
+6. **Trascina la cartella intera** (con `progetto.txt` e le immagini dentro) e clicca **Commit changes**.
 7. Aspetta la spunta verde (vedi sotto).
 
 ## Pubblicare un progetto
 
 Un progetto con `draft: true` non compare sul sito. Per pubblicarlo:
 
-1. Apri il suo `index.md` e clicca la matita.
+1. Apri il suo `progetto.txt` e clicca la matita.
 2. Cambia `draft: true` in `draft: false`.
 3. Clicca **Commit changes**.
 4. Aspetta la spunta verde: dopo qualche minuto il progetto è online.
@@ -89,7 +146,7 @@ Con la croce rossa:
 Ogni messaggio ti dice **dove** (il file e il numero di riga), **cosa non va** e **come si sistema**, con un esempio da copiare. Per esempio:
 
 ```
-✗ content/projects/umbrella/index.md, riga 15
+✗ content/projects/umbrella/progetto.txt, riga 28
   Il file "ombrellino02.png" non è nella cartella del progetto.
   Nella cartella ci sono: ombrellino0.png, ombrellino1.png, ombrellino2.png, ombrellino3.png.
   Forse intendevi "ombrellino2.png"?
@@ -101,12 +158,19 @@ Gli errori che capitano più spesso:
 
 | Cosa vedi | Cosa è successo | Cosa fare |
 |---|---|---|
-| "Il testo contiene i due punti" | C'è un `:` dentro un testo. | Metti il testo tra virgolette: `context: "Tesi: IED Torino"`. |
-| "Hai aperto delle virgolette ma non le hai chiuse" | Manca una `"`. | Aggiungi le virgolette alla fine del testo. |
+| "Il blocco ... che comincia qui non è chiuso" | Manca la riga `---` alla fine del blocco. | Aggiungi una riga `---` da sola dove il blocco finisce. |
+| "Questa riga è fuori da un blocco" | Manca la riga `--- tipo` sopra, oppure hai spostato un blocco e un pezzo è rimasto indietro. | Aggiungi `--- image` (o il tipo giusto) sopra, oppure sposta il pezzo nel suo blocco. |
+| "La parola ... non esiste. Forse intendevi ...?" | Una parola come `label:` o `note:` è scritta male. | Scrivila come ti suggerisce il messaggio, tutta in minuscolo. |
+| "La riga comincia con ... e viene letta come una parola" | Una riga di testo comincia con una parola minuscola e i due punti. | Metti uno spazio all'inizio della riga, oppure la maiuscola. |
+| "Un gruppo ha da 2 a 6 immagini" | Un gruppo ha troppe o troppo poche immagini. | Dividilo in due gruppi, oppure per un'immagine sola scrivi `--- image`. |
 | "Il file ... non è nella cartella" | Il nome dell'immagine è scritto diverso da come si chiama davvero. | Copia il nome che ti suggerisce il messaggio. |
+| "Il file è nella cartella, ma progetto.txt non lo nomina" | Hai caricato un'immagine e non l'hai messa in nessun blocco. | Scrivi il suo nome in un blocco, oppure cancellala dalla cartella. |
 | "palette ... non esiste" | Il nome dei colori è sbagliato. | Scegli uno dei nomi dell'elenco nel messaggio. |
 | "... non è ammesso. Valori possibili: ..." | Hai scritto un valore che il sito non conosce (per esempio `tech: digitale`). | Scrivi uno dei valori dell'elenco (`digital`). |
 | "È un formato dell'iPhone" | Hai caricato una foto HEIC. | Esportala in JPG (qualità 85) e caricala di nuovo. |
+| "Il testo contiene i due punti" (in un file `.yaml`) | C'è un `:` dentro un testo. | Metti il testo tra virgolette: `context: "Tesi: IED Torino"`. |
+
+In una bozza, gli errori che riguardano solo com'è la pagina (un gruppo con un'immagine sola, la copertina che manca) restano avvisi: il sito si aggiorna lo stesso.
 
 Gli **avvisi** (con il simbolo ⚠) non bloccano niente: il sito si aggiorna lo stesso. Dicono che qualcosa si può migliorare, per esempio un testo provvisorio che hai dimenticato o un'immagine senza descrizione.
 
@@ -134,3 +198,5 @@ yarn preview              # il sito di yarn build, senza bozze, anche lui sulla 
 - Dopo la build, `scripts/leak-check.ts` cerca nel sito pubblicato indirizzo, testo, immagini e link di ogni bozza, e fa fallire la build se ne trova.
 - Una palette nuova si aggiunge a mano in `content/palettes.json`: il controllo verifica i contrasti.
 - Una GIF sopra 1 MB non è accettata: va convertita in MP4 con il comando che il controllo stampa.
+- In `progetto.txt` una riga immagine ha tre forme che scrivi tu, non Ilaria: `hero nome.png` (l'immagine può andare sul tavolo della home), `video.mp4 + poster.png` (con un'immagine, il secondo file è la versione per il telefono) e `https://.../a.png 1200x800` (un'immagine presa da internet, solo nelle bozze, con le sue misure).
+- Il formato di `progetto.txt` lo legge `scripts/content/page.ts` (le regole e i test sono lì).

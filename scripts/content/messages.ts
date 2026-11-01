@@ -8,7 +8,7 @@ const list = (a: unknown) => (a as string[]).join(', ');
 const last = (field: unknown) => String(field).split('.').pop()!.replace(/\[\d+\]/g, '');
 const TYPE: Record<string, string> = { string: 'un testo', number: 'un numero', boolean: 'true oppure false', array: 'un elenco', object: 'un gruppo di campi' };
 const EXAMPLE: Record<string, string> = {
-  title: 'title: Caffè Platti', kind: 'kind: Rebranding & packaging', tech: 'tech: [handmade, digital]', draft: 'draft: false',
+  title: 'title: Caffè Platti', kind: 'kind: Rebranding & packaging', tech: 'tech: handmade, digital', draft: 'draft: false',
   file: 'file: foto.png', label: 'label: See the full project', url: 'url: "https://www.behance.net/..."', palette: 'palette: platti',
 };
 const didYouMean = (s: unknown) => (s ? [`Forse intendevi ${q(s)}?`] : []);
@@ -31,7 +31,7 @@ export function message(p: Problem): string[] {
     case 'yaml.quoteInside':
       return ['Dopo le virgolette c\'è altro testo, e il file non lo capisce.', ...(quoted(a.text, "'") ? [`Se il testo contiene delle virgolette, mettilo tutto tra apici singoli:  ${quoted(a.text, "'")}`] : ['Se il testo contiene delle virgolette, mettilo tutto tra apici singoli: \'Il "mio" testo\'.'])];
     case 'yaml.indent':
-      return ['Gli spazi all\'inizio della riga non sono allineati.', 'Gli elementi di un elenco iniziano tutti nella stessa colonna, e si usano solo spazi (mai il tasto Tab). Per esempio:', '  finished:', '    - { file: foto1.png }', '    - { file: foto2.png }'];
+      return ['Gli spazi all\'inizio della riga non sono allineati.', 'Gli elementi di un elenco iniziano tutti nella stessa colonna, e si usano solo spazi (mai il tasto Tab). Per esempio:', '  socials:', '    - { id: instagram, label: Instagram, url: "https://..." }', '    - { id: behance, label: Behance, url: "https://..." }'];
     case 'yaml.duplicate':
       return [`Il campo ${q(a.key)} compare due volte. Tieni una riga sola.`];
     case 'yaml.start':
@@ -43,7 +43,7 @@ export function message(p: Problem): string[] {
     case 'json.syntax':
       return ['Il file non si legge. Controlla le virgole, le virgolette e le parentesi graffe { }.', `Dettaglio per Luca: ${a.detail}`];
     case 'frontmatter.missing':
-      return ['Il file deve cominciare con una riga di tre trattini ---, poi i campi, poi di nuovo ---.', 'Parti da content/projects/_template/index.md: copialo e compilalo.'];
+      return ['Il file deve cominciare con una riga di tre trattini ---, poi i campi, poi di nuovo ---.', 'Se non sai come rimetterlo a posto, scrivi a Luca.'];
     case 'frontmatter.unclosed':
       return ['Manca la seconda riga di tre trattini --- che chiude i campi in alto.', 'Mettila dopo l\'ultimo campo, prima del testo.'];
 
@@ -66,8 +66,8 @@ export function message(p: Problem): string[] {
     case 'field.invalid':
       return [`Il campo ${q(a.field)} non è scritto bene (${a.detail}). Guarda l'esempio nel modello _template.`];
 
-    case 'project.noIndex':
-      return [`La cartella ${q(a.folder)} non contiene il file index.md, quindi il sito non vede il progetto.`, 'Copia content/projects/_template/index.md dentro la cartella e compilalo.'];
+    case 'project.noPage':
+      return [`La cartella ${q(a.folder)} non contiene il file progetto.txt, quindi il sito non vede il progetto.`, 'Copia content/projects/_template/progetto.txt dentro la cartella e compilalo.'];
     case 'slug.empty':
       return [`Dal nome della cartella ${q(a.folder)} non si può ricavare un indirizzo (servono lettere o numeri).`, 'Dai alla cartella un nome come "caffe-platti".'];
     case 'slug.collision':
@@ -97,9 +97,9 @@ export function message(p: Problem): string[] {
     case 'url.remote':
       return [`L'immagine ${q(a.file)} è un indirizzo internet. Nei progetti pubblicati servono file caricati nella cartella.`, 'Scarica l\'immagine, caricala nella cartella del progetto e scrivi solo il nome del file.'];
     case 'url.size':
-      return [`Un'immagine con un indirizzo internet (ammessa solo nelle bozze) ha bisogno delle misure.`, 'Scrivi così:  - { file: "https://...", w: 1200, h: 800 }'];
+      return [`Un'immagine con un indirizzo internet (ammessa solo nelle bozze) ha bisogno delle misure.`, 'Scrivi la larghezza e l\'altezza dopo l\'indirizzo:  https://.../immagine.png 1200x800'];
     case 'video.poster':
-      return [`Il video ${q(a.file)} ha bisogno di un'immagine di copertina.`, 'Scrivi così:  - { file: ombrellino.mp4, poster: ombrellino-poster.png }'];
+      return [`Il video ${q(a.file)} ha bisogno di un'immagine di copertina.`, 'Scrivi così:  ombrellino.mp4 + ombrellino-poster.png'];
     case 'link.scheme':
       return [`Il link ${q(a.href)} non è ammesso (${a.field}).`, 'Si possono usare solo: https://... , mailto:... , #sezione (per esempio #path) e project:nome-cartella.', ...(String(a.href).startsWith('http://') ? ['Scrivi https:// al posto di http://.'] : [])];
     case 'email.bad':
@@ -114,22 +114,18 @@ export function message(p: Problem): string[] {
       return [`Ci sono due palette con il nome ${q(a.name)}. Ogni nome si usa una volta sola.`];
     case 'palette.missing':
       return [`Nessuna palette scelta: il progetto userà la palette di riserva${a.default ? ` (${a.default})` : ''}.`, `Aggiungi una riga come  palette: ${(a.allowed as string[])[0] ?? 'platti'}  con uno di questi nomi: ${list(a.allowed)}.`];
-    case 'cover.missing':
-      return ['Il progetto non ha nessuna immagine di copertina.', 'Scrivi  cover: nomefile.png  (oppure metti almeno un\'immagine in finished).'];
     case 'text.missing':
-      return ['Il progetto non ha nessun testo.', 'Scrivi almeno un paragrafo sotto la seconda riga di ---.'];
+      return ['Il progetto non ha nessun testo.', 'Nella copertina, sotto l\'immagine, scrivi  sheet:  e il testo sotto (il foglio di carta), oppure  note: Titolo  per un post-it.'];
     case 'credits.year':
-      return [`${q(a.text)} comincia con un anno: l'anno non va sul cartellino dei credits.`, 'Scrivilo nel campo  year: "2022"  : compare nella riga sopra il titolo, accanto al tipo di lavoro.', ...(/^\d{4}$/.test(String(a.text)) ? [] : ['Il resto della riga, per chi o dove, va nel campo  context:'])];
+      return [`${q(a.text)} comincia con un anno: l'anno non va sul cartellino dei credits.`, 'Scrivilo nel campo  year: 2022  in cima al file: compare nella riga sopra il titolo, accanto al tipo di lavoro.', ...(/^\d{4}$/.test(String(a.text)) ? [] : ['Il resto della riga, per chi o dove, va nel campo  context:'])];
     case 'check.long':
       return [`Questa lista di spunte ha ${a.count} righe: su un post-it ne stanno bene al massimo 5.`, 'Si pubblica lo stesso, ma prova ad accorciarla o a dividerla tra due note.'];
-    case 'notes.unpaired':
-      return [`${a.count === 1 ? 'Una nota resta' : `${a.count} note restano`} senza un'immagine accanto: ci sono ${a.notes} note e ${a.pictures} immagini in finished.`, 'La prima nota va accanto alla copertina; dalla seconda in poi ogni nota si attacca a un\'immagine di finished, nell\'ordine. Le note in più non si vedono sul sito.', 'Aggiungi un\'immagine in finished, oppure togli la nota.'];
     case 'order.tie':
       return [`Questi progetti hanno lo stesso order (${a.order}): ${list(a.titles)}.`, 'Si pubblica lo stesso, ma l\'ordine tra loro è quello alfabetico. Dai a ognuno un numero diverso.'];
     case 'alt.missing':
-      return [a.total === 1 ? 'L\'immagine non ha una descrizione.' : a.count === a.total ? `Nessuna delle ${a.total} immagini ha una descrizione.` : `${a.count} immagini su ${a.total} non hanno una descrizione.`, 'Si pubblica lo stesso, ma chi non vede lo schermo sentirà solo "Titolo, immagine 2 di 5".', 'Scrivi così:  - { file: foto.png, alt: Quattro scatole su un tavolo rosa }'];
+      return [a.total === 1 ? 'L\'immagine non ha una descrizione.' : a.count === a.total ? `Nessuna delle ${a.total} immagini ha una descrizione.` : `${a.count} immagini su ${a.total} non hanno una descrizione.`, 'Si pubblica lo stesso, ma chi non vede lo schermo sentirà solo "Titolo, immagine 2 di 5".', 'Scrivila dopo il nome del file e i due punti:  foto.png: Quattro scatole su un tavolo rosa'];
     case 'prose.unsupported':
-      return [a.kind === 'list' ? 'Il sito non fa gli elenchi numerati: si vedrebbe il numero iniziale.' : a.kind === 'image' ? 'Il sito non mostra immagini dentro il testo: usa i campi finished e process.' : 'Il sito non usa HTML: si vedrebbero i simboli < >.', a.kind === 'list' ? 'Comincia la riga con - e uno spazio:  - prima voce' : 'Scrivi solo testo: i paragrafi si separano con una riga vuota.'];
+      return [a.kind === 'list' ? 'Il sito non fa gli elenchi numerati: si vedrebbe il numero iniziale.' : a.kind === 'image' ? 'Il sito non mostra immagini dentro il testo: mettile in un blocco, come  --- image.' : 'Il sito non usa HTML: si vedrebbero i simboli < >.', a.kind === 'list' ? 'Comincia la riga con - e uno spazio:  - prima voce' : 'Scrivi solo testo: i paragrafi si separano con una riga vuota.'];
     case 'placeholder':
       return [`Sembra un testo provvisorio: ${q(a.text)}.`, p.level === 'error' ? 'Va sostituito prima di pubblicare.' : 'Il sito si pubblica lo stesso, ma controllalo.'];
     case 'leak.found':

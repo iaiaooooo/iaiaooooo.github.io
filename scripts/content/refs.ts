@@ -30,15 +30,11 @@ export function imageRefs(loaded: Loaded = loadContent(), root = 'content', draf
     const dir = `projects/${p.folder}`;
     const one = (i: Image, extra: Partial<Ref> = {}) => {
       if (isUrl(i.file)) return add({ key: i.file, file: '', draft, url: i.file, ...extra });
-      if (isVideo(i.file) && i.poster) {
-        const video = { mp4: `${dir}/${nfc(i.file)}`, ...(i.webm ? { webm: `${dir}/${nfc(i.webm)}` } : {}) };
-        return at(`${dir}/${nfc(i.poster)}`, draft, { poster: true, video, ...extra });
-      }
+      if (isVideo(i.file) && i.poster) return at(`${dir}/${nfc(i.poster)}`, draft, { poster: true, video: { mp4: `${dir}/${nfc(i.file)}` }, ...extra });
       at(`${dir}/${nfc(i.file)}`, draft, extra);
       if (i.mobile) at(`${dir}/${nfc(i.mobile)}`, draft);
     };
-    if (p.cover) one(p.cover, { share: true });
-    for (const i of [...p.finished, ...p.process]) one(i);
+    for (const b of p.blocks) for (const i of b.images) one(i, b.type === 'cover' ? { share: true } : {});
   }
   return [...refs.values()];
 }

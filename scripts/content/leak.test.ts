@@ -11,8 +11,8 @@ import { loadContent } from './load.ts';
 import { message } from './messages.ts';
 
 const SECRET = 'A secret paragraph about the lab notes that nobody may read.';
-const lab = project('link: { label: Site, url: "https://example.org/secret-lab" }\n', true).replace('title: Menu', 'title: Lab').replace('Opening line of the project.', SECRET);
-const content = loadContent(tree({ 'projects/Lab Notes/index.md': lab, 'projects/Lab Notes/cover.png': png('lab-cover') }));
+const lab = project('link: Site\nhttps://example.org/secret-lab', true).replace('title: Menu', 'title: Lab').replace('Opening line of the project.', SECRET);
+const content = loadContent(tree({ 'projects/Lab Notes/progetto.txt': lab, 'projects/Lab Notes/cover.png': png('lab-cover') }));
 
 function dist(files: Record<string, string>) {
   const root = mkdtempSync(join(tmpdir(), 'dist-'));

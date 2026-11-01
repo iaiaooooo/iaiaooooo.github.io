@@ -62,7 +62,7 @@ test('a video is copied as it is and its poster carries the public paths', async
   assert.equal(readFileSync('public' + e.video!.mp4, 'utf8'), 'not really a video');
 });
 
-test('the upload guard: formats, size, GIF over 1 MB with the ffmpeg command, duplicates, unused, small', async () => {
+test('the upload guard: formats, size, GIF over 1 MB with the ffmpeg command, duplicates, unused (an error unless a draft), small', async () => {
   const d = 'content/projects/q/';
   mkdirSync(d);
   writeFileSync(d + 'IMG_1.HEIC', 'x');
@@ -86,5 +86,7 @@ test('the upload guard: formats, size, GIF over 1 MB with the ffmpeg command, du
   assert.equal(by('duplicate')[0].args.other, d + 'tiny.png');
   assert.equal(by('small').length, 2);
   assert.deepEqual(by('unused').map((p) => p.args.file), [d + 'forgotten.png']);
-  assert.ok(by('unused').every((p) => p.level === 'warn'));
+  assert.ok(by('unused').every((p) => p.level === 'error')); // the published page would miss it
+  const draft = await guardImages(names.map((n) => ref(n, { file: d + n, draft: true })));
+  assert.equal(draft.find((p) => p.key === 'image.unused')?.level, 'warn');
 });

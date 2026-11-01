@@ -13,5 +13,5 @@ export const aria = {
   postcardArt: 'Paper cut-out on the postcard. Press to change it.',
   copyEmail: 'Copy the email address',
   coverAlt: (title: string, kind: string) => `${title}: ${kind.toLowerCase()}`, // a cover without its own alt
-  imageAlt: (title: string, n: number, total: number) => `${title}, image ${n} of ${total}`, // an image without alt or caption
+  imageAlt: (title: string, n: number, total: number) => `${title}, image ${n} of ${total}`, // an image without alt or label
 } as const;

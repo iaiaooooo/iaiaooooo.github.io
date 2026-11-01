@@ -41,20 +41,28 @@ const palettes = `{ "palettes": [
   {"name":"limoni","bg":"#EEE392","on":"#1F1C1A","a1":"#6E5A00","a2":"#25456A","mark":"#6E5A00"}
 ] }
 `;
-export const project = (extra = '', draft = false) => `---
-title: Menu
+export const project = (extra = '', draft = false) => `title: Menu
 kind: Patterns
-tech: [digital]
+tech: digital
 palette: platti
 draft: ${draft}
-cover: cover.png
-finished:
-  - { file: a.png, caption: First one }
-  - b.png
-${extra}---
+${extra}
+--- cover
+cover.png
+sheet:
 Opening line of the project.
 
 Second paragraph with **bold** and [a link](https://example.org).
+---
+
+--- image
+a.png
+label: First one
+---
+
+--- image
+b.png
+---
 `;
 
 // `over`: path -> text or bytes to write on top of the base tree; null leaves the file out
@@ -62,8 +70,8 @@ export function tree(over: Record<string, string | Buffer | null> = {}) {
   const files: Record<string, string | Buffer | null> = {
     'site.yaml': site, 'labels.yaml': LABELS.map((k) => `${k}: "${k === 'sheets' || k === 'more' ? k + ' {n}' : k}"`).join('\n') + '\n', 'about.md': about, 'timeline.yaml': timeline,
     'palettes.json': palettes, 'files/profile.png': png('p'), 'files/share.png': png('s'),
-    'projects/menu/index.md': project(), 'projects/menu/cover.png': png('c'), 'projects/menu/a.png': png('a'), 'projects/menu/b.png': png('b'),
-    'projects/Lab Notes/index.md': project('', true).replace('title: Menu', 'title: Lab'), 'projects/Lab Notes/cover.png': png('l'), 'projects/Lab Notes/a.png': png('la'), 'projects/Lab Notes/b.png': png('lb'),
+    'projects/menu/progetto.txt': project(), 'projects/menu/cover.png': png('c'), 'projects/menu/a.png': png('a'), 'projects/menu/b.png': png('b'),
+    'projects/Lab Notes/progetto.txt': project('', true).replace('title: Menu', 'title: Lab'), 'projects/Lab Notes/cover.png': png('l'), 'projects/Lab Notes/a.png': png('la'), 'projects/Lab Notes/b.png': png('lb'),
     ...over,
   };
   const root = mkdtempSync(join(tmpdir(), 'content-'));

@@ -7,17 +7,14 @@ import { labels, projects, type Project } from '../content.ts';
 import { Credits } from './Credits.tsx';
 import { Flow } from './Flow.tsx';
 import { NextOnTable } from './NextOnTable.tsx';
-import { Blocks } from './Notes.tsx';
 import { Opening } from './Opening.tsx';
 import { ProjectCover } from './ProjectCover.tsx';
 import { ProjectHead } from './ProjectHead.tsx';
 
 export function ProjectPage({ project: p, handoff }: { project: Project; handoff?: string }) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
-  // The paper sheet beside the cover shows the first paragraph, its checklists go on a post-it, the rest on a sheet below.
+  // The paper sheet beside the cover holds the text, its checklists go on a post-it under it.
   const sheet = p.opening?.sheet ? p.opening.blocks : [];
-  const lede = sheet.find((b) => b.t === 'p');
-  const rest = sheet.filter((b) => b !== lede && b.t !== 'check');
   return (
     <main id="project" className="relative px-(--gutter) pt-6 pb-10">
       <article className={p.boards ? 'boards' : undefined}>
@@ -30,13 +27,8 @@ export function ProjectPage({ project: p, handoff }: { project: Project; handoff
             <ProjectCover project={p} handoff={handoff} />
             <Credits credits={p.credits} />
           </div>
-          <Opening project={p} first={p.opening?.sheet ? undefined : p.opening} lede={lede} checks={sheet.filter((b) => b.t === 'check')} />
+          <Opening project={p} first={p.opening?.sheet ? undefined : p.opening} text={sheet.filter((b) => b.t !== 'check')} checks={sheet.filter((b) => b.t === 'check')} />
         </div>
-        {rest.length > 0 && (
-          <div className="copy-sheet project-text mt-[clamp(40px,6vw,72px)] max-w-[760px] -rotate-[1.2deg] p-[clamp(22px,3vw,40px)] text-[clamp(1.05rem,1.35vw,1.3rem)]">
-            <Blocks id={`${p.slug}-text`} blocks={rest} />
-          </div>
-        )}
         <Flow project={p} />
         <NextOnTable next={next} />
       </article>

@@ -32,16 +32,13 @@
   .pj-lede {
     clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
   }
-  .pj-lede p,
-  .project-text p:last-child {
+  .pj-lede :is(p, ul) {
     margin: 0;
   }
-  .project-text p {
-    margin: 0 0 1em;
-    max-width: 62ch;
+  .pj-lede > :is(p, ul) + :is(p, ul) {
+    margin-top: 0.6em;
   }
-  [data-scheme='dark'] .pj-lede,
-  [data-scheme='dark'] .project-text {
+  [data-scheme='dark'] .pj-lede {
     filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.45));
   }
 

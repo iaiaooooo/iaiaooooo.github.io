@@ -2,16 +2,18 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { z } from 'zod';
 import type { Problem } from './problem.ts';
-import { parseYaml, type Parsed, type Path } from './yaml.ts';
+import { parseYaml, type Parsed } from './yaml.ts';
 import { About, check, Labels, Palettes, Project, Site, Timeline } from './schema.ts';
-import { notes, paragraphs, textLines, type NoteSrc } from './prose.ts';
+import { parsePage, type PageBlock, type PageImage } from './page.ts';
+import { paragraphs, textBlocks, textLines } from './prose.ts';
 import { slugify } from './text.ts';
 
-export type Image = { file: string; caption?: string; alt?: string; hero?: boolean; mobile?: string; poster?: string; webm?: string; w?: number; h?: number; path: Path };
+export type Image = PageImage;
 export type Para = { text: string; line: number };
+// blocks: as she wrote them, the cover among them; paras: every line of text on the page (labels and titles too)
 export type ProjectSrc = {
   folder: string; slug: string; dir: string; file: string; fm: z.output<typeof Project>; doc: Parsed;
-  cover?: Image; finished: Image[]; process: Image[]; notes: NoteSrc[]; paras: Para[]; files: string[]; // paras: every line of the notes
+  blocks: PageBlock[]; paras: Para[]; files: string[];
 };
 export type Loaded = {
   problems: Problem[]; projects: ProjectSrc[];
@@ -32,7 +34,14 @@ function split(text: string, file: string): { fm?: string; body: string; bodyLin
   return { fm: rows.slice(1, end).join('\n'), body: rows.slice(end + 1).join('\n'), bodyLine: end + 2 };
 }
 
-const image = (v: { file: string } & Omit<Image, 'file' | 'path'>, path: Path): Image => ({ ...v, path });
+// The fields on top as zod reads them: tech is a list, order a number, boards and draft true or false.
+const value = (k: string, v: string): unknown =>
+  k === 'tech' ? v.split(',').map((t) => t.trim()).filter(Boolean)
+  : (k === 'boards' || k === 'draft') && /^(true|false)$/.test(v) ? v === 'true'
+  : k === 'order' && /^-?\d+$/.test(v) ? +v : v;
+
+export const coverOf = (p: ProjectSrc) => p.blocks.find((b) => b.type === 'cover')?.images[0];
+export const imagesOf = (p: ProjectSrc) => p.blocks.flatMap((b) => b.images);
 
 export function loadContent(root = 'content'): Loaded {
   const out: Loaded = { problems: [], projects: [], aboutParas: [], palettesText: '', files: [] };
@@ -79,25 +88,26 @@ export function loadContent(root = 'content'): Loaded {
 
   for (const folder of dirs(file('projects'))) {
     const dir = `${root}/projects/${folder}`;
-    const indexFile = `${dir}/index.md`;
+    const pageFile = `${dir}/progetto.txt`;
     const files = readdirSync(dir).filter((n) => !n.startsWith('.') && statSync(`${dir}/${n}`).isFile());
-    if (!existsSync(indexFile)) {
-      put([{ level: 'error', file: dir, key: 'project.noIndex', args: { folder, files } }]);
+    if (!existsSync(pageFile)) {
+      put([{ level: 'error', file: dir, key: 'project.noPage', args: { folder, files } }]);
       continue;
     }
-    const parts = split(read(indexFile), indexFile);
-    if (parts.problem) { put([parts.problem]); continue; }
-    const fm = load(Project, parts.fm!, indexFile, 2);
-    if (!fm) continue;
-    const { data, doc } = fm;
-    const cover = typeof data.cover === 'string' ? image({ file: data.cover }, ['cover']) : data.cover ? image(data.cover, ['cover', 'file']) : undefined;
-    const ns = notes(parts.body, parts.bodyLine);
-    out.projects.push({
-      folder, slug: slugify(folder), dir, file: indexFile, fm: data, doc, cover, files,
-      finished: (data.finished ?? []).map((v, i) => image(v, ['finished', i, 'file'])),
-      process: (data.process ?? []).map((v, i) => image(v, ['process', i, 'file'])),
-      notes: ns, paras: textLines(ns),
-    });
+    const page = parsePage(read(pageFile));
+    put(page.problems.map((x) => ({ ...x, file: pageFile })));
+    if (!page.clean) continue; // a broken page is fixed first: what it names is not checked yet
+    const { head, link } = page;
+    const data = { ...Object.fromEntries(Object.entries(head).map(([k, v]) => [k, value(k, v.text)])), ...(link ? { link: { label: link.label.text, url: link.url.text } } : {}) };
+    const doc: Parsed = { data, lineOf: (path) => (path[0] === 'link' ? link?.[path[1] === 'url' ? 'url' : 'label'].line : head[String(path[0])]?.line) };
+    const c = check(Project, data, pageFile, doc);
+    put(c.problems);
+    if (!c.data) continue;
+    const paras = page.blocks.flatMap((b) => [
+      ...(b.title ? [{ text: b.title, line: b.line }] : []), ...b.labels,
+      ...(b.note?.title ? [{ text: b.note.title, line: b.note.line }] : []), ...(b.note ? textLines(textBlocks(b.note.text)) : []),
+    ]);
+    out.projects.push({ folder, slug: slugify(folder), dir, file: pageFile, fm: c.data, doc, blocks: page.blocks, paras, files });
   }
   return out;
 }

@@ -48,7 +48,6 @@ export function WorkTable({ id, title, images: sheets }: { id: string; title: st
             <div className="mat">
               <Pic image={im} sizes={SHEET_SIZES} draggable={false} />
             </div>
-            {im.caption && <span className="sheet-label">{im.caption}</span>}
           </li>
         ))}
       </ul>

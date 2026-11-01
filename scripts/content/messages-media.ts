@@ -18,14 +18,14 @@ export function mediaMessage(p: Problem): string[] | undefined {
       return [
         `La GIF pesa ${it(a.mb)} MB: troppo per il sito. Va convertita in un video MP4 (una volta sola).`,
         'Con ffmpeg (brew install ffmpeg), nel Terminale, dalla cartella del progetto:', `  ${a.command}`, 'e per l\'immagine di copertina:', `  ${a.posterCommand}`,
-        'Poi carica i due file e scrivi nel progetto:  - { file: nome.mp4, poster: nome-poster.png }. Se non sai come, scrivi a Luca.',
+        'Poi carica i due file e scrivi nel progetto:  nome.mp4 + nome-poster.png  al posto della GIF. Se non sai come, scrivi a Luca.',
       ];
     case 'image.unreadable':
       return ['Il file non si apre: sembra rovinato, o non è un\'immagine vera.', 'Esportalo di nuovo da dove lo hai fatto e caricalo ancora.'];
     case 'image.duplicate':
       return [`È uguale a ${q(a.other)}: lo stesso file caricato due volte.`, 'Puoi cancellarne uno.'];
     case 'image.unused':
-      return ['Il file è nella cartella, ma nessun campo lo usa.', 'Se serve, aggiungilo a finished o process; altrimenti puoi cancellarlo.'];
+      return ['Il file è nella cartella, ma progetto.txt non lo nomina: sul sito non si vede.', 'Se serve, scrivi il suo nome in un blocco; altrimenti cancellalo dalla cartella.'];
     case 'image.small':
       return [`Misura ${a.w} × ${a.h} pixel: sugli schermi nitidi (retina) apparirà sfocata.`, `Se puoi, esportala con almeno ${a.min} pixel sul lato lungo.`];
     case 'image.huge':

@@ -9,16 +9,18 @@ const WORDS = ['label', 'note', 'sheet'];
 const KNOWN = [...FIELDS, ...WORDS];
 const TYPES = ['cover', 'image', 'group', 'section'] as const;
 const SIZE = { cover: [1, 1], image: [1, 1], group: [2, 6], section: [1, Infinity] };
-// "hero name.png", "name.png: alt", "video.mp4 + poster.png" (after an image, the second file is its phone version)
-const IMAGE = /^(hero\s+)?(\S+?\.\w{2,4})(?:\s*\+\s*(\S+?\.\w{2,4}))?(?:\s*:\s*(.*))?$/;
+// "hero name.png", "name.png: alt", "video.mp4 + poster.png" (after an image, the second file is its phone version),
+// "https://.../a.png 1200x800" (a hotlinked draft image needs its size)
+const IMAGE = /^(hero\s+)?(\S+?\.\w{2,4})(?:\s*\+\s*(\S+?\.\w{2,4}))?(?:\s+(\d+)x(\d+))?(?:\s*:\s*(.*))?$/;
 const MEDIA = /\.(jpe?g|png|gif|webp|avif|mp4|webm|mov|heic|heif|tiff?)$/i;
 const HTML = /<\/?[a-z][^>]*>/i;
 const RUNS = ['head.line', 'block.outside', 'image.line', 'label.text']; // a run of such lines gets one message
 
-export type PageImage = { file: string; alt?: string; hero: boolean; poster?: string; mobile?: string; line: number };
+export type PageImage = { file: string; alt?: string; hero: boolean; poster?: string; mobile?: string; w?: number; h?: number; line: number };
 export type PageNote = { kind: 'note' | 'sheet'; title?: string; text: Line[]; line: number };
 export type PageBlock = { type: (typeof TYPES)[number]; title?: string; images: PageImage[]; labels: Line[]; note?: PageNote; line: number };
-export type Page = { head: Record<string, Line>; link?: { label: Line; url: Line }; blocks: PageBlock[]; problems: Omit<Problem, 'file'>[] };
+// clean: the structure has no error, so the page rules ran and the blocks are what she meant
+export type Page = { head: Record<string, Line>; link?: { label: Line; url: Line }; blocks: PageBlock[]; problems: Omit<Problem, 'file'>[]; clean: boolean };
 
 // "word: value"; a known word may skip the space ("label:Apples"), so "https://..." stays text
 function keyword(row: string) {
@@ -34,7 +36,7 @@ function capital(row: string) {
 const named = (row: string) => MEDIA.test(IMAGE.exec(row)?.[2] ?? '');
 
 export function parsePage(src: string): Page {
-  const out: Page = { head: {}, blocks: [], problems: [] };
+  const out: Page = { head: {}, blocks: [], problems: [], clean: false };
   const seen = new Map<string, number>(); // the fields already written
   let b: PageBlock | undefined; // the open block; one of an unknown type is read but not kept
   let part: 'images' | 'label' | 'note' = 'images';
@@ -119,9 +121,10 @@ export function parsePage(src: string): Page {
     const m = IMAGE.exec(row);
     if (!m) return bad(line, 'image.line', { text: row, spaces: MEDIA.test(row.split(':')[0].trim()) });
     if (gap) bad(line, 'image.gap'), (gap = false);
-    const [, hero, file, second, alt] = m;
+    const [, hero, file, second, width, height, alt] = m;
     const video = /\.mp4$/i.test(file);
-    blk.images.push({ file, alt: alt || undefined, hero: !!hero, poster: video ? second : undefined, mobile: video ? undefined : second, line });
+    const size = width ? { w: +width, h: +height } : {};
+    blk.images.push({ file, alt: alt || undefined, hero: !!hero, poster: video ? second : undefined, mobile: video ? undefined : second, ...size, line });
   }
 
   function step(raw: string, line: number) {
@@ -146,7 +149,8 @@ export function parsePage(src: string): Page {
   });
   noUrl();
   if (b) bad(b.line, 'block.unclosed', { type: b.type }), close();
-  if (!out.problems.length) rules(out); // on a broken structure they would only repeat the same slip
+  out.clean = !out.problems.length;
+  if (out.clean) rules(out); // on a broken structure they would only repeat the same slip
   return out;
 }
 

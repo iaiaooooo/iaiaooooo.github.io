@@ -1,0 +1,99 @@
+# MODELLO PER UN NUOVO PROGETTO
+#
+# Come si usa:
+#  1. Copia questo file (progetto.txt) nella cartella del nuovo progetto, accanto alle sue immagini.
+#  2. In cima ci sono i campi: cambia quello che sta DOPO i due punti. Le parole a sinistra (title, kind...) restano così.
+#  3. Sotto ci sono i blocchi della pagina, dall'alto in basso. Ogni blocco comincia con una riga "--- tipo"
+#     e finisce con una riga "---" da sola. Per spostare un blocco, seleziona dalla sua riga "--- tipo" alla sua "---".
+#  4. Le righe che cominciano con # sono appunti per te: il sito le ignora. Vanno fuori dai blocchi. Puoi cancellarle.
+#  5. Dove c'è scritto TODO, sostituisci il testo. Se un campo o un blocco non ti serve, cancellalo.
+#
+# Il nome della CARTELLA diventa l'indirizzo del progetto: la cartella "caffe-platti" diventa /work/caffe-platti/.
+# Meglio solo minuscole, senza spazi e senza accenti. Dopo la pubblicazione non cambiarlo più.
+# I nomi delle IMMAGINI si scrivono esattamente come sono (le maiuscole contano). Niente spazi nei nomi dei file.
+
+# Il titolo del progetto: compare sulla card e in cima alla pagina. (obbligatorio)
+title: TODO Titolo del progetto
+
+# Che lavoro è, in poche parole: compare sopra il titolo. Per esempio: Book cover, Collage, Rebranding & packaging. (obbligatorio)
+kind: TODO Tipo di lavoro
+
+# La tecnica: handmade (fatto a mano), digital (digitale), oppure tutte e due con una virgola in mezzo.
+# Serve ai filtri della home. (obbligatorio)
+tech: handmade, digital
+
+# I colori della pagina: uno di questi nomi.
+#   platti, lettering, verde, arancio, kraft, vetrina, notte, limoni, arduino, fragola
+# L'elenco aggiornato è nel file content/palettes.json. Per una palette nuova chiedi a Luca.
+# Se cancelli la riga, il progetto usa i colori di riserva e il controllo ti mostra un avviso.
+palette: platti
+
+# La posizione nella home: il numero più piccolo va per primo. Se cancelli la riga, il progetto va in testa. (facoltativo)
+order: 100
+
+# L'anno. Può essere anche un periodo: 2022-23. (facoltativo)
+year: 2025
+
+# Per chi o dove è stato fatto il lavoro. Per esempio: Thesis, IED Torino. (facoltativo)
+context: TODO Per chi o dove
+
+# La tua parte nel lavoro: compare come "My part: ...". Se hai fatto tutto da sola, cancella la riga. (facoltativo)
+role: TODO identity, illustration
+
+# Con chi hai lavorato: compare come "· with ...". (facoltativo, togli il # per usarlo)
+# with: Nome Cognome (art direction)
+
+# Un link sotto il testo della copertina, per esempio al progetto su Behance: prima il testo del link,
+# poi l'indirizzo sulla riga sotto. (facoltativo, togli i # per usarlo)
+# link: See the full project on Behance
+# https://www.behance.net/gallery/...
+
+# Scrivi true se le immagini sono già tavole composte da te: il sito non le mette su un cartoncino. (facoltativo)
+# boards: true
+
+# BOZZA. true = il progetto NON è sul sito (resta nascosto). Quando è pronto, scrivi false. (obbligatorio)
+draft: true
+
+# LA COPERTINA: il primo blocco, uno solo.
+#   - l'immagine; dopo i due punti, la descrizione per chi non vede lo schermo (facoltativa);
+#   - i credits, se ci sono: una riga "label:" per voce, nella forma Ruolo: Nome. Compaiono su un cartellino;
+#   - il testo accanto alla copertina: "sheet:" lo mette su un foglio di carta, "note: Titolo" su un post-it con il titolo.
+# Nel testo: se vai a capo, sul sito va a capo; una riga vuota separa i paragrafi. *corsivo*, **grassetto**,
+# un link [così](https://www.esempio.it), un altro progetto [così](project:nome-della-cartella), il percorso [così](#path).
+# Un elenco: ogni riga comincia con "- ". Le spunte disegnate: ogni riga comincia con "- [x] ".
+# Sul foglio di carta, le spunte vanno da sole su un post-it attaccato sotto.
+--- cover
+TODO-copertina.jpg: TODO Descrizione della copertina
+label: Art direction: TODO Nome Cognome
+sheet:
+TODO Il testo del progetto, accanto alla copertina.
+TODO Se vai a capo, sul sito va a capo.
+
+- [x] TODO una spunta disegnata
+- [x] TODO un'altra spunta
+---
+
+# UN'IMMAGINE GRANDE, da sola su una riga. Sotto, se vuoi:
+#   - "label:" è la didascalia sotto l'immagine;
+#   - "note: Titolo" mette un post-it accanto all'immagine, con il suo testo sotto.
+--- image
+TODO-lavoro1.jpg: TODO Descrizione dell'immagine
+label: TODO Didascalia
+note: TODO Titolo del post-it
+TODO Il testo del post-it.
+---
+
+# UN GRUPPO: da 2 a 6 immagini più piccole, sparse sul tavolo, un nome per riga senza righe vuote in mezzo.
+# Sotto, se vuoi: "label:" è il cartellino sotto il gruppo, "note: Titolo" il post-it accanto.
+--- group
+TODO-lavoro2.jpg
+TODO-lavoro3.jpg
+label: TODO Cartellino del gruppo
+---
+
+# UNA SEZIONE: il titolo sulla stessa riga, poi quante immagini vuoi, piccole come sul tavolo di lavoro.
+# Una sezione non ha label né post-it.
+--- section TODO Titolo della sezione
+TODO-schizzo1.jpg
+TODO-schizzo2.jpg
+---

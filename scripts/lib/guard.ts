@@ -73,12 +73,12 @@ export async function guardImages(refs: Ref[]): Promise<Problem[]> {
     }
   }
 
-  // Images sitting in a project folder that no reference names.
-  const dirs = new Set([...files.keys()].map(dirname).filter((d) => d.startsWith('content/projects/')));
-  for (const d of dirs) {
+  // Images sitting in a project folder that no reference names: missing from the page, so an error unless it is a draft.
+  const dirs = new Map(refs.filter((r) => r.key.startsWith('projects/')).map((r) => [dirname(r.file), r.draft]));
+  for (const [d, draft] of dirs) {
     for (const name of readdirSync(d)) {
       const ext = extname(name).toLowerCase();
-      if ([...READABLE, ...OTHER_IMAGES, ...VIDEO].includes(ext) && !files.has(`${d}/${name}`)) add('warn', `${d}/${basename(name)}`, 'unused');
+      if ([...READABLE, ...OTHER_IMAGES, ...VIDEO].includes(ext) && !files.has(`${d}/${name}`)) add(draft ? 'warn' : 'error', `${d}/${basename(name)}`, 'unused');
     }
   }
   return out;

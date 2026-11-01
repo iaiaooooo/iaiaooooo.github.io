@@ -4,7 +4,7 @@
 import data from './generated/content.json' with { type: 'json' };
 
 export type Tech = 'handmade' | 'digital';
-// An image after the build: content gives key/alt/caption/hero/mobile, images.ts the rest. No URLs: lib/media.ts builds them.
+// An image after the build: content gives key/alt/hero/mobile, images.ts the rest. No URLs: lib/media.ts builds them.
 export type ImageRef = {
   key: string; // path under content/, e.g. "projects/caffe-platti/caffeplatti8.png"
   id: string; // content hash; files are /img/<id>-<width>.webp
@@ -12,8 +12,7 @@ export type ImageRef = {
   h: number; // the largest emitted variant (same ratio as the original)
   ws: number[]; // emitted widths, ascending, from 480/960/1600, never upscaled
   color: string; // dominant colour, the mat shown while loading
-  alt: string; // never empty: alt, else caption, else "<title>, image N of M" (the cover: "<title>: <kind>")
-  caption?: string;
+  alt: string; // never empty: alt, else the label of its image block, else "<title>, image N of M" (the cover: "<title>: <kind>")
   hero?: boolean; // may appear on the home table
   mobile?: ImageRef; // optional narrow-screen version
   video?: { mp4: string; webm?: string }; // public paths; this image is the poster
@@ -32,7 +31,7 @@ export type Block =
 export type Note = { title?: string; blocks: Block[] };
 // Below the cover, in her order: a big image, a group of 2-6 sheets, a section shown like her work table.
 export type ProjectBlock =
-  | { t: 'image'; image: ImageRef; note?: Note }
+  | { t: 'image'; image: ImageRef; label?: string; note?: Note } // label: the caption under it
   | { t: 'group'; images: ImageRef[]; label?: string; note?: Note }
   | { t: 'section'; title: string; images: ImageRef[] };
 export type Project = {
@@ -128,7 +127,6 @@ export type Labels = {
   back: string; // project page: back to the table (also the 404 link)
   myPart: string; // "My part:" before the role
   with: string; // "· with <who>"
-  workTable: string; // default title of the process section
   sheets: string; // "{n} sheets"
   more: string; // "+{n} more"
   fewer: string;

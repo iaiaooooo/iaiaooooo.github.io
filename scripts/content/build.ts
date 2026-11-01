@@ -1,10 +1,11 @@
 // The loaded content + the image manifest -> the typed data the site reads (draft rules, order, notes, derived timeline fields).
 import { aria } from '../../src/aria.ts';
-import type { Block, Experience, ImageRef, Inline, Labels, Palette, Para, Project, ProjectBlock, Site, TableArt } from '../../src/content.ts';
+import type { Block, Experience, ImageRef, Inline, Labels, Note, Palette, Para, Project, ProjectBlock, Site, TableArt } from '../../src/content.ts';
 import { isDark } from '../lib/palette.ts';
 import { isUrl } from './refs.ts';
-import type { Image, Loaded } from './load.ts';
-import { inline, type BlockSrc, type Resolve } from './prose.ts';
+import { coverOf, type Image, type Loaded } from './load.ts';
+import type { PageNote } from './page.ts';
+import { inline, textBlocks, type BlockSrc, type Resolve } from './prose.ts';
 import { nfc, slugify } from './text.ts';
 
 export type Manifest = Record<string, { id: string; w: number; h: number; ws: number[]; color: string; draft?: boolean; video?: ImageRef['video'] }>;
@@ -23,7 +24,7 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
   }));
 
   const sources = l.projects
-    .filter((p) => (staging || !p.fm.draft) && (p.cover || p.finished.length)) // a draft with no picture yet cannot be drawn
+    .filter((p) => (staging || !p.fm.draft) && coverOf(p)) // a draft with no cover yet cannot be drawn
     .sort((a, b) => (a.fm.order ?? 0) - (b.fm.order ?? 0) || a.folder.localeCompare(b.folder));
   const included = new Map(sources.map((p) => [p.slug, p]));
   const slugOf = (name: string) => included.get(slugify(name))?.slug; // `project:` accepts the folder name or the address
@@ -47,44 +48,46 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
   const image = (key: string, i: Image | undefined, alt: string, extra: Partial<ImageRef> = {}): ImageRef => {
     const m = manifest[key];
     const hero = i?.hero ? { hero: true } : {};
-    const caption = i?.caption ? { caption: i.caption } : {};
-    if (isUrl(key)) return { key, id: '', w: i?.w ?? 0, h: i?.h ?? 0, ws: [], color: '#cccccc', alt, url: key, ...caption, ...hero, ...extra };
+    if (isUrl(key)) return { key, id: '', w: i?.w ?? 0, h: i?.h ?? 0, ws: [], color: '#cccccc', alt, url: key, ...hero, ...extra };
     if (!m) throw new Error(`build: no manifest entry for ${key} (run the image step first)`);
-    return { key, id: m.id, w: m.w, h: m.h, ws: m.ws, color: m.color, alt, ...(m.video ? { video: m.video } : {}), ...caption, ...hero, ...extra };
+    return { key, id: m.id, w: m.w, h: m.h, ws: m.ws, color: m.color, alt, ...(m.video ? { video: m.video } : {}), ...hero, ...extra };
   };
+  const block = (b: BlockSrc): Block =>
+    b.t === 'p' ? { t: 'p', lines: b.lines.map((x) => para(x.text)) }
+    : b.t === 'list' ? { t: 'list', items: b.items.map((x) => para(x.text)) }
+    : { t: 'check', items: b.items.map((x) => ({ done: x.done, c: para(x.text) })) };
+  const note = (n: PageNote): Note => ({ ...(n.title ? { title: n.title } : {}), blocks: textBlocks(n.text).map(block) });
 
   const projects: Project[] = sources.map((p) => {
     const f = p.fm;
     const dir = `projects/${p.folder}`;
     const keyOf = (i: Image) => (isUrl(i.file) ? i.file : `${dir}/${nfc(i.poster && /\.mp4$/i.test(i.file) ? i.poster : i.file)}`);
-    const make = (i: Image, alt: string) => image(keyOf(i), i, i.alt ?? i.caption ?? alt, i.mobile ? { mobile: image(`${dir}/${nfc(i.mobile)}`, undefined, i.alt ?? i.caption ?? alt) } : {});
-    const cover = p.cover ?? p.finished[0];
-    const finished = p.cover ? p.finished : p.finished.slice(1);
-    const total = finished.length + p.process.length;
+    const make = (i: Image, alt: string) => image(keyOf(i), i, i.alt ?? alt, i.mobile ? { mobile: image(`${dir}/${nfc(i.mobile)}`, undefined, i.alt ?? alt) } : {});
+    const cover = p.blocks.find((b) => b.type === 'cover')!;
+    const rest = p.blocks.filter((b) => b.type !== 'cover');
+    const total = rest.flatMap((b) => b.images).length;
     let n = 0;
-    const next = (i: Image) => make(i, aria.imageAlt(f.title, ++n, total));
-
-    const block = (b: BlockSrc): Block =>
-      b.t === 'p' ? { t: 'p', lines: b.lines.map((x) => para(x.text)) }
-      : b.t === 'list' ? { t: 'list', items: b.items.map((x) => para(x.text)) }
-      : { t: 'check', items: b.items.map((x) => ({ done: x.done, c: para(x.text) })) };
-    const notes = p.notes.map((n) => ({ ...(n.title ? { title: n.title.text } : {}), blocks: n.blocks.map(block) }));
-
-    // index.md as blocks: the first note beside the cover (a sheet when no note has a title); from the second on, each
-    // note beside a finished image, in order; 4 or more process images make a section, fewer join the plates.
-    const titled = notes.some((n) => n.title);
-    const [opening, ...tour] = notes;
-    const plates = finished.map(next), sheets = p.process.map(next);
-    const blocks: ProjectBlock[] = plates.map((image, i) => ({ t: 'image', image, ...(titled && tour[i] ? { note: tour[i] } : {}) }));
-    if (sheets.length >= 4) blocks.push({ t: 'section', title: f.processTitle ?? labels.workTable, images: sheets });
-    else blocks.push(...sheets.map((image): ProjectBlock => ({ t: 'image', image })));
+    const next = (i: Image, label?: string) => {
+      const alt = aria.imageAlt(f.title, ++n, total);
+      return make(i, label ?? alt);
+    };
+    // A draft may still break the rules (warnings): an empty block is left out, a group of one is an image, a group stops at 6.
+    const blocks = rest.flatMap((b): ProjectBlock[] => {
+      const label = b.labels[0]?.text;
+      const images = b.images.map((i) => next(i, b.type === 'image' ? label : undefined));
+      const extra = { ...(label ? { label } : {}), ...(b.note ? { note: note(b.note) } : {}) };
+      if (!images.length) return [];
+      if (b.type === 'section') return [{ t: 'section', title: b.title ?? '', images }];
+      if (b.type === 'image' || images.length === 1) return [{ t: 'image', image: images[0], ...extra }];
+      return [{ t: 'group', images: images.slice(0, 6), ...extra }];
+    });
     return {
       slug: p.slug, title: f.title, kind: f.kind, tech: f.tech, palette: f.palette ?? site.defaultPalette,
       ...(f.year ? { year: f.year } : {}), ...(f.context ? { context: f.context } : {}), ...(f.role ? { role: f.role } : {}), ...(f.with ? { with: f.with } : {}),
-      credits: (f.credits ?? []).map(credit),
-      ...(opening ? { opening: { ...opening, sheet: !titled } } : {}),
+      credits: cover.labels.map((x) => credit(x.text)),
+      ...(cover.note ? { opening: { ...note(cover.note), sheet: cover.note.kind === 'sheet' } } : {}),
       ...(f.link ? { link: { label: f.link.label, href: f.link.url } } : {}),
-      cover: make(cover, aria.coverAlt(f.title, f.kind)), blocks, boards: !!f.boards, draft: f.draft,
+      cover: make(cover.images[0], aria.coverAlt(f.title, f.kind)), blocks, boards: !!f.boards, draft: f.draft,
     };
   });
 

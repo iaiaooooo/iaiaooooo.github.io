@@ -24,7 +24,7 @@ export function Flow({ project: p }: { project: Project }) {
   let notes = 0, groups = 0, sections = 0;
   const art = (b: Art, li?: boolean) =>
     b.t === 'image' ? (
-      <Plate key={b.image.key} image={b.image} as={li ? 'li' : 'div'} className={li ? 'md:even:justify-self-end' : undefined} />
+      <Plate key={b.image.key} image={b.image} label={b.label} as={li ? 'li' : 'div'} className={li ? 'md:even:justify-self-end' : undefined} />
     ) : (
       <Group key={b.images[0].key} id={`${p.slug}-${++groups}`} images={b.images} label={b.label} as={li ? 'li' : 'div'} className={li ? 'md:even:justify-self-end' : undefined} />
     );
