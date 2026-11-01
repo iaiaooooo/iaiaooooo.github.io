@@ -2,6 +2,7 @@ title: Teresa Batista
 kind: Book cover
 tech: digital
 palette: notte
+hero: teresavaso.jpg
 draft: false
 
 --- cover
@@ -17,7 +18,7 @@ It’s a body marked by hardship and a spirit that is fragile but doesn’t brea
 ---
 
 --- image
-hero teresavaso.jpg
+teresavaso.jpg
 ---
 
 --- image

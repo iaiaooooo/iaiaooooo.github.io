@@ -2,7 +2,8 @@
 import type { Problem } from './problem.ts';
 import { imagesOf, type Loaded, type ProjectSrc } from './load.ts';
 import { textBlocks } from './prose.ts';
-import { isUrl, isVideo } from './refs.ts';
+import { heroList } from './page.ts';
+import { isUrl, isVideo, posterOf } from './refs.ts';
 import { closest, nfc } from './text.ts';
 import type { Parsed, Path } from './yaml.ts';
 
@@ -54,8 +55,7 @@ export function checkContent(l: Loaded): Problem[] {
         continue;
       }
       refs.push({ name: i.file, line: i.line });
-      if (isVideo(i.file) && !i.poster) add('error', file, p.doc, i.line, 'video.poster', { file: i.file });
-      for (const k of ['poster', 'mobile'] as const) if (i[k]) refs.push({ name: i[k]!, line: i.line });
+      if (isVideo(i.file) && !posterOf(i.file, p.files)) add('error', file, p.doc, i.line, 'video.poster', { file: i.file, poster: i.file.replace(/\.mp4$/i, '.png') });
     }
     // between two equally close names, suggest the file nobody uses yet ("ombrellino02.png": 0 is taken, 2 is free)
     const named = new Set(refs.map((r) => nfc(r.name)));
@@ -98,6 +98,11 @@ export function checkContent(l: Loaded): Problem[] {
     const total = p.blocks.filter((b) => b.type !== 'cover').flatMap((b) => b.images).length;
     if (loose.length) add('warn', file, p.doc, loose[0].line, 'alt.missing', { count: loose.length, total });
   }
+
+  // ---- the home table: on a phone it has room for 2 images that are always there
+  const always = l.projects.filter((p) => !p.fm.draft).flatMap((p) => heroList(p.fm.hero ?? '').filter((h) => h.always).map((h) => ({ p, file: h.file })));
+  const items = always.map((x) => `${x.p.folder}: ${x.file}`);
+  if (always.length > 2) for (const p of new Set(always.map((x) => x.p))) add('error', p.file, p.doc, ['hero'], 'hero.always', { count: always.length, items });
 
   // ---- the order: content/ordine.txt names every project folder, once
   const order = 'content/ordine.txt';

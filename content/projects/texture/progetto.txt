@@ -2,10 +2,11 @@ title: Texture
 kind: Collage
 tech: handmade
 palette: kraft
+hero: texture.png, texturepizza.png
 draft: false
 
 --- cover
-hero texture.png
+texture.png
 sheet:
 One sheet of paper, cut into a simple shape: a triangle.
 From it, three illustrations, each with its own texture.
@@ -17,7 +18,7 @@ I wanted to see how a texture can change the way we read a shape. The triangle s
 ---
 
 --- image
-hero texturepizza.png
+texturepizza.png
 ---
 
 --- image

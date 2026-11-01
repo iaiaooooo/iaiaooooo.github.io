@@ -4,19 +4,21 @@ import type { Problem } from './problem.ts';
 import type { Line } from './prose.ts';
 import { closest, nfc } from './text.ts';
 
-const FIELDS = ['title', 'kind', 'tech', 'palette', 'year', 'context', 'role', 'with', 'boards', 'draft', 'link'];
+const FIELDS = ['title', 'kind', 'tech', 'palette', 'year', 'context', 'role', 'with', 'boards', 'hero', 'draft', 'link'];
 const WORDS = ['label', 'note', 'sheet'];
 const KNOWN = [...FIELDS, ...WORDS];
 const TYPES = ['cover', 'image', 'group', 'section'] as const;
 const SIZE = { cover: [1, 1], image: [1, 1], group: [2, 6], section: [1, Infinity] };
-// "hero name.png", "name.png: alt", "video.mp4 + poster.png" (after an image, the second file is its phone version),
-// "https://.../a.png 1200x800" (a hotlinked draft image needs its size)
-const IMAGE = /^(hero\s+)?(\S+?\.\w{2,4})(?:\s*\+\s*(\S+?\.\w{2,4}))?(?:\s+(\d+)x(\d+))?(?:\s*:\s*(.*))?$/;
+// "name.png" or "name.png: alt"; "https://.../a.png 1200x800" (a hotlinked draft image needs its size)
+const IMAGE = /^(\S+?\.\w{2,4})(?:\s+(\d+)x(\d+))?(?:\s*:\s*(.*))?$/;
+// the forms that are gone: "hero name.png" (now the hero: field) and "video.mp4 + poster.png" (the poster goes by name)
+const OLD_HERO = /^hero\s+(\S+\.\w{2,4})/i;
+const OLD_PLUS = /^(\S+?\.\w{2,4})\s*\+\s*\S+\.\w{2,4}/;
 const MEDIA = /\.(jpe?g|png|gif|webp|avif|mp4|webm|mov|heic|heif|tiff?)$/i;
 const HTML = /<\/?[a-z][^>]*>/i;
 const RUNS = ['head.line', 'block.outside', 'image.line', 'label.text']; // a run of such lines gets one message
 
-export type PageImage = { file: string; alt?: string; hero: boolean; poster?: string; mobile?: string; w?: number; h?: number; line: number };
+export type PageImage = { file: string; alt?: string; w?: number; h?: number; line: number };
 export type PageNote = { kind: 'note' | 'sheet'; title?: string; text: Line[]; line: number };
 export type PageBlock = { type: (typeof TYPES)[number]; title?: string; images: PageImage[]; labels: Line[]; note?: PageNote; line: number };
 // clean: the structure has no error, so the page rules ran and the blocks are what she meant
@@ -33,7 +35,7 @@ function capital(row: string) {
   const word = m?.[1].toLowerCase() ?? '';
   return m && word !== m[1] && KNOWN.includes(word) ? { word: m[1], fix: `${word}: ${m[2]}`.trim() } : undefined;
 }
-const named = (row: string) => MEDIA.test(IMAGE.exec(row)?.[2] ?? '');
+const named = (row: string) => MEDIA.test(IMAGE.exec(row)?.[1] ?? '');
 
 export function parsePage(src: string): Page {
   const out: Page = { head: {}, blocks: [], problems: [], clean: false };
@@ -119,13 +121,13 @@ export function parsePage(src: string): Page {
     const cap = capital(row);
     if (cap) return bad(line, 'word.case', cap);
     if (part === 'label') return bad(line, named(row) ? 'image.late' : 'label.text', { text: row });
+    const old = OLD_HERO.exec(row) ?? OLD_PLUS.exec(row);
+    if (old) return bad(line, old[0].startsWith('hero') ? 'image.hero' : 'image.plus', { file: old[1] });
     const m = IMAGE.exec(row);
     if (!m) return bad(line, 'image.line', { text: row, spaces: MEDIA.test(row.split(':')[0].trim()) });
     if (gap) bad(line, 'image.gap'), (gap = false);
-    const [, hero, file, second, width, height, alt] = m;
-    const video = /\.mp4$/i.test(file);
-    const size = width ? { w: +width, h: +height } : {};
-    blk.images.push({ file, alt: alt || undefined, hero: !!hero, poster: video ? second : undefined, mobile: video ? undefined : second, ...size, line });
+    const [, file, width, height, alt] = m;
+    blk.images.push({ file, alt: alt || undefined, ...(width ? { w: +width, h: +height } : {}), line });
   }
 
   function step(raw: string, line: number) {
@@ -168,12 +170,30 @@ function rules(page: Page) {
     const [min, max] = SIZE[x.type];
     if (x.images.length < min || x.images.length > max) rule(x.line, 'block.size', { type: x.type, count: x.images.length });
     if (x.type === 'section' && !x.title) rule(x.line, 'section.title');
-    for (const i of x.images) for (const f of [i.file, i.poster ?? i.mobile]) {
-      if (!f) continue;
-      if (names.has(nfc(f))) rule(i.line, 'image.twice', { file: f, first: names.get(nfc(f)) });
-      else names.set(nfc(f), i.line);
+    for (const i of x.images) {
+      if (names.has(nfc(i.file))) rule(i.line, 'image.twice', { file: i.file, first: names.get(nfc(i.file)) });
+      else names.set(nfc(i.file), i.line);
     }
     const texts = [...x.labels, ...(x.note ? [{ text: x.note.title ?? '', line: x.note.line }, ...x.note.text] : [])];
     for (const t of texts) if (HTML.test(t.text)) rule(t.line, 'text.html', { text: t.text });
   }
+  // the hero: field names images of this page, each once, with "always" as the only word before a name
+  const hero = page.head.hero;
+  const seen = new Set<string>();
+  for (const h of hero ? heroList(hero.text) : []) {
+    const f = nfc(h.file);
+    if (h.word) rule(hero!.line, 'hero.word', { word: h.word, suggestion: closest(h.word, ['always']) });
+    else if (seen.has(f)) rule(hero!.line, 'hero.twice', { file: h.file });
+    else if (!names.has(f)) rule(hero!.line, 'hero.file', { file: h.file, suggestion: closest(h.file, [...names.keys()]) });
+    seen.add(f);
+  }
+}
+
+// "a.png, always b.mp4": the images that may be dealt on the home table; "always" puts one there at every visit, first.
+export function heroList(text: string) {
+  return text.split(',').map((s) => s.trim()).filter(Boolean).map((item) => {
+    const [first, ...rest] = item.split(/\s+/);
+    const always = first === 'always' && rest.length > 0;
+    return { file: rest.length ? rest.join(' ') : first, always, ...(rest.length && !always ? { word: first } : {}) };
+  });
 }

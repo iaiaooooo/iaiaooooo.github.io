@@ -2,9 +2,9 @@
 import { aria } from '../../src/aria.ts';
 import type { Block, Experience, ImageRef, Inline, Labels, Note, Palette, Para, Project, ProjectBlock, Site, TableArt } from '../../src/content.ts';
 import { isDark } from '../lib/palette.ts';
-import { isUrl } from './refs.ts';
+import { isUrl, isVideo, posterOf } from './refs.ts';
 import { coverOf, type Image, type Loaded, type ProjectSrc } from './load.ts';
-import type { PageNote } from './page.ts';
+import { heroList, type PageNote } from './page.ts';
 import { inline, textBlocks, type BlockSrc, type Resolve } from './prose.ts';
 import { nfc, slugify } from './text.ts';
 
@@ -51,12 +51,11 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
     return m ? { role: m[1].trim(), name: para(m[2]) } : { name: para(line) };
   };
 
-  const image = (key: string, i: Image | undefined, alt: string, extra: Partial<ImageRef> = {}): ImageRef => {
+  const image = (key: string, i: Image | undefined, alt: string): ImageRef => {
     const m = manifest[key];
-    const hero = i?.hero ? { hero: true } : {};
-    if (isUrl(key)) return { key, id: '', w: i?.w ?? 0, h: i?.h ?? 0, ws: [], color: '#cccccc', alt, url: key, ...hero, ...extra };
+    if (isUrl(key)) return { key, id: '', w: i?.w ?? 0, h: i?.h ?? 0, ws: [], color: '#cccccc', alt, url: key };
     if (!m) throw new Error(`build: no manifest entry for ${key} (run the image step first)`);
-    return { key, id: m.id, w: m.w, h: m.h, ws: m.ws, color: m.color, alt, ...(m.video ? { video: m.video } : {}), ...hero, ...extra };
+    return { key, id: m.id, w: m.w, h: m.h, ws: m.ws, color: m.color, alt, ...(m.video ? { video: m.video } : {}) };
   };
   const block = (b: BlockSrc): Block =>
     b.t === 'p' ? { t: 'p', lines: b.lines.map((x) => para(x.text)) }
@@ -64,12 +63,20 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
     : { t: 'check', items: b.items.map((x) => ({ done: x.done, c: para(x.text) })) };
   const note = (n: PageNote): Note => ({ ...(n.title ? { title: n.title } : {}), blocks: textBlocks(n.text).map(block) });
 
+  const tableArt: TableArt[] = []; // the images her hero: fields put on the home table, in page order
   const projects: Project[] = sources.map((p) => {
     const f = p.fm;
     const dir = `projects/${p.folder}`;
-    const keyOf = (i: Image) => (isUrl(i.file) ? i.file : `${dir}/${nfc(i.poster && /\.mp4$/i.test(i.file) ? i.poster : i.file)}`);
-    const make = (i: Image, alt: string) => image(keyOf(i), i, i.alt ?? alt, i.mobile ? { mobile: image(`${dir}/${nfc(i.mobile)}`, undefined, i.alt ?? alt) } : {});
+    const keyOf = (i: Image) => (isUrl(i.file) ? i.file : `${dir}/${nfc((isVideo(i.file) && posterOf(i.file, p.files)) || i.file)}`);
+    const heroes = heroList(f.hero ?? '');
+    const make = (i: Image, alt: string) => {
+      const ref = image(keyOf(i), i, i.alt ?? alt);
+      const h = heroes.find((x) => !x.word && nfc(x.file) === nfc(i.file));
+      if (h) tableArt.push({ slug: p.slug, image: ref, ...(h.always ? { always: true } : {}) });
+      return ref;
+    };
     const cover = p.blocks.find((b) => b.type === 'cover')!;
+    const coverImage = make(cover.images[0], aria.coverAlt(f.title, f.kind));
     const rest = p.blocks.filter((b) => b.type !== 'cover');
     const total = rest.flatMap((b) => b.images).length;
     let n = 0;
@@ -93,7 +100,7 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
       credits: cover.labels.map((x) => credit(x.text)),
       ...(cover.note ? { opening: { ...note(cover.note), sheet: cover.note.kind === 'sheet' } } : {}),
       ...(f.link ? { link: { label: f.link.label, href: f.link.url } } : {}),
-      cover: make(cover.images[0], aria.coverAlt(f.title, f.kind)), blocks, boards: !!f.boards, draft: f.draft,
+      cover: coverImage, blocks, boards: !!f.boards, draft: f.draft,
     };
   });
 
@@ -135,8 +142,6 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
       socials: site.socials,
     },
     labels, projects, timeline: experiences, palettes,
-    tableArt: projects.flatMap((p) =>
-      [p.cover, ...p.blocks.flatMap((b) => (b.t === 'image' ? [b.image] : b.images))].filter((i) => i.hero).map((image) => ({ slug: p.slug, image })),
-    ),
+    tableArt,
   };
 }

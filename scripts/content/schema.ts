@@ -16,7 +16,7 @@ const techs = ['handmade', 'digital'] as const satisfies readonly Tech[];
 export const Project = z.strictObject({
   title: Text, kind: Text, tech: z.array(z.enum(techs)).min(1),
   palette: Text.optional(), year: Text.optional(), context: Text.optional(), role: Text.optional(),
-  with: Text.optional(), link: z.strictObject({ label: Text, url: Text }).optional(), boards: Bool.optional(), draft: Bool,
+  with: Text.optional(), link: z.strictObject({ label: Text, url: Text }).optional(), boards: Bool.optional(), hero: Text.optional(), draft: Bool,
 });
 
 const Entry = z.strictObject({

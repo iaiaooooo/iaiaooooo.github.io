@@ -47,8 +47,8 @@ export function deal({ W, H, narrow, blocked, seed, art }: DealInput): PiecePlan
   const tall = H > 900; // the table is always a full screen: a tall one gets more pieces
   const artCount = narrow ? 2 : tall ? 4 : 3;
   const shapeCount = narrow ? 3 : tall ? 6 : 5;
-  const moving = art.find((a) => a.image.video); // her frame-by-frame umbrella is always on the table
-  const prints = [...(moving ? [moving] : []), ...shuffle(r, art.filter((a) => a !== moving))].slice(0, artCount);
+  // what she marked "always" goes on the table first at every visit, the rest is dealt at random
+  const prints = [...art.filter((a) => a.always), ...shuffle(r, art.filter((a) => !a.always))].slice(0, artCount);
   const artSlots: Slot[] = shuffle(r, layout.art).sort((a, b) => (b[2] ?? 0) - (a[2] ?? 0));
   const shapeSlots: Slot[] = shuffle(r, layout.shapes);
   const blocks = [...blocked];

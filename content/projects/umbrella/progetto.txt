@@ -3,6 +3,7 @@ kind: Frame-by-frame animation
 tech: handmade, digital
 palette: notte
 boards: true
+hero: always videoombrellino.mp4, ombrellino2.png
 draft: false
 
 --- cover
@@ -18,12 +19,12 @@ Slow to make, quick to watch.
 ---
 
 --- image
-hero videoombrellino.mp4 + videoombrellino-poster.png
+videoombrellino.mp4
 ---
 
 --- section On the work table
 ombrellino0.png
 ombrellino1.png
-hero ombrellino2.png
+ombrellino2.png
 ombrellino3.png
 ---

@@ -41,6 +41,12 @@ test('the order of content/ordine.txt; a project left out goes after the others,
   assert.deepEqual(make(over, true).content.projects.map((p) => p.slug), ['beta', 'menu', 'lab-notes', 'alfa', 'zeta']);
 });
 
+test('the hero: field puts images on the home table, in page order; always is kept', () => {
+  const page = project().replace('draft: false', 'hero: b.png, always cover.png\ndraft: false');
+  const art = make({ 'projects/menu/progetto.txt': page }).content.tableArt;
+  assert.deepEqual(art.map((a) => [a.slug, a.image.key.split('/').pop(), a.always]), [['menu', 'cover.png', true], ['menu', 'b.png', undefined]]);
+});
+
 test('production: draft images are not listed, staging lists them', () => {
   assert.equal(make().refs.some((r) => r.key.includes('Lab Notes')), false);
   assert.equal(make({}, true).refs.some((r) => r.key.includes('Lab Notes')), true);

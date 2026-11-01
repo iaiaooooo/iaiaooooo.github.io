@@ -4,7 +4,7 @@
 import data from './generated/content.json' with { type: 'json' };
 
 export type Tech = 'handmade' | 'digital';
-// An image after the build: content gives key/alt/hero/mobile, images.ts the rest. No URLs: lib/media.ts builds them.
+// An image after the build: content gives key/alt, images.ts the rest. No URLs: lib/media.ts builds them.
 export type ImageRef = {
   key: string; // path under content/, e.g. "projects/caffe-platti/caffeplatti8.png"
   id: string; // content hash; files are /img/<id>-<width>.webp
@@ -13,8 +13,6 @@ export type ImageRef = {
   ws: number[]; // emitted widths, ascending, from 480/960/1600, never upscaled
   color: string; // dominant colour, the mat shown while loading
   alt: string; // never empty: alt, else the label of its image block, else "<title>, image N of M" (the cover: "<title>: <kind>")
-  hero?: boolean; // may appear on the home table
-  mobile?: ImageRef; // optional narrow-screen version
   video?: { mp4: string; webm?: string }; // public paths; this image is the poster
   url?: string; // a hotlinked image (draft projects only, until it is downloaded): id is "", show a plain <img src=url>
 };
@@ -138,7 +136,7 @@ export type Labels = {
   notFoundTitle: string; // the 404 document title, before the site name
 };
 
-export type TableArt = { slug: string; image: ImageRef };
+export type TableArt = { slug: string; image: ImageRef; always?: boolean }; // always: on the table at every visit, dealt first
 type Content = {
   site: Site;
   labels: Labels;

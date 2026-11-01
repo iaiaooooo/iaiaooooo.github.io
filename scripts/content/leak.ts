@@ -5,7 +5,7 @@ import { hashOf } from '../lib/encode.ts';
 import { imagesOf, type Loaded, type ProjectSrc } from './load.ts';
 import type { Problem } from './problem.ts';
 import { inline } from './prose.ts';
-import { isUrl, isVideo } from './refs.ts';
+import { isUrl, isVideo, posterOf } from './refs.ts';
 import { nfc } from './text.ts';
 
 type Needle = { kind: string; what: string; title: string; forms: string[] };
@@ -21,7 +21,7 @@ const sentences = (text: string) => words(inline(text, () => undefined)).filter(
 function ids(p: ProjectSrc) {
   const out: string[] = [];
   for (const i of imagesOf(p)) {
-    for (const name of [i.file, i.poster, i.mobile]) {
+    for (const name of [i.file, isVideo(i.file) ? posterOf(i.file, p.files) : undefined]) {
       const file = name && !isUrl(name) ? join(p.dir, nfc(name)) : '';
       if (file && existsSync(file)) out.push(hashOf(readFileSync(file), isVideo(name!) || /\.webm$/i.test(name!) ? 'video' : undefined));
     }

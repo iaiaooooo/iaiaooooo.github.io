@@ -1,7 +1,7 @@
 // The one component that shows an image: srcset from the manifest, its real size, the dominant colour as the mat while it loads.
 import type { Ref } from 'react';
 import type { ImageRef } from '../content.ts';
-import { imgUrl, NARROW, srcset } from '../lib/media.ts';
+import { imgUrl, srcset } from '../lib/media.ts';
 
 type Props = {
   image: ImageRef;
@@ -15,7 +15,7 @@ type Props = {
 };
 
 export function Pic({ image: im, sizes, priority, loading, alt, className, draggable, ref }: Props) {
-  const img = (
+  return (
     <img
       ref={ref}
       className={className}
@@ -31,13 +31,5 @@ export function Pic({ image: im, sizes, priority, loading, alt, className, dragg
       draggable={draggable}
       style={{ background: im.color }}
     />
-  );
-  const m = im.mobile;
-  if (!m) return img;
-  return (
-    <picture>
-      <source media={`(max-width: ${NARROW - 1}px)`} srcSet={srcset(m)} sizes={sizes} width={m.w} height={m.h} />
-      {img}
-    </picture>
   );
 }

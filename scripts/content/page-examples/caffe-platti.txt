@@ -2,7 +2,7 @@ title: Caffè Platti
 kind: Rebranding & packaging
 tech: handmade, digital
 palette: platti
-# the order of the projects is in content/ordine.txt
+hero: caffeplatti5.png
 year: 2022
 boards: true
 draft: false
@@ -56,5 +56,5 @@ And the windows on corso Vittorio Emanuele II and corso Re Umberto: interlocking
 caffeplatti3.png
 caffeplatti2.png
 caffeplatti4.png
-hero caffeplatti5.png
+caffeplatti5.png
 ---

@@ -18,7 +18,7 @@ export function mediaMessage(p: Problem): string[] | undefined {
       return [
         `La GIF pesa ${it(a.mb)} MB: troppo per il sito. Va convertita in un video MP4 (una volta sola).`,
         'Con ffmpeg (brew install ffmpeg), nel Terminale, dalla cartella del progetto:', `  ${a.command}`, 'e per l\'immagine di copertina:', `  ${a.posterCommand}`,
-        'Poi carica i due file e scrivi nel progetto:  nome.mp4 + nome-poster.png  al posto della GIF. Se non sai come, scrivi a Luca.',
+        'Poi carica i due file (il video e la sua immagine hanno lo stesso nome) e nel progetto scrivi  nome.mp4  al posto della GIF. Se non sai come, scrivi a Luca.',
       ];
     case 'image.unreadable':
       return ['Il file non si apre: sembra rovinato, o non è un\'immagine vera.', 'Esportalo di nuovo da dove lo hai fatto e caricalo ancora.'];

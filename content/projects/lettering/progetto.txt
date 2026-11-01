@@ -2,6 +2,7 @@ title: Illustrated lettering
 kind: Paper collage
 tech: handmade
 palette: lettering
+hero: letteringcd.png
 draft: false
 
 --- cover
@@ -17,7 +18,7 @@ I chose everyday tech objects: small, familiar things that are easy to recognise
 ---
 
 --- image
-hero letteringcd.png
+letteringcd.png
 ---
 
 --- image

@@ -57,12 +57,11 @@ test('deal never covers the title or the hint, stays on the table and always pla
   }
 });
 
-test('the umbrella loop is always dealt first when there is one', () => {
-  const withLoop = [...art, { slug: 'umbrella', image: image(1000, 711, true) }];
-  for (let seed = 1; seed <= 50; seed++) {
-    const prints = deal({ ...VIEWPORTS[3], seed, art: withLoop }).filter((p) => p.kind === 'print');
-    assert.ok(prints.some((p) => p.slug === 'umbrella'), `seed ${seed}`);
-  }
+test('an image marked always is on the table at every visit; a video is not, unless it is marked', () => {
+  const loop = { slug: 'umbrella', image: image(1000, 711, true) };
+  const prints = (seed: number, extra: TableArt[]) => deal({ ...VIEWPORTS[3], seed, art: [...art, ...extra] }).filter((p) => p.kind === 'print');
+  for (let seed = 1; seed <= 50; seed++) assert.ok(prints(seed, [{ ...loop, always: true }]).some((p) => p.slug === 'umbrella'), `seed ${seed}`);
+  assert.ok([...Array(50).keys()].some((s) => !prints(s + 1, [loop]).some((p) => p.slug === 'umbrella')), 'a video without always is dealt at random');
 });
 
 test('the same seed gives the same table', () => {

@@ -50,6 +50,11 @@ role: TODO identity, illustration
 # Scrivi true se le immagini sono già tavole composte da te: il sito non le mette su un cartoncino. (facoltativo)
 # boards: true
 
+# Le immagini di questa pagina che possono comparire sul tavolo della prima pagina, separate da una virgola:
+# a ogni visita ne escono alcune a caso. Con "always" davanti, un'immagine è sul tavolo a ogni visita e va giù per prima
+# (al massimo 2 in tutto il sito, perché sul telefono il tavolo ne tiene 2). (facoltativo, togli il # per usarlo)
+# hero: TODO-copertina.jpg, always TODO-lavoro1.jpg
+
 # BOZZA. true = il progetto NON è sul sito (resta nascosto). Quando è pronto, scrivi false. (obbligatorio)
 draft: true
 

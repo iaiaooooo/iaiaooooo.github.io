@@ -31,9 +31,6 @@
       translate 200ms var(--ease-out),
       filter 260ms var(--ease-out);
   }
-  .grp .sheet picture {
-    display: contents;
-  }
   .grp .sheet img {
     width: 100%;
     height: 100%;

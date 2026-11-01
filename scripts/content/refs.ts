@@ -9,6 +9,9 @@ export type Ref = { key: string; file: string; draft: boolean; share?: boolean; 
 
 export const isUrl = (f: string) => /^https?:\/\//i.test(f);
 export const isVideo = (f: string) => /\.mp4$/i.test(f);
+// The poster of a video is the image with its name: x.mp4 -> x.png or x.jpg, in the same folder.
+export const posterOf = (video: string, files: string[]) =>
+  ['.png', '.jpg'].map((ext) => video.replace(/\.mp4$/i, ext)).find((f) => files.some((x) => nfc(x) === nfc(f)));
 
 export function imageRefs(loaded: Loaded = loadContent(), root = 'content', drafts = staging()): Ref[] {
   const refs = new Map<string, Ref>();
@@ -30,9 +33,9 @@ export function imageRefs(loaded: Loaded = loadContent(), root = 'content', draf
     const dir = `projects/${p.folder}`;
     const one = (i: Image, extra: Partial<Ref> = {}) => {
       if (isUrl(i.file)) return add({ key: i.file, file: '', draft, url: i.file, ...extra });
-      if (isVideo(i.file) && i.poster) return at(`${dir}/${nfc(i.poster)}`, draft, { poster: true, video: { mp4: `${dir}/${nfc(i.file)}` }, ...extra });
+      const poster = isVideo(i.file) ? posterOf(i.file, p.files) : undefined;
+      if (poster) return at(`${dir}/${nfc(poster)}`, draft, { poster: true, video: { mp4: `${dir}/${nfc(i.file)}` }, ...extra });
       at(`${dir}/${nfc(i.file)}`, draft, extra);
-      if (i.mobile) at(`${dir}/${nfc(i.mobile)}`, draft);
     };
     for (const b of p.blocks) for (const i of b.images) one(i, b.type === 'cover' ? { share: true } : {});
   }

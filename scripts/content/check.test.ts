@@ -96,6 +96,14 @@ test('a HEIC photo', async () => {
   assert.match(say(p), /Esportala in JPG \(qualità 85\)/);
 });
 
+test('more than 2 always across the published projects: the phone table has room for 2', async () => {
+  const head = HEAD + '\nhero: always cover.png, always a.png';
+  assert.deepEqual((await run({ [MENU]: page(head) })).filter((p) => p.key === 'hero.always'), []);
+  const p = one(await run({ [MENU]: page(head + ', always b.png') }), 'hero.always');
+  assert.equal(p.line, 6);
+  assert.match(say(p), /Ci sono 3 immagini con always nei progetti pubblicati: menu: cover\.png, menu: a\.png, menu: b\.png\./);
+});
+
 test('content/ordine.txt: a project left out, a name with no folder, a name twice', async () => {
   const sea = { 'projects/sea/progetto.txt': page(HEAD.replace('Menu', 'Sea'), '--- cover\nc.png\nsheet:\nA text.\n---'), 'projects/sea/c.png': png('sea') };
   const missing = one(await run(sea), 'order.missing');
@@ -187,8 +195,10 @@ test('hotlinked images: not in a published project, with their size in a draft',
   assert.deepEqual((await run({ [MENU]: page(draft, url(' 1200x800')) })).filter((p) => p.level === 'error'), []);
 });
 
-test('a video needs a poster; a GIF over 1 MB comes with the ffmpeg command', async () => {
-  assert.match(say(one(await run({ 'projects/menu/v.mp4': png('v'), [MENU]: page(HEAD, BLOCKS.replace('b.png', 'v.mp4')) }), 'video.poster')), /ombrellino\.mp4 \+ ombrellino-poster\.png/);
+test('a video takes as poster the image with its name, which the page does not name; a GIF over 1 MB comes with the ffmpeg command', async () => {
+  const video = { 'projects/menu/v.mp4': png('v'), 'projects/menu/b.png': null, [MENU]: page(HEAD, BLOCKS.replace('b.png', 'v.mp4')) };
+  assert.match(say(one(await run(video), 'video.poster')), /Carica nella stessa cartella  v\.png/);
+  assert.deepEqual((await run({ ...video, 'projects/menu/v.png': png('vp') })).filter((p) => p.level === 'error'), []);
   const gif = Buffer.concat([Buffer.from('GIF89a'), Buffer.alloc(1.2 * 1024 * 1024)]);
   const g = one(await run({ 'projects/menu/big.gif': gif, [MENU]: page(HEAD, BLOCKS.replace('b.png', 'big.gif')) }), 'image.gifTooBig');
   assert.match(say(g), /ffmpeg -i ".*big\.gif" -an/);

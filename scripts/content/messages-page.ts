@@ -4,7 +4,7 @@ import type { Problem } from './problem.ts';
 const q = (s: unknown) => `"${s}"`;
 const didYouMean = (s: unknown) => (s ? [`Forse intendevi ${q(`${s}:`)}?`] : []);
 const TEXT = 'Se invece è una riga del testo, metti uno spazio all\'inizio della riga.';
-const FIELDS = 'title:, kind:, tech:, palette:, year:, context:, role:, with:, boards:, draft:, link:';
+const FIELDS = 'title:, kind:, tech:, palette:, year:, context:, role:, with:, boards:, hero:, draft:, link:';
 
 function size(type: unknown, n: number) {
   if (!n) return [`Il blocco  --- ${type}  non ha immagini.`, `Scrivi i nomi dei file sotto  --- ${type}, uno per riga.`];
@@ -53,6 +53,10 @@ export function pageMessage(p: Problem): string[] | undefined {
       if (/^[-*]\s/.test(String(a.text))) return ['Le immagini si scrivono una per riga, solo il nome, senza il trattino davanti.', `Scrivi così:  ${String(a.text).slice(1).trim()}`];
       if (a.spaces) return [`${q(a.text)}: il nome del file ha degli spazi, e qui non si può usare.`, 'Rinomina il file senza spazi (per esempio  mio-disegno.jpeg), caricalo di nuovo e scrivi qui il nome nuovo.'];
       return [`Questa riga non è il nome di un'immagine: ${q(a.text)}.`, 'Sotto  --- tipo  vanno i nomi dei file, uno per riga; poi, se servono,  label:  e  note: Titolo.', 'Se è il testo di un post-it, scrivi prima il titolo:  note: Il mio titolo'];
+    case 'image.hero':
+      return ['"hero" davanti al nome di un\'immagine non si usa più.', `Scrivi solo  ${a.file}  in questa riga, e il nome nel campo hero: in cima al file, per esempio  hero: ${a.file}`];
+    case 'image.plus':
+      return ['Il " + " dopo il nome di un video non si usa più: il poster è l\'immagine con lo stesso nome del video.', `Scrivi solo  ${a.file}  e carica nella cartella ${String(a.file).replace(/\.\w+$/, '.png')} (o .jpg).`];
     case 'image.gap':
       return ['Tra i nomi delle immagini c\'è una riga vuota: le immagini di un blocco vanno di fila. Togli la riga vuota sopra.', 'Se volevi un blocco nuovo, chiudi questo con una riga  ---  e apri il nuovo con  --- image'];
     case 'image.late':
@@ -78,6 +82,12 @@ export function pageMessage(p: Problem): string[] | undefined {
       return ['Una sezione non ha il cartellino: il suo titolo è già sulla riga  --- section Titolo. Togli questa riga.'];
     case 'section.note':
       return ['Una sezione non ha post-it. Togli  note:  e il suo testo, oppure mettili in un blocco  --- group  o  --- image.'];
+    case 'hero.word':
+      return [`Nel campo hero: c'è ${q(a.word)} prima del nome di un'immagine, e il sito non lo conosce.`, ...(a.suggestion ? [`Forse intendevi ${q(a.suggestion)}?`] : []), 'Ogni voce è il nome di un\'immagine, oppure always e il nome, separate da una virgola:  hero: ombrellino2.png, always videoombrellino.mp4'];
+    case 'hero.file':
+      return [`${q(a.file)} è nel campo hero:, ma non è un'immagine di questa pagina.`, ...(a.suggestion ? [`Forse intendevi ${q(a.suggestion)}?`] : []), 'Nel campo hero: vanno solo i nomi delle immagini scritte nei blocchi qui sotto.'];
+    case 'hero.twice':
+      return [`${q(a.file)} è scritto due volte nel campo hero:. Tienine uno solo.`];
     case 'text.html':
       return ['Il sito non usa l\'HTML: si vedrebbero i simboli < >.', 'Scrivi  **parola**  per il grassetto e  *parola*  per il corsivo; per andare a capo, vai a capo.'];
 

@@ -46,6 +46,7 @@ kind: Collage
 tech: handmade
 palette: kraft
 year: 2023
+hero: texture.png, texturepizza.png
 draft: false
 
 --- cover
@@ -99,6 +100,8 @@ schizzo3.jpg
 - **Se vai a capo, sul sito va a capo.** Una riga vuota separa i paragrafi.
 - **Una spunta disegnata:** comincia la riga con `- [x] `. **Un elenco semplice:** comincia la riga con `- `.
 - `*corsivo*`, `**grassetto**`, un link `[così](https://www.esempio.it)`, un altro progetto `[così](project:nome-della-cartella)`.
+
+**Il tavolo della prima pagina:** il campo `hero:` in cima elenca, separate da una virgola, le immagini della pagina che possono comparire sul tavolo della home: a ogni visita ne escono alcune a caso. Con `always` davanti, un'immagine c'è a ogni visita e va giù per prima: `hero: ombrellino2.png, always videoombrellino.mp4`. In tutto il sito, al massimo 2 immagini con `always`, perché sul telefono il tavolo ne tiene 2.
 
 **Per spostare un blocco**, seleziona dalla sua riga `--- tipo` fino alla sua riga `---` compresa, taglia e incolla dove vuoi.
 
@@ -201,5 +204,5 @@ yarn preview              # il sito di yarn build, senza bozze, anche lui sulla 
 - Dopo la build, `scripts/leak-check.ts` cerca nel sito pubblicato indirizzo, testo, immagini e link di ogni bozza, e fa fallire la build se ne trova.
 - Una palette nuova si aggiunge a mano in `content/palettes.json`: il controllo verifica i contrasti.
 - Una GIF sopra 1 MB non è accettata: va convertita in MP4 con il comando che il controllo stampa.
-- In `progetto.txt` una riga immagine ha tre forme che scrivi tu, non Ilaria: `hero nome.png` (l'immagine può andare sul tavolo della home), `video.mp4 + poster.png` (con un'immagine, il secondo file è la versione per il telefono) e `https://.../a.png 1200x800` (un'immagine presa da internet, solo nelle bozze, con le sue misure).
+- In `progetto.txt` una riga immagine è `nome` oppure `nome: descrizione`. Un video `x.mp4` prende come poster l'immagine con lo stesso nome nella stessa cartella, `x.png` o `x.jpg`. Un'immagine presa da internet (solo nelle bozze) porta le sue misure: `https://.../a.png 1200x800`.
 - Il formato di `progetto.txt` lo legge `scripts/content/page.ts` (le regole e i test sono lì).

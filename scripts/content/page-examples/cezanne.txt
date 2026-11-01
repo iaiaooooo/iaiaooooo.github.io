@@ -2,12 +2,12 @@ title: Cézanne
 kind: Still-life study
 tech: handmade
 palette: arancio
-# the order of the projects is in content/ordine.txt
+hero: cezanne.jpeg
 year: 2021
 draft: false
 
 --- cover
-hero cezanne.jpeg
+cezanne.jpeg
 note: Copying first, then letting go.
 A study of Cézanne’s paintings and technique.
 

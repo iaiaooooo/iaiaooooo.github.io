@@ -4,6 +4,7 @@ tech: handmade, digital
 palette: platti
 year: 2022
 boards: true
+hero: caffeplatti5.png
 draft: false
 
 --- cover
@@ -55,5 +56,5 @@ And the windows on corso Vittorio Emanuele II and corso Re Umberto: interlocking
 caffeplatti3.png
 caffeplatti2.png
 caffeplatti4.png
-hero caffeplatti5.png
+caffeplatti5.png
 ---

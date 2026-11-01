@@ -16,10 +16,10 @@ const VIDEO = ['.mp4', '.webm'];
 const OTHER_IMAGES = ['.heic', '.heif', '.tif', '.tiff', '.psd', '.ai', '.bmp', '.raw']; // known, but unreadable here
 
 const q = (s: string) => `"${s}"`;
-// Quoted because the filter holds parentheses and a star. The poster is the first frame as a still.
+// Quoted because the filter holds parentheses and a star. The poster is the first frame as a still, with the video's name.
 export function ffmpegCommands(gif: string) {
   const mp4 = gif.replace(/\.gif$/i, '.mp4');
-  const still = gif.replace(/\.gif$/i, '-poster.png');
+  const still = gif.replace(/\.gif$/i, '.png');
   return {
     command: `ffmpeg -i ${q(gif)} -an -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -crf 26 -pix_fmt yuv420p -movflags +faststart ${q(mp4)}`,
     posterCommand: `ffmpeg -i ${q(gif)} -frames:v 1 ${q(still)}`,
@@ -37,7 +37,7 @@ export async function guardImages(refs: Ref[]): Promise<Problem[]> {
   for (const r of refs) {
     if (r.url) continue;
     files.set(r.file, r);
-    for (const k of Object.values(r.video ?? {})) if (k) files.set('content/' + k, undefined);
+    for (const k of Object.values(r.video ?? {})) if (k) files.set(`${dirname(r.file)}/${basename(k)}`, undefined); // the video sits beside its poster
   }
 
   const seen = new Map<string, string>(); // content hash -> first file with it

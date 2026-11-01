@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { message } from './messages.ts';
-import { parsePage } from './page.ts';
+import { heroList, parsePage } from './page.ts';
 
 const example = (name: string) => readFileSync(new URL(`./page-examples/${name}.txt`, import.meta.url), 'utf8');
 const CEZANNE = example('cezanne');
@@ -24,7 +24,7 @@ test('the three examples read with no problem, each piece with its line', () => 
   assert.deepEqual(p.head.title, { text: 'Cézanne', line: 1 });
   assert.equal(p.blocks.map((b) => b.type).join(' '), 'cover group group group group group group group image image image section');
   const [cover, , , , apples] = p.blocks;
-  assert.deepEqual([cover.images[0].file, cover.images[0].hero, cover.images[0].line], ['cezanne.jpeg', true, 10]);
+  assert.deepEqual([cover.images[0].file, cover.images[0].line, p.head.hero], ['cezanne.jpeg', 10, { text: 'cezanne.jpeg', line: 5 }]);
   assert.deepEqual(cover.note?.text.map((l) => l.text), ['A study of Cézanne’s paintings and technique.', '', '- [x] look closely', '- [x] reproduce', '- [x] reinterpret']);
   assert.deepEqual([apples.line, apples.labels, apples.note?.title, apples.note?.line], [44, [{ text: 'Apples, four times', line: 49 }], 'Reproduce', 50]);
   assert.deepEqual([p.blocks[11].title, p.blocks[11].images.length], ['Mockups', 9]);
@@ -81,17 +81,30 @@ test('the five edits of the brief read clean; their usual slips say what is wron
   assert.deepEqual(said(edit('--- image\nmontagne.jpeg', studies.replace('---\n', '\n') + '--- image\nmontagne.jpeg') + '---\n'), ['76 block.unclosed', '106 block.stray']);
 });
 
-test('image lines: hero, an alt with colons, a video and its poster, an image and its phone version, a hotlinked image and its size', () => {
-  const [b] = parsePage('--- section Bits\nhero a.png\nb.jpeg: Apples: four, on blue\nhero umbrella.mp4 + umbrella-poster.png: An umbrella\nwide.png+wide-phone.png\nc.jpeg:\nhttps://x.org/d.png 1200x800: Far\n---').blocks;
-  assert.deepEqual(b.images.map(({ file, alt, hero, poster, mobile }) => [file, alt, hero, poster, mobile]), [
-    ['a.png', undefined, true, undefined, undefined],
-    ['b.jpeg', 'Apples: four, on blue', false, undefined, undefined],
-    ['umbrella.mp4', 'An umbrella', true, 'umbrella-poster.png', undefined],
-    ['wide.png', undefined, false, undefined, 'wide-phone.png'],
-    ['c.jpeg', undefined, false, undefined, undefined],
-    ['https://x.org/d.png', 'Far', false, undefined, undefined],
+test('image lines: a name, an alt with colons, a hotlinked image and its size; the old hero and + forms say what to do now', () => {
+  const [b] = parsePage('--- section Bits\na.png\nb.jpeg: Apples: four, on blue\nc.jpeg:\nhttps://x.org/d.png 1200x800: Far\n---').blocks;
+  assert.deepEqual(b.images.map(({ file, alt, w, h }) => [file, alt, w, h]), [
+    ['a.png', undefined, undefined, undefined],
+    ['b.jpeg', 'Apples: four, on blue', undefined, undefined],
+    ['c.jpeg', undefined, undefined, undefined],
+    ['https://x.org/d.png', 'Far', 1200, 800], // a hotlinked draft image carries its size
   ]);
-  assert.deepEqual([b.images[5].w, b.images[5].h], [1200, 800]); // a hotlinked draft image carries its size
+  const old = parsePage('--- section Bits\nhero a.png\numbrella.mp4 + umbrella-poster.png\nwide.png+wide-phone.png\n---').problems;
+  assert.deepEqual(old.map((p) => `${p.line} ${p.key} ${p.args.file}`), ['2 image.hero a.png', '3 image.plus umbrella.mp4', '4 image.plus wide.png']);
+  assert.match(message({ ...old[0], file: 'x' }).join('\n'), /hero: a\.png/);
+  assert.match(message({ ...old[1], file: 'x' }).join('\n'), /umbrella\.png/);
+});
+
+test('the hero: field names images of the page, each once, with always as the only word before a name', () => {
+  const page = (hero: string, draft = false) => `title: T\nhero: ${hero}\ndraft: ${draft}\n\n--- cover\na.png\n---\n\n--- image\nb.mp4\n---\n`;
+  assert.deepEqual(said(page('a.png, always b.mp4')), []);
+  assert.deepEqual(heroList('a.png, always b.mp4,'), [{ file: 'a.png', always: false }, { file: 'b.mp4', always: true }]);
+  assert.deepEqual(said(page('a.pgn')), ['2 hero.file']);
+  assert.match(message({ ...parsePage(page('a.pgn')).problems[0], file: 'x' }).join('\n'), /Forse intendevi "a\.png"\?/);
+  assert.deepEqual(said(page('alway b.mp4')), ['2 hero.word']);
+  assert.match(message({ ...parsePage(page('alway b.mp4')).problems[0], file: 'x' }).join('\n'), /Forse intendevi "always"\?/);
+  assert.deepEqual(said(page('a.png, always a.png')), ['2 hero.twice']);
+  assert.equal(parsePage(page('nothing.png', true)).problems[0].level, 'warn'); // a draft follows the usual rules
 });
 
 test('in a post-it: blank lines are paragraphs, a leading space makes any line text, links stay text', () => {
@@ -148,7 +161,6 @@ test('page rules: errors when published, warnings in a draft, quiet while the st
     ['--- image\nb.png\n---\n' + cover, ['7 cover.first']],
     [cover + '--- cover\nb.png\n---', ['7 cover.twice']],
     [cover + '--- image\na.png\n---', ['8 image.twice']],
-    [cover + '--- image\nb.png + a.png\n---', ['8 image.twice']],
     [cover + '--- image\nb.png\nlabel: A <b>big</b> one\n---', ['9 text.html']],
   ];
   for (const [blocks, keys] of cases) {

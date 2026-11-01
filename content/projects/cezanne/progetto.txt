@@ -3,10 +3,11 @@ kind: Still-life study
 tech: handmade
 palette: arancio
 year: 2021
+hero: cezanne.jpeg
 draft: false
 
 --- cover
-hero cezanne.jpeg
+cezanne.jpeg
 note: Copying first, then letting go.
 A study of Cézanne’s paintings and technique.
 

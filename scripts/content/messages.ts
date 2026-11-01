@@ -99,7 +99,7 @@ export function message(p: Problem): string[] {
     case 'url.size':
       return [`Un'immagine con un indirizzo internet (ammessa solo nelle bozze) ha bisogno delle misure.`, 'Scrivi la larghezza e l\'altezza dopo l\'indirizzo:  https://.../immagine.png 1200x800'];
     case 'video.poster':
-      return [`Il video ${q(a.file)} ha bisogno di un'immagine di copertina.`, 'Scrivi così:  ombrellino.mp4 + ombrellino-poster.png'];
+      return [`Il video ${q(a.file)} ha bisogno della sua immagine di copertina, il poster: un fotogramma del video, con lo stesso nome.`, `Carica nella stessa cartella  ${a.poster}  (va bene anche .jpg).`];
     case 'link.scheme':
       return [`Il link ${q(a.href)} non è ammesso (${a.field}).`, 'Si possono usare solo: https://... , mailto:... , #sezione (per esempio #path) e project:nome-cartella.', ...(String(a.href).startsWith('http://') ? ['Scrivi https:// al posto di http://.'] : [])];
     case 'email.bad':
@@ -120,6 +120,8 @@ export function message(p: Problem): string[] {
       return [`${q(a.text)} comincia con un anno: l'anno non va sul cartellino dei credits.`, 'Scrivilo nel campo  year: 2022  in cima al file: compare nella riga sopra il titolo, accanto al tipo di lavoro.', ...(/^\d{4}$/.test(String(a.text)) ? [] : ['Il resto della riga, per chi o dove, va nel campo  context:'])];
     case 'check.long':
       return [`Questa lista di spunte ha ${a.count} righe: su un post-it ne stanno bene al massimo 5.`, 'Si pubblica lo stesso, ma prova ad accorciarla o a dividerla tra due note.'];
+    case 'hero.always':
+      return [`Ci sono ${a.count} immagini con always nei progetti pubblicati: ${list(a.items)}.`, 'Sul telefono il tavolo della home ne tiene 2: togli always da quelle in più. Restano sul tavolo, ma escono a caso.'];
     case 'order.missing':
       return [`Il progetto ${q(a.folder)} non è in content/ordine.txt: per ora la sua card va in fondo, dopo le altre.`, `Aggiungi questa riga nel punto della lista dove vuoi la sua card:  ${a.folder}`];
     case 'order.unknown':
