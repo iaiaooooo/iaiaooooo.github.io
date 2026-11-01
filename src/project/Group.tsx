@@ -28,8 +28,24 @@ function pile(ratios: number[], W: number): Box[] {
     const w = S * Math.sqrt(r) + 2 * m, h = S / Math.sqrt(r) + 2 * m;
     return { x: Math.max(0, Math.min(Wp - w, sx * Wp - w / 2)), y: sy * Hc - h / 2, w, h, m };
   });
+  spread(boxes, Wp);
   const top = Math.min(...boxes.map((b) => b.y)) - 6;
   return boxes.map((b) => ({ ...b, y: b.y - top }));
+}
+
+// Sheets of very different shapes can bury the one below: nudge the upper one away until two thirds of each stay in view.
+function spread(boxes: Box[], Wp: number) {
+  for (let pass = 0, moved = true; moved && pass < 60; pass++) {
+    moved = false;
+    boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => {
+      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      if (ox <= 0 || oy <= 0 || ox * oy <= (a.w * a.h) / 3) return;
+      const dx = b.x + b.w / 2 - (a.x + a.w / 2), dy = b.y + b.h / 2 - (a.y + a.h / 2), d = Math.hypot(dx, dy) || 1;
+      b.x = Math.max(0, Math.min(Wp - b.w, b.x + (dx / d) * 6));
+      b.y += (dy < 0 ? -1 : 1) * 6 * Math.max(Math.abs(dy / d), 0.5); // the sides are fixed: when they stop it, it moves down
+      moved = true;
+    }));
+  }
 }
 
 type Props = { id: string; images: ImageRef[]; label?: string; as?: 'div' | 'li'; className?: string };
