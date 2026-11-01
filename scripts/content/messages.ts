@@ -1,6 +1,7 @@
 // The words of every problem, in plain Italian: what is wrong, how to fix it, an example to copy. No technical terms.
 import type { Problem } from './problem.ts';
 import { mediaMessage } from './messages-media.ts';
+import { pageMessage } from './messages-page.ts';
 
 export const q = (s: unknown) => `"${s}"`;
 const list = (a: unknown) => (a as string[]).join(', ');
@@ -134,6 +135,6 @@ export function message(p: Problem): string[] {
     case 'leak.found':
       return [`Nel sito pubblicato c'è ${a.kind === 'indirizzo' ? 'l\'indirizzo' : a.kind === 'testo' ? 'un testo' : a.kind === 'immagine' ? 'un\'immagine' : 'un link'} di una bozza: ${q(a.what)}.`, `Viene dal progetto o dall'esperienza ${q(a.title)}, che è ancora una bozza e non deve comparire.`, 'La pubblicazione è stata fermata. Scrivi a Luca.'];
     default:
-      return mediaMessage(p) ?? [`Problema ${p.key}: ${JSON.stringify(p.args)}`, 'Scrivi a Luca.'];
+      return mediaMessage(p) ?? pageMessage(p) ?? [`Problema ${p.key}: ${JSON.stringify(p.args)}`, 'Scrivi a Luca.'];
   }
 }

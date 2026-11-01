@@ -1,0 +1,100 @@
+title: Cézanne
+kind: Still-life study
+tech: handmade
+palette: arancio
+order: 100
+year: 2021
+draft: false
+
+--- cover
+hero cezanne.jpeg
+note: Copying first, then letting go.
+A study of Cézanne’s paintings and technique.
+
+- [x] look closely
+- [x] reproduce
+- [x] reinterpret
+---
+
+--- group
+17.jpeg
+18.jpeg
+2.jpeg
+20.jpeg
+21.jpeg
+note: Look closely
+Pencil and crayon on his paintings, to find where the shapes and the light are.
+---
+
+--- group
+23.jpeg
+29.jpeg
+28.jpeg
+label: An afternoon in Naples, three passes
+---
+
+--- group
+6.jpeg
+19.jpeg
+22.jpeg
+27.jpeg
+label: Colour and texture
+---
+
+--- group
+38.jpeg
+39.jpeg
+47.jpeg
+44.jpeg
+label: Apples, four times
+note: Reproduce
+I reproduced some of his works to understand how he builds shapes, colour and volume.
+---
+
+--- group
+42.jpeg
+46.jpeg
+45.jpeg
+43.jpeg
+label: The vase and the bowl
+---
+
+--- group
+37.jpeg
+49.jpeg
+36.jpeg
+48.jpeg
+label: Château Noir and the trees
+---
+
+--- group
+40.jpeg
+41.jpeg
+label: Cups and a dresser
+---
+
+--- image
+montagne.jpeg
+note: Reinterpret
+Then I let go: markers, flat colour, my own way of seeing his subjects.
+---
+
+--- image
+fiori.jpeg
+---
+
+--- image
+giardino.jpeg
+---
+
+--- section Mockups
+mug-montagne.png
+tote-montagne.png
+notebook-tiramisu.png
+mug-fiori.png
+tote-fiori.png
+tote-tiramisu.png
+mug-giardino.png
+tote-giardino.png
+card-giardino.png
+---
