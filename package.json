@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "export SITE_ENV=staging && node scripts/images.ts && node scripts/join.ts && vite",
+    "dev:lan": "yarn dev --host",
     "validate": "node scripts/check.ts",
     "images": "node scripts/images.ts",
     "content": "node scripts/join.ts",

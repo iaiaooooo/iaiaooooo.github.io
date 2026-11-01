@@ -121,10 +121,12 @@ Servono Node 24 e yarn.
 ```
 yarn install
 yarn dev                  # il sito in locale, con le bozze (SITE_ENV=staging); ricarica da solo se cambia content/
+yarn dev:lan              # come yarn dev, ma raggiungibile da telefono e tablet sulla stessa Wi-Fi
 yarn validate             # il controllo dei contenuti, con i messaggi in italiano
 yarn validate --strict    # come sopra, ma i testi segnaposto (TODO, Bozza, lorem, bla bla) diventano errori
 yarn test                 # i test
 yarn build                # validate, immagini, contenuti, tipi, sito, controllo che nessuna bozza finisca online
+yarn preview              # il sito di yarn build, senza bozze, anche lui sulla stessa Wi-Fi
 ```
 
 - `SITE_ENV=production` (o niente) toglie le bozze dal sito; `SITE_ENV=staging` le mostra con il cartellino tratteggiato.
