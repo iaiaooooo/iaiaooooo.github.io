@@ -74,11 +74,11 @@ export function checkContent(l: Loaded): Problem[] {
     if (!p.cover && !p.finished.length) add(level, file, p.doc, [], 'cover.missing', {});
     if (!p.paras.length) add(level, file, p.doc, [], 'text.missing', {});
     for (const b of p.notes.flatMap((n) => n.blocks)) if (b.t === 'check' && b.items.length > 5) add('warn', file, p.doc, b.items[0].line, 'check.long', { count: b.items.length });
-    // from the second note on, each post-it sits beside a finished image, in order
+    // from the second note on, each post-it sits beside a finished image, in order: one without an image is not shown
     const pictures = p.cover ? p.finished.length : Math.max(0, p.finished.length - 1);
     const alone = p.notes.length - 1 - pictures;
     if (p.notes.some((n) => n.title) && (p.cover || p.finished.length) && alone > 0) {
-      add('warn', file, p.doc, p.notes[pictures + 1].title?.line ?? 1, 'notes.unpaired', { count: alone, notes: p.notes.length, pictures });
+      add(level, file, p.doc, p.notes[pictures + 1].title?.line ?? 1, 'notes.unpaired', { count: alone, notes: p.notes.length, pictures });
     }
     // the year is a fact of the page (the line above the title), not a credit
     (f.credits ?? []).forEach((c, i) => /^\d{4}\b/.test(c) && add('warn', file, p.doc, p.doc.lineOf(['credits', i]) ?? p.doc.lineOf(['credits']) ?? 1, 'credits.year', { text: c }));

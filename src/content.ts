@@ -28,8 +28,13 @@ export type Block =
   | { t: 'p'; lines: Para[] } // one entry per line, as she wrote it
   | { t: 'list'; items: Para[] }
   | { t: 'check'; items: { done: boolean; c: Para }[] };
-// A post-it: "## title" starts one. A text without titles is a single untitled note (the sheet beside the cover).
+// A post-it, or beside the cover the paper sheet (`sheet`): its first paragraph on the sheet, its checklists on a post-it.
 export type Note = { title?: string; blocks: Block[] };
+// Below the cover, in her order: a big image, a group of 2-6 sheets, a section shown like her work table.
+export type ProjectBlock =
+  | { t: 'image'; image: ImageRef; note?: Note }
+  | { t: 'group'; images: ImageRef[]; label?: string; note?: Note }
+  | { t: 'section'; title: string; images: ImageRef[] };
 export type Project = {
   slug: string;
   title: string;
@@ -40,13 +45,11 @@ export type Project = {
   context?: string;
   role?: string;
   with?: string;
-  notes: Note[];
   credits: { role?: string; name: Para }[]; // the label under the cover, one entry per line: "Art direction: Fabrizio Garda"
+  opening?: Note & { sheet: boolean }; // the text beside the cover
   link?: { label: string; href: string };
   cover: ImageRef;
-  finished: ImageRef[];
-  process: ImageRef[];
-  processTitle?: string;
+  blocks: ProjectBlock[];
   boards: boolean;
   draft: boolean;
 };
@@ -150,6 +153,8 @@ type Content = {
 const c = data as unknown as Content;
 export const { site, labels, projects, timeline, palettes, tableArt } = c;
 export const bySlug: Record<string, Project> = Object.fromEntries(projects.map((p) => [p.slug, p]));
+// Every picture of a project in page order, the cover first.
+export const pictures = (p: Project) => [p.cover, ...p.blocks.flatMap((b) => (b.t === 'image' ? [b.image] : b.images))];
 
 // Fills {n}, {title}... in a label.
 export const fill = (text: string, vars: Record<string, string | number>) =>

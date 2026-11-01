@@ -11,7 +11,7 @@ import { DEAL } from '../lib/spring.ts';
 import { ShapePiece } from './ShapePiece.tsx';
 
 const BLOCKERS =
-  'h1, h2, p, .tools, .card:not([hidden]), .about-sheet, .postcard, .project-cover, .credits-label, .pj-lede, .project-text, .postit, .plate, .wt-sheets li, .wt-more, .next, .mk, .offcut';
+  'h1, h2, p, .tools, .card:not([hidden]), .about-sheet, .postcard, .project-cover, .credits-label, .pj-lede, .project-text, .postit, .plate, .grp .sheet, .wt-sheets li, .wt-more, .next, .mk, .offcut';
 
 // Rects of `els` relative to `box`, grown by `pad`: the places a piece must not land on.
 export function rectsIn(box: HTMLElement, els: Iterable<Element>, pad: number): Rect[] {

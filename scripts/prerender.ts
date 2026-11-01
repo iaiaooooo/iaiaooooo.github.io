@@ -1,7 +1,7 @@
 // After `vite build`: one HTML file per page with its own <head> and a <noscript> fallback, plus 404.html, sitemap.xml and robots.txt.
 // The body stays empty (D2); the tags of a page come from src/lib/head.ts, so the router and the build never disagree.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { bySlug, projects, site, timeline, type Block, type ImageRef, type Inline } from '../src/content.ts';
+import { bySlug, pictures, projects, site, timeline, type Block, type ImageRef, type Inline, type Note } from '../src/content.ts';
 import { headFor, headTags, structuredData } from '../src/lib/head.ts';
 import { imgUrl } from '../src/lib/media.ts';
 import type { Route } from '../src/lib/router.ts';
@@ -24,9 +24,10 @@ function projectText(slug: string) {
   const p = bySlug[slug];
   const facts = [p.kind, p.year, p.context].filter(Boolean).join(' · ');
   const credits = p.credits.length ? `<ul>${p.credits.map((c) => `<li>${c.role ? `${esc(c.role)}: ` : ''}${inl(c.name)}</li>`).join('')}</ul>` : '';
-  const notes = p.notes.map((n) => (n.title ? `<h2>${esc(n.title)}</h2>` : '') + n.blocks.map(block).join('')).join('');
+  const note = (n?: Note) => (n?.title ? `<h2>${esc(n.title)}</h2>` : '') + (n?.blocks.map(block).join('') ?? '');
+  const texts = p.blocks.map((b) => (b.t === 'section' ? `<h2>${esc(b.title)}</h2>` : (b.t === 'group' && b.label ? `<p>${esc(b.label)}</p>` : '') + note(b.note)));
   const link = p.link ? `<p><a href="${esc(p.link.href)}">${esc(p.link.label)}</a></p>` : '';
-  return `<p>${esc(facts)}</p>${credits}${notes}${link}${[p.cover, ...p.finished, ...p.process].map(pic).join('')}`;
+  return `<p>${esc(facts)}</p>${credits}${note(p.opening)}${texts.join('')}${link}${pictures(p).map(pic).join('')}`;
 }
 
 function homeText() {

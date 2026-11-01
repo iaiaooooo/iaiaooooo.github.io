@@ -1,6 +1,6 @@
 // The loaded content + the image manifest -> the typed data the site reads (draft rules, order, notes, derived timeline fields).
 import { aria } from '../../src/aria.ts';
-import type { Block, Experience, ImageRef, Inline, Labels, Palette, Para, Project, Site, TableArt } from '../../src/content.ts';
+import type { Block, Experience, ImageRef, Inline, Labels, Palette, Para, Project, ProjectBlock, Site, TableArt } from '../../src/content.ts';
 import { isDark } from '../lib/palette.ts';
 import { isUrl } from './refs.ts';
 import type { Image, Loaded } from './load.ts';
@@ -68,14 +68,23 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
       b.t === 'p' ? { t: 'p', lines: b.lines.map((x) => para(x.text)) }
       : b.t === 'list' ? { t: 'list', items: b.items.map((x) => para(x.text)) }
       : { t: 'check', items: b.items.map((x) => ({ done: x.done, c: para(x.text) })) };
+    const notes = p.notes.map((n) => ({ ...(n.title ? { title: n.title.text } : {}), blocks: n.blocks.map(block) }));
+
+    // index.md as blocks: the first note beside the cover (a sheet when no note has a title); from the second on, each
+    // note beside a finished image, in order; 4 or more process images make a section, fewer join the plates.
+    const titled = notes.some((n) => n.title);
+    const [opening, ...tour] = notes;
+    const plates = finished.map(next), sheets = p.process.map(next);
+    const blocks: ProjectBlock[] = plates.map((image, i) => ({ t: 'image', image, ...(titled && tour[i] ? { note: tour[i] } : {}) }));
+    if (sheets.length >= 4) blocks.push({ t: 'section', title: f.processTitle ?? labels.workTable, images: sheets });
+    else blocks.push(...sheets.map((image): ProjectBlock => ({ t: 'image', image })));
     return {
       slug: p.slug, title: f.title, kind: f.kind, tech: f.tech, palette: f.palette ?? site.defaultPalette,
       ...(f.year ? { year: f.year } : {}), ...(f.context ? { context: f.context } : {}), ...(f.role ? { role: f.role } : {}), ...(f.with ? { with: f.with } : {}),
-      notes: p.notes.map((n) => ({ ...(n.title ? { title: n.title.text } : {}), blocks: n.blocks.map(block) })),
       credits: (f.credits ?? []).map(credit),
+      ...(opening ? { opening: { ...opening, sheet: !titled } } : {}),
       ...(f.link ? { link: { label: f.link.label, href: f.link.url } } : {}),
-      cover: make(cover, aria.coverAlt(f.title, f.kind)), finished: finished.map(next), process: p.process.map(next),
-      ...(f.processTitle ? { processTitle: f.processTitle } : {}), boards: !!f.boards, draft: f.draft,
+      cover: make(cover, aria.coverAlt(f.title, f.kind)), blocks, boards: !!f.boards, draft: f.draft,
     };
   });
 
@@ -117,6 +126,8 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
       socials: site.socials,
     },
     labels, projects, timeline: experiences, palettes,
-    tableArt: projects.flatMap((p) => [p.cover, ...p.finished, ...p.process].filter((i) => i.hero).map((image) => ({ slug: p.slug, image }))),
+    tableArt: projects.flatMap((p) =>
+      [p.cover, ...p.blocks.flatMap((b) => (b.t === 'image' ? [b.image] : b.images))].filter((i) => i.hero).map((image) => ({ slug: p.slug, image })),
+    ),
   };
 }

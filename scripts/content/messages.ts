@@ -123,7 +123,7 @@ export function message(p: Problem): string[] {
     case 'check.long':
       return [`Questa lista di spunte ha ${a.count} righe: su un post-it ne stanno bene al massimo 5.`, 'Si pubblica lo stesso, ma prova ad accorciarla o a dividerla tra due note.'];
     case 'notes.unpaired':
-      return [`${a.count === 1 ? 'Una nota resta' : `${a.count} note restano`} senza un'immagine accanto: ci sono ${a.notes} note e ${a.pictures} immagini in finished.`, 'La prima nota va accanto alla copertina; dalla seconda in poi ogni nota si attacca a un\'immagine di finished, nell\'ordine. Le note in più restano da sole, dopo le altre.', 'Si pubblica lo stesso. Se vuoi, aggiungi un\'immagine in finished.'];
+      return [`${a.count === 1 ? 'Una nota resta' : `${a.count} note restano`} senza un'immagine accanto: ci sono ${a.notes} note e ${a.pictures} immagini in finished.`, 'La prima nota va accanto alla copertina; dalla seconda in poi ogni nota si attacca a un\'immagine di finished, nell\'ordine. Le note in più non si vedono sul sito.', 'Aggiungi un\'immagine in finished, oppure togli la nota.'];
     case 'order.tie':
       return [`Questi progetti hanno lo stesso order (${a.order}): ${list(a.titles)}.`, 'Si pubblica lo stesso, ma l\'ordine tra loro è quello alfabetico. Dai a ognuno un numero diverso.'];
     case 'alt.missing':

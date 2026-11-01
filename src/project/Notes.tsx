@@ -2,8 +2,7 @@
 import type { ReactNode } from 'react';
 import { Inlines } from '../components/Prose.tsx';
 import { Checks, PostIt } from '../components/PostIt.tsx';
-import type { Block, ImageRef, Note } from '../content.ts';
-import { Plate } from './Plates.tsx';
+import type { Block, Note } from '../content.ts';
 
 export function Blocks({ id, blocks }: { id: string; blocks: Block[] }) {
   return blocks.map((b, i) =>
@@ -36,20 +35,5 @@ export function NotePostIt({ id, note, children }: { id: string; note: Note; chi
       <Blocks id={id} blocks={note.blocks} />
       {children}
     </PostIt>
-  );
-}
-
-// From the second note on, each post-it sits beside the finished image it goes with, the sides alternating.
-export function NoteTour({ slug, notes, images }: { slug: string; notes: Note[]; images: ImageRef[] }) {
-  if (!notes.length) return null;
-  return (
-    <div className="tour mt-[clamp(64px,9vw,120px)] grid max-w-[1180px] gap-[clamp(64px,9vw,128px)]">
-      {notes.map((n, i) => (
-        <section key={i} className={i % 2 ? 'stop flip' : 'stop'}>
-          {images[i] && <Plate image={images[i]} />}
-          <NotePostIt id={`${slug}-${i + 1}`} note={n} />
-        </section>
-      ))}
-    </div>
   );
 }

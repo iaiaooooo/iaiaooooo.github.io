@@ -1,7 +1,7 @@
 // Her work table: sketches and variants small and loose, tilted, ready to pick up. Past the first rows, "+N more".
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Pic } from '../components/Pic.tsx';
-import { fill, labels, type Project } from '../content.ts';
+import { fill, labels, type ImageRef } from '../content.ts';
 import { liftable } from '../lib/drag.ts';
 import { NARROW, narrow } from '../lib/media.ts';
 import { rng, tilt } from '../lib/rng.ts';
@@ -16,14 +16,14 @@ const watch = (cb: () => void) => {
   return () => mq.removeEventListener('change', cb);
 };
 
-export function WorkTable({ project: p }: { project: Project }) {
-  const sheets = p.process;
+// `id`: unique in the page, it keeps the tilts of the visit and names the elements.
+export function WorkTable({ id, title, images: sheets }: { id: string; title: string; images: ImageRef[] }) {
   const cap = useSyncExternalStore(watch, narrow) ? 4 : 8;
   const spare = sheets.length - cap >= 3 ? sheets.length - cap : 0; // a lonely row of one or two stays out of the fold
   const [open, setOpen] = useState(false);
   const list = useRef<HTMLUListElement>(null);
   const wasOpen = useRef(open);
-  const r = rng(seed(), 'table-' + p.slug);
+  const r = rng(seed(), 'table-' + id);
 
   useEffect(() => {
     const offs = [...list.current!.children].map((li) => liftable(li as HTMLElement, li as HTMLElement));
@@ -38,11 +38,11 @@ export function WorkTable({ project: p }: { project: Project }) {
   }, [open, cap]);
 
   return (
-    <section className="worktable mt-[clamp(72px,10vw,128px)] max-w-[1180px]" aria-labelledby="wt-title">
-      <h2 id="wt-title" className="mb-[clamp(22px,3vw,36px)] font-ui text-[clamp(1.25rem,1.8vw,1.55rem)] leading-[1.2]">
-        {p.processTitle ?? labels.workTable} · {fill(labels.sheets, { n: sheets.length })}
+    <section className="worktable mt-[clamp(72px,10vw,128px)] max-w-[1180px]" aria-labelledby={`wt-${id}`}>
+      <h2 id={`wt-${id}`} className="mb-[clamp(22px,3vw,36px)] font-ui text-[clamp(1.25rem,1.8vw,1.55rem)] leading-[1.2]">
+        {title} · {fill(labels.sheets, { n: sheets.length })}
       </h2>
-      <ul ref={list} id="wt-sheets" className="wt-sheets grid grid-cols-2 items-start gap-[clamp(18px,2.6vw,32px)] md:grid-cols-4">
+      <ul ref={list} id={`wt-${id}-sheets`} className="wt-sheets grid grid-cols-2 items-start gap-[clamp(18px,2.6vw,32px)] md:grid-cols-4">
         {sheets.map((im, i) => (
           <li key={im.key} hidden={!!spare && !open && i >= cap} style={{ '--tilt': `${tilt(r, 3, 2).toFixed(2)}deg` }}>
             <div className="mat">
@@ -53,7 +53,7 @@ export function WorkTable({ project: p }: { project: Project }) {
         ))}
       </ul>
       {spare > 0 && (
-        <button type="button" className="wt-more" aria-expanded={open} aria-controls="wt-sheets" onClick={() => setOpen(!open)}>
+        <button type="button" className="wt-more" aria-expanded={open} aria-controls={`wt-${id}-sheets`} onClick={() => setOpen(!open)}>
           {open ? labels.fewer : fill(labels.more, { n: spare })} <i aria-hidden="true">↓</i>
         </button>
       )}

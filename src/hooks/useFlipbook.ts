@@ -1,7 +1,7 @@
 // Flipbook: with a mouse over a card, the cover leafs through the project at 4 fps, like her frame-by-frame animations.
 // The frames are fetched and decoded when the card is first seen, so the flipbook never waits on decoding. Never on touch.
 import { useEffect, type RefObject } from 'react';
-import type { Project } from '../content.ts';
+import { pictures, type Project } from '../content.ts';
 import { CARD_SIZES, fine, imgUrl, reduced, srcset } from '../lib/media.ts';
 
 let stopActive: (() => void) | null = null; // one flipbook at a time
@@ -9,7 +9,7 @@ let stopActive: (() => void) | null = null; // one flipbook at a time
 // The URL the browser picks for each frame at card size, once decoded.
 function preload(p: Project) {
   return Promise.all(
-    [p.cover, ...p.finished, ...p.process].map((ref) => {
+    pictures(p).map((ref) => {
       const im = new Image();
       im.sizes = CARD_SIZES;
       const set = srcset(ref);
@@ -26,7 +26,7 @@ function preload(p: Project) {
 export function useFlipbook(root: RefObject<HTMLElement | null>, img: RefObject<HTMLImageElement | null>, p: Project) {
   useEffect(() => {
     const el = root.current;
-    if (!el || !fine() || p.finished.length + p.process.length === 0) return;
+    if (!el || !fine() || !p.blocks.length) return;
     let frames: Promise<string[]> | undefined;
     const load = () => (frames ??= preload(p));
     const io = new IntersectionObserver(([e]) => {

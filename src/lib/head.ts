@@ -20,7 +20,8 @@ function summary(text: string, max = 160) {
 
 // The page description: the start of the first paragraph.
 const opening = (p: Project) => {
-  const first = p.notes.flatMap((n) => n.blocks).find((b) => b.t === 'p');
+  const notes = [p.opening, ...p.blocks.map((b) => (b.t === 'section' ? undefined : b.note))];
+  const first = notes.flatMap((n) => n?.blocks ?? []).find((b) => b.t === 'p');
   return first?.t === 'p' ? summary(first.lines.map(plain).join(' ')) : p.kind;
 };
 // A hotlinked draft image is already an absolute URL.

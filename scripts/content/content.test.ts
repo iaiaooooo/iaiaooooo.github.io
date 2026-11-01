@@ -1,15 +1,17 @@
 // The loader and the build: Markdown subset, draft rules, lede, order, timeline fields.
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import type { Project } from '../../src/content.ts';
 import { build, type Manifest } from './build.ts';
-import { tree } from './fixture.ts';
+import { png, tree } from './fixture.ts';
 import { loadContent } from './load.ts';
 import { inline } from './prose.ts';
 import { imageRefs } from './refs.ts';
 
 const resolve = (h: string) => (h.startsWith('https:') ? { href: h, external: true } : h.startsWith('project:') ? { href: `/work/${h.slice(8)}/`, external: false } : undefined);
+const pictures = (p: Project) => [p.cover, ...p.blocks.flatMap((b) => (b.t === 'image' ? [b.image] : b.images))];
 
-function make(over: Record<string, string | null> = {}, staging = false) {
+function make(over: Record<string, string | Buffer | null> = {}, staging = false) {
   const root = tree(over);
   const loaded = loadContent(root);
   assert.deepEqual(loaded.problems.filter((p) => p.level === 'error'), []);
@@ -37,13 +39,16 @@ test('production: draft images are not listed, staging lists them', () => {
   assert.equal(make({}, true).refs.some((r) => r.key.includes('Lab Notes')), true);
 });
 
-test('a text without titles is one note; "## title" starts a post-it; lines, lists and checklists keep their shape', () => {
-  assert.deepEqual(make().content.projects[0].notes.map((n) => [n.title, n.blocks.map((b) => b.t)]), [[undefined, ['p', 'p']]]);
+test('a text without titles is the sheet beside the cover; "## title" starts a post-it; lines, lists and checklists keep their shape', () => {
+  const sheet = make().content.projects[0].opening;
+  assert.deepEqual([sheet?.sheet, sheet?.title, sheet?.blocks.map((b) => b.t)], [true, undefined, ['p', 'p']]);
   const body = 'Opening, line one.\nLine two.\n\n## The box\nFour editions.\n- **Spring:** pastries\n- Summer\n\n- [x] observe\n- [ ] simplify\n';
-  const p = make({ 'projects/menu/index.md': '---\ntitle: M\nkind: K\ntech: [digital]\ndraft: false\ncover: cover.png\ncredits: ["Art direction: Someone", "[A studio](https://e.org)"]\n---\n' + body }).content.projects[0];
-  assert.deepEqual(p.notes.map((n) => n.title), [undefined, 'The box']);
-  assert.deepEqual(p.notes[0].blocks, [{ t: 'p', lines: [[{ t: 'text', v: 'Opening, line one.' }], [{ t: 'text', v: 'Line two.' }]] }]);
-  const [para, list, check] = p.notes[1].blocks;
+  const p = make({ 'projects/menu/index.md': '---\ntitle: M\nkind: K\ntech: [digital]\ndraft: false\ncover: cover.png\nfinished: [a.png]\ncredits: ["Art direction: Someone", "[A studio](https://e.org)"]\n---\n' + body }).content.projects[0];
+  assert.deepEqual([p.opening?.sheet, p.opening?.title], [false, undefined]); // beside a titled note, the first text is a post-it too
+  assert.deepEqual(p.opening?.blocks, [{ t: 'p', lines: [[{ t: 'text', v: 'Opening, line one.' }], [{ t: 'text', v: 'Line two.' }]] }]);
+  const [first] = p.blocks;
+  assert.equal(first.t === 'image' && first.note?.title, 'The box');
+  const [para, list, check] = first.t === 'image' ? first.note!.blocks : [];
   assert.equal(para.t, 'p');
   assert.deepEqual(list.t === 'list' && list.items[0][0], { t: 'strong', c: [{ t: 'text', v: 'Spring:' }] });
   assert.deepEqual(check.t === 'check' && check.items.map((i) => i.done), [true, false]);
@@ -52,10 +57,20 @@ test('a text without titles is one note; "## title" starts a post-it; lines, lis
 });
 
 test('alt falls back to the caption, then to "<title>, image N of M"; the cover says what it is', () => {
-  const p = make().content.projects[0];
-  assert.equal(p.finished[0].alt, 'First one');
-  assert.equal(p.finished[1].alt, 'Menu, image 2 of 2');
-  assert.equal(p.cover.alt, 'Menu: patterns');
+  const [cover, a, b] = pictures(make().content.projects[0]);
+  assert.equal(a.alt, 'First one');
+  assert.equal(b.alt, 'Menu, image 2 of 2');
+  assert.equal(cover.alt, 'Menu: patterns');
+});
+
+test('index.md as blocks: post-its beside the finished images in order; 4 process images make a section, fewer join the plates', () => {
+  const sheets = Object.fromEntries(['p1', 'p2', 'p3', 'p4'].map((n) => [`projects/menu/${n}.png`, png(n)]));
+  const page = (process: string) =>
+    make({ ...sheets, 'projects/menu/index.md': `---\ntitle: M\nkind: K\ntech: [digital]\ndraft: false\ncover: cover.png\nfinished: [a.png, b.png]\n${process}---\n## One\nx\n\n## Two\ny\n` }).content.projects[0];
+  const shape = (p: Project) => [p.opening?.title, ...p.blocks.map((x) => (x.t === 'section' ? `${x.title} ${x.images.length}` : x.t === 'image' ? (x.note?.title ?? 'image') : 'group'))];
+  assert.deepEqual(shape(page('process: [p1.png, p2.png, p3.png, p4.png]\nprocessTitle: Variants\n')), ['One', 'Two', 'image', 'Variants 4']);
+  assert.deepEqual(shape(page('process: [p1.png, p2.png, p3.png, p4.png]\n')), ['One', 'Two', 'image', 'workTable 4']); // the label of the fixture
+  assert.deepEqual(shape(page('process: [p1.png, p2.png]\n')), ['One', 'Two', 'image', 'image', 'image']);
 });
 
 test('timeline: newest first, dates derived, one current job, a draft entry loses its pull tab in production', () => {
