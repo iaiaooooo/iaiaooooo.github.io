@@ -3,7 +3,6 @@ kind: Rebranding & packaging
 tech: handmade, digital
 palette: platti
 year: 2022
-boards: true
 hero: caffeplatti5.png
 draft: false
 
@@ -25,8 +24,11 @@ Four limited editions, one for each season. Each box works as a game board, and 
 Finally, you can really “eat” your opponent’s pieces.
 ---
 
---- image
-caffeplatti6.png
+--- group
+studi-alquerque.png
+studi-scacchi.png
+cornici.png
+percorso.png
 note: Synthesis first.
 I studied the shapes of the four game boards and reduced them to simple geometry.
 Overlaps, transparencies and rotations of these basic shapes became the language of the whole project, including the “Caffè Platti” lettering, built from the elements of each game.
@@ -37,15 +39,57 @@ Overlaps, transparencies and rotations of these basic shapes became the language
 - [x] build with geometry
 ---
 
---- image
-caffeplatti1.png
+--- group
+studi-tria.png
+studi-terni-lapilli.png
+quadrati-ruotati-1.png
+quadrati-ruotati-2.png
+quadrati-ruotati-3.png
+quadrati-ruotati-4.png
+label: Overlapping and rotating the shapes
+---
+
+--- group
+terni-lapilli.png
+terni-lapilli-estate.png
+scacchi.png
+scacchi-inverno.png
+label: Terni Lapilli for summer, chess for winter
+---
+
+--- group
+alquerque.png
+alquerque-primavera.png
+tria.png
+tria-autunno.png
+label: Alquerque for spring, Tria for autumn
+---
+
+--- group
+liquoreria.png
+scritta-oro.png
+scritta-verde.png
+scritta-triangoli.png
+motivo-triangoli.png
+colori.png
 note: Contrast as a way to look
 Simple geometry in a place full of decoration: the difference makes the café’s beauty stand out even more.
 The colours come from the café’s historic sign: pink for spring, red for summer, green for autumn and gold for winter.
 ---
 
---- image
-caffeplatti7.png
+--- group
+logo-primavera.png
+logo-estate.png
+logo-autunno.png
+logo-inverno.png
+label: One logo, four seasons
+---
+
+--- group
+vetrine-vittorio-emanuele.png
+vetrine-re-umberto.jpg
+vetrine-schizzo.png
+ripiani.png
 note: Beyond the boxes
 A general packaging, which combines the shapes of all four games, for the products outside the seasonal edition.
 Coasters made by overlapping the board shapes.
@@ -53,8 +97,6 @@ And the windows on corso Vittorio Emanuele II and corso Re Umberto: interlocking
 ---
 
 --- section On the work table
-caffeplatti3.png
 caffeplatti2.png
-caffeplatti4.png
 caffeplatti5.png
 ---
