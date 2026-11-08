@@ -10,6 +10,6 @@
     {"name":"limoni","bg":"#EEE392","on":"#1F1C1A","a1":"#6E5A00","a2":"#25456A","mark":"#6E5A00"},
     {"name":"arduino","bg":"#008184","on":"#FFFFFF","a1":"#F3C75F","mark":"#F7D060","dark":true},
     {"name":"fragola","bg":"#A62B2D","on":"#F2ECDB","a1":"#2E2C2C","a2":"#F2ECDB","mark":"#F2ECDB","eve":{"sheet":"#5A3430","mark":"#EDE6D6"}},
-    {"name":"olivetti","bg":"#05055B","on":"#FBFAF7","a1":"#FF9065","a2":"#B2C7FF","mark":"#FF9065","dark":true}
+    {"name":"olivetti","bg":"#59a892","on":"#1F1C1A","a1":"#ba4acd","a2":"#B2C7FF","mark":"#05055B"}
   ]
 }
