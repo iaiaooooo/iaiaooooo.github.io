@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { contrast } from './oklab.ts';
-import { checkPalette, evening, isDark, paletteCss, pools, type PaletteIn } from './palette.ts';
+import { checkPalette, evening, isDark, paletteCss, pens, pools, type PaletteIn } from './palette.ts';
 
 const arduino: PaletteIn = { name: 'arduino', bg: '#008184', on: '#FFFFFF', a1: '#F3C75F', mark: '#F7D060' };
 const others: PaletteIn[] = [
@@ -56,4 +56,17 @@ test('the CSS keeps the dark-scheme rules of the mockup', () => {
   assert.ok(css.includes('[data-palette="platti"] { --bg: #F093B5; --on: var(--ink); --a1: #265649; --a2: var(--paper); --mark: #265649; }'));
   assert.ok(css.includes('[data-scheme="dark"][data-palette="fragola"] { --bg: color-mix(in oklab, #A62B2D 34%, #141210); --on: #EDE6D6; --a1: #A62B2D; --a2: var(--paper); --mark: #EDE6D6; --sheet: #5A3430; }'));
   assert.ok(css.includes('[data-scheme="dark"][data-palette="arduino"] { --sheet: color-mix(in oklab, var(--bg) 50%, #1E1B18); }'));
+});
+
+test('the draw mode pens: platti by day, and 2-4 pens that show on every cloth', () => {
+  const all = [...others, arduino];
+  assert.deepEqual(pens(others[0], all, 'light'), ['#265649', '#A62B2D', '#FBFAF7', '#1F1C1A']);
+  for (const p of all) {
+    for (const s of ['light', 'evening'] as const) {
+      const list = pens(p, all, s);
+      const bg = s === 'light' ? p.bg : evening(p).bg;
+      assert.ok(list.length >= 2 && list.length <= 4, `${p.name} ${s}: ${list}`);
+      assert.ok(list.every((c) => contrast(c, bg) >= 2), `${p.name} ${s}: ${list}`);
+    }
+  }
 });
