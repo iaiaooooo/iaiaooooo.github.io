@@ -1,8 +1,9 @@
-// The title sheet ("Hello! I'm Ilaria.") and the hint under it. Both drop onto the table with the deal, so they wait
-// for it; the hand underlines the scroll invitation once the table is dealt.
+// The title sheet ("Hello! I'm Ilaria.") and the hint under it, with the paper marker that starts the draw mode. They drop
+// onto the table with the deal, so they wait for it; the hand underlines the scroll invitation once the table is dealt.
 import type { MouseEvent } from 'react';
+import { aria } from '../aria.ts';
 import { MarkerLink } from '../components/MarkerLink.tsx';
-import { site } from '../content.ts';
+import { labels, site } from '../content.ts';
 import { reduced } from '../lib/media.ts';
 
 // A smooth ride down to the work (the nav links jump, this one invites).
@@ -11,7 +12,26 @@ function toWork(e: MouseEvent) {
   document.getElementById('work')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
 }
 
-export function TitleSheet({ dealt, drawn }: { dealt: boolean; drawn: boolean }) {
+// The marker lies on the cloth: barrel in --on, cap in the pen in hand (--pen-cap, set by DrawMode).
+function Marker({ up, onDraw }: { up: boolean; onDraw: () => void }) {
+  return (
+    <button type="button" className={up ? 'pen up' : 'pen'} aria-label={aria.draw} onClick={onDraw}>
+      <svg viewBox="0 0 140 28" aria-hidden="true">
+        <polygon points="0,9 4,5 40,4 40,24 4,23 0,19" fill="var(--on)" />
+        <polygon points="40,4 128,4 132,8 132,20 128,24 40,24" fill="var(--on)" />
+        <polygon points="96,2 136,3 140,7 140,21 136,25 96,26" fill="var(--pen-cap, var(--pen-1))" />
+        <polygon points="104,0 128,0 128,3 104,3" fill="var(--pen-cap, var(--pen-1))" />
+        <text x="66" y="18" textAnchor="middle" fontFamily="Grotezk Mittel, system-ui" fontSize="11" letterSpacing=".5" fill="var(--bg)">
+          {labels.draw}
+        </text>
+      </svg>
+    </button>
+  );
+}
+
+type Props = { dealt: boolean; drawn: boolean; drawing: boolean; onDraw: () => void };
+
+export function TitleSheet({ dealt, drawn, drawing, onDraw }: Props) {
   const { hero } = site;
   const waiting = dealt ? undefined : { opacity: 0 };
   return (
@@ -39,12 +59,15 @@ export function TitleSheet({ dealt, drawn }: { dealt: boolean; drawn: boolean })
           <MarkerLink href="/#hi">{hero.or}</MarkerLink>
         </div>
       </div>
-      <p className="hint relative z-1 mt-5.5 max-w-[44ch] font-ui text-[16px] leading-[1.4]" data-enter="" style={waiting}>
-        {hero.hint}{' '}
-        <MarkerLink className={drawn ? 'scroll-cue drawn' : 'scroll-cue'} href="/#work" onClick={toWork}>
-          {hero.hintLink} <span aria-hidden="true">↓</span>
-        </MarkerLink>
-      </p>
+      <div className="hint-wrap relative mt-5.5 w-fit" data-enter="" style={waiting}>
+        <p className="hint relative z-1 max-w-[44ch] font-ui text-[16px] leading-[1.4]">
+          {hero.hint}{' '}
+          <MarkerLink className={drawn ? 'scroll-cue drawn' : 'scroll-cue'} href="/#work" onClick={toWork}>
+            {hero.hintLink} <span aria-hidden="true">↓</span>
+          </MarkerLink>
+        </p>
+        <Marker up={drawing} onDraw={onDraw} />
+      </div>
     </>
   );
 }

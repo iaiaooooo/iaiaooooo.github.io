@@ -9,6 +9,14 @@ export const aria = {
   tile: 'Paper tile. Tap to turn it.',
   cutout: 'Paper cut-out. Tap to cut a new shape.',
   swatch: 'Colour swatch: tap to change the tablecloth.',
+  draw: 'Draw on the table', // the paper marker
+  drawTools: 'Drawing tools',
+  colours: 'Colour',
+  sizes: 'Line',
+  colour: (n: number) => `Colour ${n}`,
+  size: ['Thin line', 'Medium line', 'Thick line'],
+  drawOn: 'Draw mode on. Draw with a finger, a pen or the mouse. Press Esc or Done to leave.',
+  drawOff: 'Draw mode off.',
   print: (title: string) => `Artwork from ${title}. Tap to open, drag to move.`, // a print on the table
   postcardArt: 'Paper cut-out on the postcard. Press to change it.',
   copyEmail: 'Copy the email address',

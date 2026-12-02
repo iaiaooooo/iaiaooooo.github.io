@@ -117,6 +117,12 @@ export type Labels = {
   filterDigital: string;
   shuffle: string;
   swatch: string; // the word on the colour swatch card
+  draw: string; // the word on the paper marker that starts the draw mode
+  markers: string; // the caption of the strip of pens
+  undo: string;
+  clear: string;
+  done: string;
+  drawing: string; // the strip's caption when someone tries to scroll while drawing
   now: string; // "Now:" before the current job
   kindWork: string;
   kindStudy: string;

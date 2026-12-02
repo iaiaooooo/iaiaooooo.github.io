@@ -1,5 +1,5 @@
-// The table: the title sheet and the hint, and around them prints and paper pieces dealt from the seed. Always a full
-// screen, so the work never peeks into the first view; a tall table gets more pieces. Dealt again on a real resize.
+// The table: the title sheet and the hint, around them prints and paper pieces dealt from the seed, and the draw mode.
+// Always a full screen, so the work never peeks into the first view; a tall table gets more pieces. Dealt again on a real resize.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { rectsIn } from '../components/Margins.tsx';
 import { ShapePiece } from '../components/ShapePiece.tsx';
@@ -9,6 +9,7 @@ import { deal, type PiecePlan } from '../lib/deal.ts';
 import { narrow, reduced } from '../lib/media.ts';
 import { seed } from '../lib/session.ts';
 import { dropIn } from '../lib/stopmotion.ts';
+import { DrawMode } from './DrawMode.tsx';
 import { PrintPiece } from './PrintPiece.tsx';
 import { SwatchFace } from './SwatchFace.tsx';
 import { TitleSheet } from './TitleSheet.tsx';
@@ -22,13 +23,14 @@ export function HeroTable() {
   const table = useRef<HTMLElement>(null);
   const [deck, setDeck] = useState<Deck>({ n: 0, plans: [], enter: false });
   const [drawn, setDrawn] = useState(false);
+  const [drawing, setDrawing] = useState(false);
   useBoilPause(table);
 
   // Measured once the fonts are in: the title sheet's height decides where the pieces may land.
   const lay = (enter: boolean) => {
     const el = table.current;
     if (!el?.offsetHeight) return; // hidden behind a project page: keep the table as it is
-    const blocked = rectsIn(el, el.querySelectorAll('.title-sheet, .hint'), 16);
+    const blocked = rectsIn(el, el.querySelectorAll('.title-sheet, .hint, .pen'), 16);
     const plans = deal({ W: el.clientWidth, H: el.clientHeight, narrow: narrow(), blocked, seed: seed(), art: tableArt });
     setDeck((d) => ({ n: d.n + 1, plans, enter }));
   };
@@ -43,6 +45,7 @@ export function HeroTable() {
       t = window.setTimeout(() => {
         if (Math.abs(innerWidth - w) < 40) return;
         w = innerWidth;
+        setDrawing(false); // the table is dealt again: the drawing stays, the mode ends
         lay(false);
       }, 250);
     };
@@ -72,7 +75,8 @@ export function HeroTable() {
       aria-labelledby="hello"
       className="relative min-h-[940px] px-(--gutter) pt-[3vh] md:min-h-[max(660px,calc(100svh-76px))]"
     >
-      <TitleSheet dealt={deck.n > 0} drawn={drawn} />
+      <TitleSheet dealt={deck.n > 0} drawn={drawn} drawing={drawing} onDraw={() => setDrawing(true)} />
+      <DrawMode table={table} on={drawing} onExit={() => setDrawing(false)} />
       {deck.plans.map((p) => {
         const key = `${deck.n}-${p.id}`;
         if (p.kind === 'swatch') return <SwatchFace key={key} plan={p} />;

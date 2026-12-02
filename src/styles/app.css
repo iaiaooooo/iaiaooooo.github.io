@@ -2,6 +2,7 @@
 @import 'tailwindcss';
 @import '../generated/palettes.css';
 @import './paper.css' layer(components); /* utilities in the JSX can still override the material */
+@import './draw.css' layer(components);
 @import './motion.css';
 
 :root {

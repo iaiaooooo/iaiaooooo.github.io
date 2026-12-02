@@ -46,7 +46,7 @@ export const Site = z.strictObject({
 });
 
 export const LABELS = [
-  'navWork', 'navAbout', 'navHi', 'filterAll', 'filterHandmade', 'filterDigital', 'shuffle', 'swatch', 'now', 'kindWork',
+  'navWork', 'navAbout', 'navHi', 'filterAll', 'filterHandmade', 'filterDigital', 'shuffle', 'swatch', 'draw', 'markers', 'undo', 'clear', 'done', 'drawing', 'now', 'kindWork',
   'kindStudy', 'copy', 'copied', 'back', 'myPart', 'with', 'sheets', 'more', 'fewer', 'nextOnTable', 'allWork',
   'draft', 'draftProject', 'notFound', 'notFoundTitle',
 ] as const;

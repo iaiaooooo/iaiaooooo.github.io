@@ -35,3 +35,11 @@ draftProject: "Bozza: testo da scrivere con Ilaria"
 # La pagina "non trovata" (404).
 notFound: Nothing on this table.
 notFoundTitle: Page not found
+
+# Il modo disegno sul tavolo: la scritta sul pennarello e la striscia dei colori.
+draw: draw
+markers: markers
+undo: Undo
+clear: Clear
+done: Done
+drawing: You're drawing. Press Done or Esc to scroll.   # se si prova a scorrere mentre si disegna
