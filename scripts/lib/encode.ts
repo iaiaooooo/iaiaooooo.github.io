@@ -31,7 +31,9 @@ export async function isAnimated(bytes: Buffer) {
   return ((await sharp(bytes, OPEN).metadata()).pages ?? 1) > 1;
 }
 
+// A cut-out (any transparent pixel) gets no mat: the mat stays behind it after loading, so it sits on the paper instead.
 async function dominant(bytes: Buffer) {
+  if (!(await sharp(bytes, OPEN).stats()).isOpaque) return 'transparent';
   const { dominant: d } = await sharp(bytes, OPEN).rotate().resize(96, 96, { fit: 'inside' }).flatten({ background: '#fbfaf7' }).stats();
   return '#' + [d.r, d.g, d.b].map((v) => v.toString(16).padStart(2, '0')).join('');
 }
