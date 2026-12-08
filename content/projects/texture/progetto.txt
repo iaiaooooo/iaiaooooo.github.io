@@ -28,3 +28,7 @@ texturegelato.png
 --- image
 texturecostume.png
 ---
+
+--- image
+texture0.3x.png
+---

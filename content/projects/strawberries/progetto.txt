@@ -13,5 +13,14 @@ With bold lines and contrasting colours, I tried to convey the weight of work th
 ---
 
 --- image
+lesignoredellefragole.jpg
+---
+
+--- image
+lesignoredellefragole1.jpg
+---
+
+--- group
 lesignoredellefragole_0.5x.png
+lesignoredellefragole1_0.5x.png
 ---

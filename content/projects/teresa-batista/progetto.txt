@@ -21,6 +21,7 @@ It’s a body marked by hardship and a spirit that is fragile but doesn’t brea
 teresavaso.jpg
 ---
 
---- image
+--- group
 teresavaso3_0.5x.png
+teresavaso1_0.5x.png
 ---

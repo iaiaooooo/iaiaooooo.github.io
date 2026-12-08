@@ -16,14 +16,35 @@ I wanted to see how the details of a table setting can become graphic elements, 
 - [x] dessert
 ---
 
---- image
-giallilimoni.jpg
+--- group
+bluasparagi.jpg
+gialliasparagi.jpg
+rossiaspargi.jpg
 ---
 
---- image
+--- group
+bluspaghetti.jpg
+giallispaghetti.jpg
+rossispaghetti.jpg
+spaghettirossi.png
+---
+
+--- group
 bluvongole.jpg
+giallivolgole.jpg
+rossivongole.jpg
+vongolerosse.png
 ---
 
---- image
-rossivongole.jpg
+--- group
+blulimoni.jpg
+giallilimoni.jpg
+rossilimoni.jpg
+asparagielimoni.png
+---
+
+--- group
+borsa1.png
+borsa2.png
+borsa3.png
 ---

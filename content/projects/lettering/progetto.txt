@@ -24,3 +24,12 @@ letteringcd.png
 --- image
 letteringpc.png
 ---
+
+--- image
+letteringtv.png
+---
+
+--- group
+lettering0.5x.png
+lettering10.5x.png
+---
