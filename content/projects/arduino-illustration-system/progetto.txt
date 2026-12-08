@@ -10,7 +10,7 @@ boards: true
 draft: true
 
 --- cover
-https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/08d596200744531.666845f8badb5.png 1200x848
+Cover.jpg
 label: Art direction: Fabrizio Garda
 label: Illustration: Ilaria Bocca
 label: Original puppets: Giorgio Olivero & Vanessa Poli
@@ -21,15 +21,21 @@ Instead of starting over, we expanded the existing system with new characters, c
 ---
 
 --- image
-https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/8bfdee200744531.666803295ae9e.png 1200x363
+0.png
 note: Who is it for?
 A global community of millions of people who use Arduino for work, school, hobbies or pure curiosity.
 So the characters have no faces and no gender. Each one has a differently shaped head, a way to represent different ways of thinking.
 Anyone can see themselves in them.
 ---
 
+--- group
+1Arduino-1.png
+1Arduino-2.png
+1Arduino-3.png
+---
+
 --- image
-https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/e81893200744531.666847342b1db.png 1200x417
+2.png
 note: The trick: zooming out.
 From the puppets, to oversized hands that build, assemble and hold the products, and finally to full characters.
 For the Pro line, which is about industry and complex systems, we zoomed out once more: the boards become floating platforms that host factories, cargo and production lines.
@@ -40,10 +46,62 @@ For the Pro line, which is about industry and complex systems, we zoomed out onc
 ---
 
 --- image
-https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/508d56200744531.6667ff3300452.png 1200x479
+3.jpg
+---
+
+--- image
+4.jpg
+---
+
+--- image
+5.jpg
 ---
 
 --- group
-https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/2a530a200744531.666857d1858cc.jpg 1200x1255
-https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/7df1ff200744531.6667fe793d304.jpg 1200x1370
+2Arduino-4.png
+2Arduino-5.png
+2Arduino-6.png
+---
+
+--- group
+3Arduino-7.png
+3Arduino-8.png
+3Arduino-9.png
+---
+
+--- group
+4Arduino-10.jpg
+4Arduino-11.png
+4Arduino-12.jpg
+4Arduino-13.png
+4Arduino-14.jpg
+---
+
+--- image
+9.jpg
+---
+
+--- image
+10.jpg
+---
+
+--- image
+11.jpg
+---
+
+--- group
+5Arduino-15.png
+5Arduino-15-1.png
+---
+
+--- image
+13.png
+---
+
+--- image
+14.jpg
+---
+
+--- image
+Footer.png
 ---

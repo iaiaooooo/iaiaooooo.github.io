@@ -7,6 +7,7 @@
 # Le righe vuote e quelle che cominciano con # non contano.
 
 arduino-illustration-system
+arduino-cloud
 caffe-platti
 museo-innovazione-olivetti
 texture

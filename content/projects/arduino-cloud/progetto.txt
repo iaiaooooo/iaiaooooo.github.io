@@ -1,0 +1,49 @@
+title: Arduino Cloud
+kind: Product illustrations
+tech: digital
+palette: arduino
+context: Arduino
+# L'anno: togli il # e scrivilo, per esempio year: 2024
+# year: 2024
+boards: true
+draft: true
+
+--- cover
+arduinocloud.jpg
+sheet:
+TODO Il testo del progetto, accanto alla copertina.
+---
+
+--- group
+arduinocloud-1.jpg: An Arduino Cloud page on a laptop
+arduinocloud-2.jpg: Another Arduino Cloud page on a laptop
+---
+
+--- section Guides and landing pages
+getting-started-guide.png: Getting started guide
+getting-started-guide-2.png: Getting started guide
+landing-getting-started-2.png: Getting started guide
+landing-getting-started-3.png: Getting started guide
+templates-guide.png: Getting started guide to templates
+landing-cloud-cli.png: Cloud CLI
+landing-create-agent.png: Create Agent
+landing-iot-remote-app.png: IoT Remote app
+activate-notification.png: Activate a notification
+activate-trigger.png: Activate a trigger
+landing-shared-spaces-edu.png: Shared Spaces for education
+landing-shared-spaces-pro.png: Shared Spaces for professionals
+---
+
+--- section One for every feature
+feature-cloud-sketchbook.png: Cloud sketchbook
+feature-custom-dashboards.png: Custom dashboards
+feature-device-to-device.png: Device-to-device communication
+feature-ota-updates.png: OTA updates
+feature-open-api.png: Open API and integrations
+feature-security.png: Security above all
+feature-shared-spaces.png: Shared Spaces
+feature-templates.png: Templates
+feature-triggers-notifications.png: Triggers and notifications
+feature-webhooks.png: Webhooks
+feature-phone-iot-device.png: Your phone as an IoT device
+---
