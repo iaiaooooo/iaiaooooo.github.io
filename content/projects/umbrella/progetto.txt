@@ -2,7 +2,6 @@ title: Umbrella
 kind: Frame-by-frame animation
 tech: handmade, digital
 palette: notte
-boards: true
 hero: always videoombrellino.mp4, ombrello-tavola.png
 draft: false
 

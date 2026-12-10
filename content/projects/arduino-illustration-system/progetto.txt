@@ -6,7 +6,6 @@ year: 2024
 context: Arduino
 link: See the full project on Behance
 https://www.behance.net/gallery/200744531/Arduino-Illustration-System
-boards: true
 draft: true
 
 --- cover
