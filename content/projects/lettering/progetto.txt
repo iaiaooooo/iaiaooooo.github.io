@@ -17,19 +17,16 @@ I chose everyday tech objects: small, familiar things that are easy to recognise
 - [x] cut, layer, glue
 ---
 
---- image
+--- group
 letteringcd.png
----
-
---- image
 letteringpc.png
----
-
---- image
 letteringtv.png
 ---
 
---- group
+--- image
 lettering0.5x.png
+---
+
+--- image
 lettering10.5x.png
 ---
