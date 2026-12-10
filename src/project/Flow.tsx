@@ -1,5 +1,5 @@
 // Below the cover, the blocks in her order. Next to each other, the blocks with a post-it make a tour and the others a column
-// of plates and groups, the sides alternating in each; every section is a work table of its own.
+// of plates and groups, the sides alternating down the whole page; every section is a work table of its own.
 import type { Project, ProjectBlock } from '../content.ts';
 import { Group } from './Group.tsx';
 import { NotePostIt } from './Notes.tsx';
@@ -21,20 +21,23 @@ function runs(blocks: ProjectBlock[]) {
 }
 
 export function Flow({ project: p }: { project: Project }) {
-  let notes = 0, groups = 0, sections = 0;
-  const art = (b: Art, li?: boolean) =>
-    b.t === 'image' ? (
-      <Plate key={b.image.key} image={b.image} label={b.label} as={li ? 'li' : 'div'} className={li ? 'md:even:justify-self-end' : undefined} />
+  // side counts across runs: counted per run, every new run started on the left again.
+  let notes = 0, groups = 0, sections = 0, side = 0;
+  const art = (b: Art, li?: boolean, right?: boolean) => {
+    const as = li ? 'li' : 'div', className = right ? 'md:justify-self-end' : undefined;
+    return b.t === 'image' ? (
+      <Plate key={b.image.key} image={b.image} label={b.label} as={as} className={className} />
     ) : (
-      <Group key={b.images[0].key} id={`${p.slug}-${++groups}`} images={b.images} label={b.label} as={li ? 'li' : 'div'} className={li ? 'md:even:justify-self-end' : undefined} />
+      <Group key={b.images[0].key} id={`${p.slug}-${++groups}`} images={b.images} label={b.label} as={as} className={className} />
     );
+  };
   return runs(p.blocks).map((run, i) =>
     run.t === 'section' ? (
       <WorkTable key={i} id={sections++ ? `${p.slug}-${sections}` : p.slug} title={run.block.title} images={run.block.images} />
     ) : run.t === 'tour' ? (
       <div key={i} className="tour mt-[clamp(64px,9vw,120px)] grid max-w-[1180px] gap-[clamp(64px,9vw,128px)]">
         {run.blocks.map((b, k) => (
-          <section key={k} className={k % 2 ? 'stop flip' : 'stop'}>
+          <section key={k} className={side++ % 2 ? 'stop flip' : 'stop'}>
             {art(b)}
             <NotePostIt id={`${p.slug}-${++notes}`} note={b.note!} />
           </section>
@@ -42,7 +45,7 @@ export function Flow({ project: p }: { project: Project }) {
       </div>
     ) : (
       <ul key={i} className="plates mt-[clamp(64px,9vw,120px)] grid max-w-[1180px] justify-items-start gap-[clamp(48px,7vw,96px)]">
-        {run.blocks.map((b) => art(b, true))}
+        {run.blocks.map((b) => art(b, true, side++ % 2 === 1))}
       </ul>
     ),
   );
