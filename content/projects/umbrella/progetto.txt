@@ -66,5 +66,6 @@ scansione-3-5.jpg
 ---
 
 --- image
-ombrello.mp4: The same animation from the plain scans, before the black background
+ombrello.mp4
+label: The same animation from the plain scans, before the black background
 ---
