@@ -13,7 +13,8 @@
     "content": "node scripts/join.ts",
     "build": "node scripts/check.ts && node scripts/images.ts && node scripts/join.ts && tsc --noEmit && vite build && node scripts/prerender.ts && node scripts/leak-check.ts",
     "test": "node --test 'scripts/**/*.test.ts' 'src/**/*.test.ts'",
-    "preview": "vite preview --host"
+    "preview": "vite preview --host",
+    "export": "export SITE_ENV=staging && node scripts/check.ts && node scripts/images.ts && node scripts/join.ts && vite build --mode export --outDir anteprima && rm -f anteprima.zip && ditto -c -k --keepParent anteprima anteprima.zip"
   },
   "dependencies": {
     "react": "19.3.1",

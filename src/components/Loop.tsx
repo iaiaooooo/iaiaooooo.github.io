@@ -1,7 +1,7 @@
 // A muted loop (the umbrella); with reduced motion or data saving, its poster. Paused when off-screen.
 import { useEffect, useRef, useState } from 'react';
 import type { ImageRef } from '../content.ts';
-import { canLoop, imgUrl } from '../lib/media.ts';
+import { asset, canLoop, imgUrl } from '../lib/media.ts';
 import { Pic } from './Pic.tsx';
 
 type Props = { image: ImageRef; sizes: string; priority?: boolean; alt?: string; className?: string; draggable?: boolean };
@@ -36,8 +36,8 @@ export function Loop({ image: im, sizes, priority, alt, className, draggable }: 
       draggable={draggable}
       style={{ background: im.color }}
     >
-      {webm && <source src={webm} type="video/webm" />}
-      <source src={mp4} type="video/mp4" />
+      {webm && <source src={asset(webm)} type="video/webm" />}
+      <source src={asset(mp4)} type="video/mp4" />
     </video>
   );
 }

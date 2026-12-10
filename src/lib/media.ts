@@ -13,8 +13,10 @@ export const CARD_SIZES = '(max-width: 899px) 92vw, 30vw';
 export const COVER_SIZES = '(max-width: 899px) 92vw, 56vw';
 export const PLATE_SIZES = '(max-width: 899px) 92vw, 880px';
 
+// A file of the site ("/img/x.webp") under the build's base: "./" for `yarn export`. No import.meta.env under Node (prerender).
+export const asset = (path: string) => (import.meta.env?.BASE_URL ?? '/') + path.slice(1);
 // Files are /img/<id>-<width>.webp, written by scripts/images.ts. A hotlinked draft image keeps its own URL.
-export const imgUrl = (im: ImageRef, w = im.w) => im.url ?? `/img/${im.id}-${w}.webp`;
+export const imgUrl = (im: ImageRef, w = im.w) => im.url ?? asset(`/img/${im.id}-${w}.webp`);
 export const srcset = (im: ImageRef) => (im.url ? undefined : im.ws.map((w) => `${imgUrl(im, w)} ${w}w`).join(', '));
 // A JPEG for social crawlers, emitted for the covers and the site share image only.
 export const shareUrl = (im: ImageRef) => `/img/${im.id}-share.jpg`;

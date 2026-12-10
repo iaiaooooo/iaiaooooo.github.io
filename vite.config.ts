@@ -50,6 +50,32 @@ function content(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), tailwindcss(), content()],
-});
+// `yarn export` only: from file:// Chrome refuses scripts, stylesheets and fonts loaded as files (CORS), so they all go inside index.html.
+function inlineAll(): Plugin {
+  const font = (f: string) => `url(data:font/woff2;base64,${readFileSync(`public/fonts/${f}`).toString('base64')})`;
+  return {
+    name: 'inline-all',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      const html = bundle['index.html'];
+      if (html?.type !== 'asset') return;
+      let page = String(html.source).replace(/\s*<link rel="preload"[^>]*as="font"[^>]*>/g, '');
+      for (const [name, file] of Object.entries(bundle)) {
+        if (file.type === 'chunk' && file.isEntry) {
+          const code = file.code.replaceAll('</script', '<\\/script');
+          page = page.replace(/<script type="module"[^>]*><\/script>/, () => `<script type="module">${code}</script>`);
+        } else if (file.type === 'asset' && name.endsWith('.css')) {
+          const css = String(file.source).replace(/url\(\.\.\/fonts\/([^)]+)\)/g, (_, f: string) => font(f));
+          page = page.replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${css}</style>`);
+        } else continue;
+        delete bundle[name];
+      }
+      html.source = page;
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => ({
+  base: mode === 'export' ? './' : '/',
+  plugins: [react(), tailwindcss(), content(), mode === 'export' && inlineAll()],
+}));

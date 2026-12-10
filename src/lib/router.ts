@@ -9,6 +9,10 @@ import { transition } from './transition.ts';
 export type Route = { page: 'home' } | { page: 'project'; slug: string } | { page: 'missing' };
 type Commit = (route: Route, handoff?: string) => void;
 
+// `yarn export` opens from file://, where pushState may not change the path: there the route lives in the query (index.html?/work/x/).
+const EXPORT = import.meta.env.MODE === 'export';
+export const here = () => (EXPORT ? location.search.slice(1) || '/' : location.pathname);
+
 export function parse(path: string): Route {
   if (path === '/' || path === '/index.html') return { page: 'home' };
   const m = path.match(/^\/work\/([^/]+)\/?$/);
@@ -51,7 +55,7 @@ const hashTarget = (hash: string) => {
 
 // Runs inside the transition: the URL is already the new one.
 function render(handoff: string | undefined, restore: boolean) {
-  const next = parse(location.pathname);
+  const next = parse(here());
   if (shown.page === 'home' && next.page !== 'home') homeScroll = scrollY;
   cameFromHome = shown.page === 'home';
   restored = restore;
@@ -97,12 +101,12 @@ function navigate(update: () => void, from: HTMLElement | null, wait?: Promise<u
 
 // Only a card shows the cover's own file, so only a card hands its src over; a print or another cover is a crossfade.
 function go(href: string, from: HTMLElement | null, print = false) {
-  const next = parse(new URL(href, location.origin).pathname);
+  const next = parse(new URL(href, location.href).pathname);
   const handoff = print ? undefined : shownSrc(from);
   const wait = next.page === 'project' && !handoff && (print || shown.page === 'project') ? coverReady(next.slug) : undefined;
   navigate(
     () => {
-      history.pushState(null, '', href);
+      history.pushState(null, '', EXPORT ? '?' + href : href);
       render(handoff, false);
     },
     from ?? cover(),
@@ -140,7 +144,7 @@ function onClick(e: MouseEvent) {
 }
 
 function onPop() {
-  const next = parse(location.pathname);
+  const next = parse(here());
   if (same(next, shown)) return; // a hash change on the same page
   const from = shown.page !== 'home' ? cover() : next.page === 'project' ? card(next.slug) : null;
   const handoff = shown.page === 'home' ? shownSrc(from) : undefined; // only a card shows the cover's own file
@@ -150,7 +154,7 @@ function onPop() {
 
 export function startRouter(set: Commit) {
   commit = set;
-  shown = parse(location.pathname);
+  shown = parse(here());
   history.scrollRestoration = 'manual';
   setPalette(shown);
   document.title = headFor(shown).title;
