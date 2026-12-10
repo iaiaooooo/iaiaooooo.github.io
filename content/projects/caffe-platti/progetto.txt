@@ -96,7 +96,8 @@ Coasters made by overlapping the board shapes.
 And the windows on corso Vittorio Emanuele II and corso Re Umberto: interlocking plexiglass panels that play with reflections and transparency, and hold the café’s products on their shelves.
 ---
 
---- section On the work table
+--- group
 caffeplatti2.png
 caffeplatti5.png
+label: On the work table
 ---

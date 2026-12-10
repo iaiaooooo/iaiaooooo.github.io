@@ -8,6 +8,7 @@ const FIELDS = 'title:, kind:, tech:, palette:, year:, context:, role:, with:, b
 
 function size(type: unknown, n: number) {
   if (!n) return [`Il blocco  --- ${type}  non ha immagini.`, `Scrivi i nomi dei file sotto  --- ${type}, uno per riga.`];
+  if (type === 'section') return [`Una sezione ha almeno 4 immagini, qui ${n === 1 ? 'ce n\'è una' : `ce ne sono ${n}`}.`, 'Con meno immagini scrivi  --- group  (da 2 a 6) al posto di  --- section Titolo, oppure  --- image  per una sola. Il titolo può diventare il cartellino:  label: Titolo'];
   if (type === 'group') return [`Un gruppo ha da 2 a 6 immagini, qui ${n === 1 ? 'ce n\'è una' : `ce ne sono ${n}`}.`, n > 6 ? 'Dividile in due gruppi, oppure usa una sezione:  --- section Titolo' : 'Per un\'immagine da sola scrivi  --- image  al posto di  --- group.'];
   return [`Il blocco  --- ${type}  ha ${n} immagini, ma ne vuole una sola.`, type === 'image' ? 'Per metterle insieme scrivi  --- group  al posto di  --- image.' : 'Le altre mettile nei blocchi sotto:  --- image  per una sola,  --- group  per 2-6.'];
 }

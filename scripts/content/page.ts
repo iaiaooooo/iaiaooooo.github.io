@@ -8,7 +8,7 @@ const FIELDS = ['title', 'kind', 'tech', 'palette', 'year', 'context', 'role', '
 const WORDS = ['label', 'note', 'sheet'];
 const KNOWN = [...FIELDS, ...WORDS];
 const TYPES = ['cover', 'image', 'group', 'section'] as const;
-const SIZE = { cover: [1, 1], image: [1, 1], group: [2, 6], section: [1, Infinity] };
+const SIZE = { cover: [1, 1], image: [1, 1], group: [2, 6], section: [4, Infinity] }; // fewer than 4 sheets: a group or an image
 // "name.png" or "name.png: alt"; "https://.../a.png 1200x800" (a hotlinked draft image needs its size)
 const IMAGE = /^(\S+?\.\w{2,4})(?:\s+(\d+)x(\d+))?(?:\s*:\s*(.*))?$/;
 // the forms that are gone: "hero name.png" (now the hero: field) and "video.mp4 + poster.png" (the poster goes by name)

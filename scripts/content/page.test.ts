@@ -72,13 +72,13 @@ test('the five edits of the brief read clean; their usual slips say what is wron
   // 4. a typo in the Reproduce post-it
   assert.deepEqual(said(edit('how he builds', 'how he bilds')), []);
   // 5. a section "Studies on paper" at the end, then between the groups and the big images
-  const studies = '--- section Studies on paper\ns1.jpeg\ns2.jpeg\ns3.jpeg\n---\n';
+  const studies = '--- section Studies on paper\ns1.jpeg\ns2.jpeg\ns3.jpeg\ns4.jpeg\n---\n';
   assert.deepEqual(said(CEZANNE + '\n' + studies), []);
   const between = edit('--- image\nmontagne.jpeg', studies + '\n--- image\nmontagne.jpeg');
   assert.deepEqual([said(between), parsePage(between).blocks[8].title], [[], 'Studies on paper']);
   assert.deepEqual(said(CEZANNE + '\n' + studies.replace('---\n', '')), ['102 block.unclosed']);
   assert.deepEqual(said(CEZANNE + '\n' + studies.replace(' Studies on paper', '')), ['102 section.title']);
-  assert.deepEqual(said(edit('--- image\nmontagne.jpeg', studies.replace('---\n', '\n') + '--- image\nmontagne.jpeg') + '---\n'), ['76 block.unclosed', '106 block.stray']);
+  assert.deepEqual(said(edit('--- image\nmontagne.jpeg', studies.replace('---\n', '\n') + '--- image\nmontagne.jpeg') + '---\n'), ['76 block.unclosed', '107 block.stray']);
 });
 
 test('image lines: a name, an alt with colons, a hotlinked image and its size; the old hero and + forms say what to do now', () => {
@@ -157,7 +157,8 @@ test('page rules: errors when published, warnings in a draft, quiet while the st
     [cover + '--- group\nb.png\n---', ['7 block.size']],
     [cover + '--- group\nb.png\nc.png\nd.png\ne.png\nf.png\ng.png\nh.png\n---', ['7 block.size']],
     [cover + '--- image\nb.png\nc.png\n---', ['7 block.size']],
-    [cover + '--- section\nb.png\n---', ['7 section.title']],
+    [cover + '--- section\nb.png\nc.png\nd.png\ne.png\n---', ['7 section.title']],
+    [cover + '--- section S\nb.png\nc.png\nd.png\n---', ['7 block.size']], // fewer than 4: a group
     ['--- image\nb.png\n---\n' + cover, ['7 cover.first']],
     [cover + '--- cover\nb.png\n---', ['7 cover.twice']],
     [cover + '--- image\na.png\n---', ['8 image.twice']],

@@ -95,8 +95,8 @@ TODO-lavoro3.jpg
 label: TODO Cartellino del gruppo
 ---
 
-# UNA SEZIONE: il titolo sulla stessa riga, poi quante immagini vuoi, piccole come sul tavolo di lavoro.
-# Una sezione non ha label né post-it.
+# UNA SEZIONE: il titolo sulla stessa riga, poi almeno 4 immagini, piccole come sul tavolo di lavoro.
+# Con meno di 4 immagini usa un gruppo. Una sezione non ha label né post-it.
 --- section TODO Titolo della sezione
 TODO-schizzo1.jpg
 TODO-schizzo2.jpg

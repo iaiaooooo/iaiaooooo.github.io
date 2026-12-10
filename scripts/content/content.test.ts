@@ -78,13 +78,13 @@ test('alt falls back to the label under the image, then to "<title>, image N of 
 });
 
 test('the blocks in her order; a draft that breaks the rules is still drawn (an empty block is left out, a group of one is an image)', () => {
-  const sheets = Object.fromEntries(['p1', 'p2', 'p3'].map((n) => [`projects/menu/${n}.png`, png(n)]));
+  const sheets = Object.fromEntries(['p1', 'p2', 'p3', 'p4', 'p5'].map((n) => [`projects/menu/${n}.png`, png(n)]));
   const shape = (draft: boolean, blocks: string) =>
     make({ ...sheets, 'projects/menu/progetto.txt': `title: M\nkind: K\ntech: digital\ndraft: ${draft}\n\n--- cover\ncover.png\n---\n\n${blocks}` }, true)
       .content.projects.find((p) => p.title === 'M')!
       .blocks.map((b) => (b.t === 'section' ? `section:${b.title}:${b.images.length}` : b.t === 'group' ? `group:${b.images.length}:${b.label}:${b.note?.title}` : `image:${b.label}`));
-  const page = '--- group\np1.png\np2.png\nlabel: Two\nnote: N\nx\n---\n\n--- image\na.png\nlabel: Caption\n---\n\n--- section Sketches\np3.png\nb.png\n---\n';
-  assert.deepEqual(shape(false, page), ['group:2:Two:N', 'image:Caption', 'section:Sketches:2']);
+  const page = '--- group\np1.png\np2.png\nlabel: Two\nnote: N\nx\n---\n\n--- image\na.png\nlabel: Caption\n---\n\n--- section Sketches\np3.png\np4.png\np5.png\nb.png\n---\n';
+  assert.deepEqual(shape(false, page), ['group:2:Two:N', 'image:Caption', 'section:Sketches:4']);
   assert.deepEqual(shape(true, '--- group\np1.png\n---\n\n--- image\n---\n\n--- section\np2.png\n---\n'), ['image:undefined', 'section::1']);
 });
 

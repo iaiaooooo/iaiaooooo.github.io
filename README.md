@@ -77,6 +77,7 @@ The shape stays the same: only the surface changes.
 schizzo1.jpg
 schizzo2.jpg
 schizzo3.jpg
+schizzo4.jpg
 ---
 ```
 
@@ -87,7 +88,7 @@ schizzo3.jpg
 | `--- cover` | La copertina: il primo blocco, uno solo. Accanto, il testo d'apertura. | 1 |
 | `--- image` | Un'immagine grande, da sola sulla sua riga. | 1 |
 | `--- group` | Un gruppo di fogli più piccoli, sparsi sul tavolo: toccandone uno si ingrandisce. | da 2 a 6 |
-| `--- section Titolo` | Una sezione con il suo titolo, come un tavolo di lavoro: fogli piccoli, 4 per riga. | quante vuoi |
+| `--- section Titolo` | Una sezione con il suo titolo, come un tavolo di lavoro: fogli piccoli, 4 per riga. | almeno 4 |
 
 **Dentro un blocco**, sempre in quest'ordine:
 
@@ -168,6 +169,7 @@ Gli errori che capitano più spesso:
 | "La parola ... non esiste. Forse intendevi ...?" | Una parola come `label:` o `note:` è scritta male. | Scrivila come ti suggerisce il messaggio, tutta in minuscolo. |
 | "La riga comincia con ... e viene letta come una parola" | Una riga di testo comincia con una parola minuscola e i due punti. | Metti uno spazio all'inizio della riga, oppure la maiuscola. |
 | "Un gruppo ha da 2 a 6 immagini" | Un gruppo ha troppe o troppo poche immagini. | Dividilo in due gruppi, oppure per un'immagine sola scrivi `--- image`. |
+| "Una sezione ha almeno 4 immagini" | Una sezione ha solo 1, 2 o 3 immagini. | Scrivi `--- group` al posto di `--- section Titolo` (il titolo può diventare `label: Titolo`), oppure `--- image` per una sola. |
 | "Il file ... non è nella cartella" | Il nome dell'immagine è scritto diverso da come si chiama davvero. | Copia il nome che ti suggerisce il messaggio. |
 | "Il progetto ... non è in content/ordine.txt" | La cartella del progetto non è nella lista dell'ordine. | Aggiungi in `content/ordine.txt` la riga che ti suggerisce il messaggio, nel punto dove vuoi la card. |
 | "Il file è nella cartella, ma progetto.txt non lo nomina" | Hai caricato un'immagine e non l'hai messa in nessun blocco. | Scrivi il suo nome in un blocco, oppure cancellala dalla cartella. |
