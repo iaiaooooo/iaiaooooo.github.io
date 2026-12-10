@@ -13,8 +13,6 @@ import { ProjectHead } from './ProjectHead.tsx';
 
 export function ProjectPage({ project: p, handoff }: { project: Project; handoff?: string }) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
-  // The paper sheet beside the cover holds the text, its checklists go on a post-it under it.
-  const sheet = p.opening?.sheet ? p.opening.blocks : [];
   return (
     <main id="project" className="relative px-(--gutter) pt-6 pb-10">
       <article className={p.boards ? 'boards' : undefined}>
@@ -27,7 +25,7 @@ export function ProjectPage({ project: p, handoff }: { project: Project; handoff
             <ProjectCover project={p} handoff={handoff} />
             <Credits credits={p.credits} />
           </div>
-          <Opening project={p} first={p.opening?.sheet ? undefined : p.opening} text={sheet.filter((b) => b.t !== 'check')} checks={sheet.filter((b) => b.t === 'check')} />
+          <Opening project={p} />
         </div>
         <Flow project={p} />
         <NextOnTable next={next} />

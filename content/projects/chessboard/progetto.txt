@@ -8,7 +8,8 @@ draft: false
 
 --- cover
 chess.jpg
-note: Looking for something, without knowing what.
+sheet:
+Looking for something, without knowing what.
 The project started from one theme: all the worlds around the book.
 I imagined mysterious objects hidden inside bookshops, things that blend in among the books but still catch the eye of anyone passing by.
 ---

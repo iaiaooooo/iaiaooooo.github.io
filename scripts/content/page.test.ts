@@ -25,7 +25,8 @@ test('the three examples read with no problem, each piece with its line', () => 
   assert.equal(p.blocks.map((b) => b.type).join(' '), 'cover group group group group group group group image image image section');
   const [cover, , , , apples] = p.blocks;
   assert.deepEqual([cover.images[0].file, cover.images[0].line, p.head.hero], ['cezanne.jpeg', 10, { text: 'cezanne.jpeg', line: 5 }]);
-  assert.deepEqual(cover.note?.text.map((l) => l.text), ['A study of Cézanne’s paintings and technique.', '', '- [x] look closely', '- [x] reproduce', '- [x] reinterpret']);
+  // the sheet's first line may sit on the sheet: line itself
+  assert.deepEqual(cover.note?.text.map((l) => l.text), ['Copying first, then letting go.', 'A study of Cézanne’s paintings and technique.', '', '- [x] look closely', '- [x] reproduce', '- [x] reinterpret']);
   assert.deepEqual([apples.line, apples.labels, apples.note?.title, apples.note?.line], [44, [{ text: 'Apples, four times', line: 49 }], 'Reproduce', 50]);
   assert.deepEqual([p.blocks[11].title, p.blocks[11].images.length], ['Mockups', 9]);
   const sheet = parsePage(example('texture')).blocks[0].note;
@@ -108,7 +109,7 @@ test('the hero: field names images of the page, each once, with always as the on
 });
 
 test('in a post-it: blank lines are paragraphs, a leading space makes any line text, links stay text', () => {
-  const page = (text: string) => `title: T\ndraft: false\n\n--- cover\na.png\nnote: Title\n${text}\n---\n`; // the text starts on line 7
+  const page = (text: string) => `title: T\ndraft: true\n\n--- image\na.png\nnote: Title\n${text}\n---\n`; // the text starts on line 7
   const p = parsePage(page('\nOne.\n\nTwo.\n result: it worked\n ---\nhttps://example.org\n'));
   assert.deepEqual(p.problems, []);
   assert.deepEqual(p.blocks[0].note?.text.map((l) => l.text), ['One.', '', 'Two.', 'result: it worked', '---', 'https://example.org']);
@@ -138,6 +139,7 @@ test('blocks: an unknown type, a title where none goes, words out of place, line
     ['--- grup\nb.png\nc.png\n---', ['8 block.unknown']],
     ['--- group Apples\nb.png\nc.png\n---', ['8 block.title']],
     ['--- image\nb.png\nsheet:\nText.\n---', ['10 sheet.where']],
+    ['--- cover\nb.png\nnote: Title\nText.\n---', ['10 note.cover']],
     ['--- section S\nb.png\nlabel: X\n---', ['10 section.label']],
     ['--- section S\nb.png\nnote: X\nText.\n---', ['10 section.note']],
     ['--- image\nb.png\nlabel: One\nlabel: Two\n---', ['11 label.twice']],

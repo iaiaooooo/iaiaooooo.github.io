@@ -57,7 +57,7 @@ draft: true
 # LA COPERTINA: il primo blocco, uno solo.
 #   - l'immagine; dopo i due punti, la descrizione per chi non vede lo schermo (facoltativa);
 #   - i credits, se ci sono: una riga "label:" per voce, nella forma Ruolo: Nome. Compaiono su un cartellino;
-#   - il testo accanto alla copertina: "sheet:" lo mette su un foglio di carta, "note: Titolo" su un post-it con il titolo.
+#   - il testo accanto alla copertina, dopo "sheet:": va su un foglio di carta. I post-it con il titolo ("note:") vanno nei blocchi sotto.
 # Nel testo: se vai a capo, sul sito va a capo; una riga vuota separa i paragrafi. *corsivo*, **grassetto**,
 # un link [così](https://www.esempio.it), un altro progetto [così](project:nome-della-cartella), il percorso [così](#path).
 # Un elenco: ogni riga comincia con "- ". Le spunte disegnate: ogni riga comincia con "- [x] ".
@@ -96,4 +96,6 @@ label: TODO Cartellino del gruppo
 --- section TODO Titolo della sezione
 TODO-schizzo1.jpg
 TODO-schizzo2.jpg
+TODO-schizzo3.jpg
+TODO-schizzo4.jpg
 ---

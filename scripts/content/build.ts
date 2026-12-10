@@ -98,7 +98,7 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
       slug: p.slug, title: f.title, kind: f.kind, tech: f.tech, palette: f.palette ?? site.defaultPalette,
       ...(f.year ? { year: f.year } : {}), ...(f.context ? { context: f.context } : {}),
       credits: cover.labels.map((x) => credit(x.text)),
-      ...(cover.note ? { opening: { ...note(cover.note), sheet: cover.note.kind === 'sheet' } } : {}),
+      ...(cover.note ? { opening: note(cover.note) } : {}),
       ...(f.link ? { link: { label: f.link.label, href: f.link.url } } : {}),
       cover: coverImage, blocks, boards: !!f.boards, draft: f.draft,
     };

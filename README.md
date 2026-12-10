@@ -94,7 +94,7 @@ schizzo4.jpg
 
 1. **le immagini**, una per riga, di fila (senza righe vuote in mezzo). Dopo il nome e i due punti puoi scrivere la descrizione per chi non vede lo schermo: `texturepizza.png: A slice of pizza cut from red paper`;
 2. **`label:`**, se vuoi, il cartellino: sotto la copertina sono i credits, una riga `label:` per voce nella forma `Ruolo: Nome`; sotto un'immagine è la didascalia; sotto un gruppo il cartellino corto. Una sezione non ha label;
-3. **il testo**, se vuoi: `note: Titolo` è un post-it (il titolo serve sempre), con il testo nelle righe sotto, fino alla `---`. Nella copertina puoi scrivere invece `sheet:`: il testo va su un foglio di carta, e le spunte su un post-it attaccato sotto. Una sezione non ha testo.
+3. **il testo**, se vuoi: nella copertina si scrive `sheet:`, e il testo va su un foglio di carta, con le spunte su un post-it attaccato sotto. Negli altri blocchi `note: Titolo` è un post-it (il titolo serve sempre), con il testo nelle righe sotto, fino alla `---`. Una sezione non ha testo.
 
 **Il testo** si scrive come un messaggio:
 

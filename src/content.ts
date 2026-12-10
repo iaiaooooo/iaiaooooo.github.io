@@ -41,7 +41,7 @@ export type Project = {
   year?: string;
   context?: string;
   credits: { role?: string; name: Para }[]; // the label under the cover, one entry per line: "Art direction: Fabrizio Garda"
-  opening?: Note & { sheet: boolean }; // the text beside the cover
+  opening?: Note; // the text on the sheet beside the cover
   link?: { label: string; href: string };
   cover: ImageRef;
   blocks: ProjectBlock[];

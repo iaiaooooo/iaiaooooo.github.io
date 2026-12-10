@@ -100,7 +100,8 @@ export function parsePage(src: string): Page {
       if (blk.note) return bad(line, 'note.twice', { first: blk.note.line });
       if (blk.type === 'section') bad(line, 'section.note');
       else if (w === 'sheet' && blk.type !== 'cover') bad(line, 'sheet.where');
-      else if (w === 'note' && !value) bad(line, 'note.title', { cover: blk.type === 'cover' });
+      else if (w === 'note' && blk.type === 'cover') bad(line, 'note.cover', { title: value }); // the same first screen in every project
+      else if (w === 'note' && !value) bad(line, 'note.title');
       part = 'note';
       blk.note = w === 'note' ? { kind: w, title: value || undefined, text: [], line } : { kind: w, text: value ? [{ text: value, line }] : [], line };
     } else bad(line, 'word.unknown', { word: w, suggestion: closest(w, WORDS), where: inText ? 'text' : 'block' });

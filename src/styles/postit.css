@@ -38,9 +38,6 @@
     aspect-ratio: 1;
     margin: -30px 6% 0 auto;
   }
-  .pj-notes > .note {
-    max-width: 400px;
-  }
 
   /* The lines she wrote stay lines. A titled note grows into a tall pad when its text is long. */
   .ln {

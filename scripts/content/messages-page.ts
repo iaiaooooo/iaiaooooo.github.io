@@ -74,7 +74,9 @@ export function pageMessage(p: Problem): string[] | undefined {
     case 'label.twice':
       return [`Qui c'è già un  label:  (riga ${a.first}): sotto un'immagine o un gruppo ce n'è uno solo.`, 'Più righe  label:  si scrivono solo nella copertina, una per ogni credit.'];
     case 'note.title':
-      return ['Un post-it ha bisogno del titolo, sulla stessa riga.', 'Scrivi così:  note: Reproduce', ...(a.cover ? ['Per il foglio di carta senza titolo, accanto alla copertina, scrivi  sheet:  al posto di  note:'] : [])];
+      return ['Un post-it ha bisogno del titolo, sulla stessa riga.', 'Scrivi così:  note: Reproduce'];
+    case 'note.cover':
+      return ['Accanto alla copertina il testo va sempre su un foglio di carta: scrivi  sheet:  al posto di  note:.', ...(a.title ? ['Il titolo può diventare la prima riga del testo:', '  sheet:', `  ${a.title}`] : [])];
     case 'note.twice':
       return [`In questo blocco c'è già un post-it o un foglio (riga ${a.first}): ce n'è uno solo per blocco.`, 'Per un altro post-it apri un altro blocco.', TEXT];
     case 'sheet.where':
@@ -95,7 +97,7 @@ export function pageMessage(p: Problem): string[] | undefined {
       return ['Il sito non usa l\'HTML: si vedrebbero i simboli < >.', 'Scrivi  **parola**  per il grassetto e  *parola*  per il corsivo; per andare a capo, vai a capo.'];
 
     case 'cover.none':
-      return ['Il progetto non ha la copertina. Il primo blocco è la copertina, con la sua immagine e il suo testo. Per esempio:', '  --- cover', '  cezanne.jpeg', '  note: Copying first, then letting go.', '  A study of his paintings.', '  ---'];
+      return ['Il progetto non ha la copertina. Il primo blocco è la copertina, con la sua immagine e il suo testo. Per esempio:', '  --- cover', '  cezanne.jpeg', '  sheet:', '  Copying first, then letting go.', '  A study of his paintings.', '  ---'];
     case 'cover.first':
       return ['La copertina deve essere il primo blocco.', `Sposta il blocco  --- cover, fino alla sua riga  ---, sopra la riga ${a.first}.`];
     case 'cover.twice':

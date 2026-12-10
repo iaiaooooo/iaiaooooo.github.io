@@ -8,7 +8,8 @@ draft: false
 
 --- cover
 caffeplatti8.png
-note: Renewing an institution
+sheet:
+Renewing an institution
 Caffè Platti is a historic café in Turin, full of mirrors, sparkling lights and elaborate decorations. It asked for a new identity, and that request became my thesis project.
 My idea was to create a new tradition inside the café, bringing together two worlds that have always brought people together: cafés and board games.
 ---

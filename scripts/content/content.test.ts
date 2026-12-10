@@ -52,13 +52,12 @@ test('production: draft images are not listed, staging lists them', () => {
   assert.equal(make({}, true).refs.some((r) => r.key.includes('Lab Notes')), true);
 });
 
-test('the sheet or the post-it beside the cover, a post-it beside an image; lines, lists and checklists keep their shape', () => {
+test('the sheet beside the cover, a post-it beside an image; lines, lists and checklists keep their shape', () => {
   const sheet = make().content.projects[0].opening;
-  assert.deepEqual([sheet?.sheet, sheet?.title, sheet?.blocks.map((b) => b.t)], [true, undefined, ['p', 'p']]);
-  const cover = '--- cover\ncover.png\nlabel: Art direction: Someone\nlabel: [A studio](https://e.org)\nnote: Opening\nLine one.\nLine two.\n---';
+  assert.deepEqual([sheet?.title, sheet?.blocks.map((b) => b.t)], [undefined, ['p', 'p']]);
+  const cover = '--- cover\ncover.png\nlabel: Art direction: Someone\nlabel: [A studio](https://e.org)\nsheet:\nLine one.\nLine two.\n---';
   const box = '--- image\na.png\nnote: The box\nFour editions.\n- **Spring:** pastries\n- Summer\n\n- [x] observe\n- [ ] simplify\n---';
   const p = make({ 'projects/menu/progetto.txt': `title: M\nkind: K\ntech: digital\ndraft: false\n\n${cover}\n\n${box}\n` }).content.projects[0];
-  assert.deepEqual([p.opening?.sheet, p.opening?.title], [false, 'Opening']);
   assert.deepEqual(p.opening?.blocks, [{ t: 'p', lines: [[{ t: 'text', v: 'Line one.' }], [{ t: 'text', v: 'Line two.' }]] }]);
   const [first] = p.blocks;
   assert.equal(first.t === 'image' && first.note?.title, 'The box');

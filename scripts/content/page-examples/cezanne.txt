@@ -8,7 +8,7 @@ draft: false
 
 --- cover
 cezanne.jpeg
-note: Copying first, then letting go.
+sheet: Copying first, then letting go.
 A study of Cézanne’s paintings and technique.
 
 - [x] look closely
