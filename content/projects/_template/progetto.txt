@@ -36,11 +36,7 @@ year: 2025
 # Per chi o dove è stato fatto il lavoro. Per esempio: Thesis, IED Torino. (facoltativo)
 context: TODO Per chi o dove
 
-# La tua parte nel lavoro: compare come "My part: ...". Se hai fatto tutto da sola, cancella la riga. (facoltativo)
-role: TODO identity, illustration
-
-# Con chi hai lavorato: compare come "· with ...". (facoltativo, togli il # per usarlo)
-# with: Nome Cognome (art direction)
+# Chi ha fatto cosa non va qui: si scrive nella copertina, con le righe "label:" (vedi sotto).
 
 # Un link sotto il testo della copertina, per esempio al progetto su Behance: prima il testo del link,
 # poi l'indirizzo sulla riga sotto. (facoltativo, togli i # per usarlo)

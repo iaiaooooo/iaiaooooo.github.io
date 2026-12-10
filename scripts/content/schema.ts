@@ -15,8 +15,8 @@ const techs = ['handmade', 'digital'] as const satisfies readonly Tech[];
 // The fields on top of progetto.txt (the loader has already turned tech into a list, true/false into booleans).
 export const Project = z.strictObject({
   title: Text, kind: Text, tech: z.array(z.enum(techs)).min(1),
-  palette: Text.optional(), year: Text.optional(), context: Text.optional(), role: Text.optional(),
-  with: Text.optional(), link: z.strictObject({ label: Text, url: Text }).optional(), boards: Bool.optional(), hero: Text.optional(), draft: Bool,
+  palette: Text.optional(), year: Text.optional(), context: Text.optional(),
+  link: z.strictObject({ label: Text, url: Text }).optional(), boards: Bool.optional(), hero: Text.optional(), draft: Bool,
 });
 
 const Entry = z.strictObject({
@@ -47,7 +47,7 @@ export const Site = z.strictObject({
 
 export const LABELS = [
   'navWork', 'navAbout', 'navHi', 'filterAll', 'filterHandmade', 'filterDigital', 'shuffle', 'swatch', 'draw', 'markers', 'undo', 'clear', 'done', 'drawing', 'now', 'kindWork',
-  'kindStudy', 'copy', 'copied', 'back', 'myPart', 'with', 'sheets', 'more', 'fewer', 'nextOnTable', 'allWork',
+  'kindStudy', 'copy', 'copied', 'back', 'sheets', 'more', 'fewer', 'nextOnTable', 'allWork',
   'draft', 'draftProject', 'notFound', 'notFoundTitle',
 ] as const;
 export const Labels = z.strictObject(Object.fromEntries(LABELS.map((k) => [k, Text])) as Record<(typeof LABELS)[number], typeof Text>);

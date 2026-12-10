@@ -40,8 +40,6 @@ export type Project = {
   palette: string;
   year?: string;
   context?: string;
-  role?: string;
-  with?: string;
   credits: { role?: string; name: Para }[]; // the label under the cover, one entry per line: "Art direction: Fabrizio Garda"
   opening?: Note & { sheet: boolean }; // the text beside the cover
   link?: { label: string; href: string };
@@ -129,8 +127,6 @@ export type Labels = {
   copy: string;
   copied: string;
   back: string; // project page: back to the table (also the 404 link)
-  myPart: string; // "My part:" before the role
-  with: string; // "· with <who>"
   sheets: string; // "{n} sheets"
   more: string; // "+{n} more"
   fewer: string;

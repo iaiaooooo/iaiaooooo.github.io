@@ -78,7 +78,7 @@ export function checkContent(l: Loaded): Problem[] {
 
     const texts: [string, number | undefined, string | undefined][] = [
       ['title', p.doc.lineOf(['title']), f.title], ['kind', p.doc.lineOf(['kind']), f.kind],
-      ['context', p.doc.lineOf(['context']), f.context], ['role', p.doc.lineOf(['role']), f.role],
+      ['context', p.doc.lineOf(['context']), f.context],
       ...p.paras.map((x): [string, number, string] => ['text', x.line, x.text]),
     ];
     for (const [field, line, text] of texts) {

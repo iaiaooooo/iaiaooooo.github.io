@@ -4,7 +4,7 @@ import type { Problem } from './problem.ts';
 import type { Line } from './prose.ts';
 import { closest, nfc } from './text.ts';
 
-const FIELDS = ['title', 'kind', 'tech', 'palette', 'year', 'context', 'role', 'with', 'boards', 'hero', 'draft', 'link'];
+const FIELDS = ['title', 'kind', 'tech', 'palette', 'year', 'context', 'boards', 'hero', 'draft', 'link'];
 const WORDS = ['label', 'note', 'sheet'];
 const KNOWN = [...FIELDS, ...WORDS];
 const TYPES = ['cover', 'image', 'group', 'section'] as const;
@@ -80,6 +80,7 @@ export function parsePage(src: string): Page {
     if (cap) return bad(line, 'word.case', cap);
     if (!w || WORDS.includes(w.word)) return bad(line, 'head.line', { text: row });
     if (w.word === 'order') return bad(line, 'head.order'); // the order of the projects is in content/ordine.txt now
+    if (w.word === 'role' || w.word === 'with') return bad(line, 'head.credits', { word: w.word }); // who did what is on the cover's label
     if (!FIELDS.includes(w.word)) return bad(line, 'word.unknown', { word: w.word, suggestion: closest(w.word, FIELDS), where: 'head' });
     if (seen.has(w.word)) return bad(line, 'head.twice', { word: w.word, first: seen.get(w.word) });
     seen.set(w.word, line);

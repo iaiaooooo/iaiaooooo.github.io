@@ -20,8 +20,6 @@ copied: Copied!
 
 # La pagina di un progetto.
 back: Back to the table
-myPart: "My part:"
-with: with
 sheets: "{n} sheets"
 more: "+{n} more"
 fewer: Show fewer
