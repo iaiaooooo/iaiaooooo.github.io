@@ -11,7 +11,7 @@ export type ShapeFace =
 export type ShapePlan = Box & ShapeFace & { boil: number }; // boil: a negative delay, so pieces do not shake in step
 export type PiecePlan = ShapePlan | (Box & { kind: 'swatch' }) | (Box & { kind: 'print'; slug: string; image: ImageRef });
 
-// Slots in % of the table; a 3rd value = try first.
+// Slots in % of the table (narrow: y in % of the band under the hint, as the title runs across); a 3rd value = try first.
 type Slot = readonly [number, number, number?];
 const SLOTS = {
   wide: {
@@ -20,9 +20,9 @@ const SLOTS = {
     swatch: [[58, 24], [60, 54], [44, 88], [94, 70]],
   },
   narrow: {
-    art: [[28, 61], [72, 69], [48, 85]],
-    shapes: [[86, 54], [12, 80], [86, 90], [60, 56], [14, 95]],
-    swatch: [[86, 56], [62, 58], [14, 84]],
+    art: [[28, 22], [72, 38], [48, 70]],
+    shapes: [[86, 8], [12, 60], [86, 80], [60, 12], [14, 90]],
+    swatch: [[86, 12], [62, 16], [14, 68]],
   },
 } satisfies Record<string, Record<string, Slot[]>>;
 
@@ -52,6 +52,7 @@ export function deal({ W, H, narrow, blocked, seed, art }: DealInput): PiecePlan
   const artSlots: Slot[] = shuffle(r, layout.art).sort((a, b) => (b[2] ?? 0) - (a[2] ?? 0));
   const shapeSlots: Slot[] = shuffle(r, layout.shapes);
   const blocks = [...blocked];
+  const top = narrow ? Math.max(0, ...blocked.map((b) => b.b)) : 0;
   const out: PiecePlan[] = [];
 
   // Take the first slot that keeps the piece off the title and the hint, at any screen height.
@@ -59,7 +60,7 @@ export function deal({ W, H, narrow, blocked, seed, art }: DealInput): PiecePlan
     for (let k = 0; k < slots.length; k++) {
       const jr = rng(seed, 'jitter' + slots[k].join());
       const x = clamp((slots[k][0] / 100) * W - p.w / 2 + jr.range(-16, 16), 0, W - p.w);
-      const y = clamp((slots[k][1] / 100) * H - p.h / 2 + jr.range(-16, 16), 0, H - p.h);
+      const y = clamp(top + (slots[k][1] / 100) * (H - top) - p.h / 2 + jr.range(-16, 16), top, H - p.h);
       if (blocks.some(hits(x, y, p.w, p.h))) continue;
       slots.splice(k, 1);
       const placed = { ...p, x, y } as PiecePlan;

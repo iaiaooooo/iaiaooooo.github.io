@@ -37,12 +37,12 @@ export function TitleSheet({ dealt, drawn, drawing, onDraw }: Props) {
   return (
     <>
       <div
-        className="title-sheet relative z-2 mt-2 w-full p-[clamp(24px,3.4vw,48px)] md:mt-[4vh] md:w-[min(600px,47vw)]"
+        className="title-sheet relative z-2 mt-2 w-full p-[clamp(24px,min(3.4vw,5svh),48px)] md:mt-[4vh] md:w-[min(600px,47vw)]"
         data-enter=""
         style={waiting}
       >
         <p className="eyebrow">{hero.eyebrow}</p>
-        <h1 id="hello" tabIndex={-1} className="font-display text-[clamp(3.4rem,8.4vw,8rem)] leading-[.88] tracking-[-.01em]">
+        <h1 id="hello" tabIndex={-1} className="font-display text-[clamp(3.4rem,min(8.4vw,12svh),8rem)] leading-[.88] tracking-[-.01em]">
           {hero.title.map((line, i) => (
             <span key={i}>
               {i > 0 && ' '}

@@ -1,5 +1,5 @@
 // The table: the title sheet and the hint, around them prints and paper pieces dealt from the seed, and the draw mode.
-// Always a full screen, so the work never peeks into the first view; a tall table gets more pieces. Dealt again on a real resize.
+// Exactly one screen: the work never peeks in and nothing hides below the fold; a tall table gets more pieces. Dealt again on a real resize.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { rectsIn } from '../components/Margins.tsx';
 import { ShapePiece } from '../components/ShapePiece.tsx';
@@ -39,12 +39,15 @@ export function HeroTable() {
     let live = true;
     fontsOrLate().then(() => live && lay(true));
     let w = innerWidth;
+    let h = table.current!.clientHeight; // it follows 100svh, which a phone's sliding toolbar never changes
     let t = 0;
     const resize = () => {
       clearTimeout(t);
       t = window.setTimeout(() => {
-        if (Math.abs(innerWidth - w) < 40) return;
+        const el = table.current!;
+        if (Math.abs(innerWidth - w) < 40 && Math.abs(el.clientHeight - h) < 40) return;
         w = innerWidth;
+        h = el.clientHeight;
         setDrawing(false); // the table is dealt again: the drawing stays, the mode ends
         lay(false);
       }, 250);
@@ -73,7 +76,7 @@ export function HeroTable() {
       id="top"
       ref={table}
       aria-labelledby="hello"
-      className="relative min-h-[940px] px-(--gutter) pt-[3vh] md:min-h-[max(660px,calc(100svh-76px))]"
+      className="relative min-h-[calc(100svh-76px)] px-(--gutter) pt-[3vh] pb-12"
     >
       <TitleSheet dealt={deck.n > 0} drawn={drawn} drawing={drawing} onDraw={() => setDrawing(true)} />
       <DrawMode table={table} on={drawing} onExit={() => setDrawing(false)} />

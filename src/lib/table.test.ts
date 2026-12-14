@@ -26,13 +26,15 @@ const art: TableArt[] = [
   [1000, 750],
 ].map(([w, h], i) => ({ slug: 'p' + i, image: image(w, h) }));
 
-// Title sheet and hint as the browser measures them (rotation included), grown by the 16 px the table adds.
+// Title sheet, hint and marker as the browser measures them (rotation included), grown by the 16 px the table adds. The table is
+// one screen under the 76 px header; a desktop table is at most 1440 wide. A short phone has room for the title alone.
 const grow = (l: number, t: number, r: number, b: number, pad = 16): Rect => ({ l: l - pad, t: t - pad, r: r + pad, b: b + pad });
 const VIEWPORTS = [
-  { name: 'phone 375', W: 375, H: 940, narrow: true, blocked: [grow(14, 27, 361, 470), grow(16, 480, 359, 530)] },
-  { name: 'tablet 768', W: 768, H: 940, narrow: true, blocked: [grow(29, 34, 740, 400), grow(31, 410, 405, 460)] },
-  { name: 'laptop 1280x720', W: 1280, H: 660, narrow: false, blocked: [grow(51, 44, 661, 529), grow(56, 545, 430, 590)] },
-  { name: 'desktop 1920x1080', W: 1920, H: 1004, narrow: false, blocked: [grow(51, 70, 661, 600), grow(56, 616, 430, 661)] },
+  { name: 'phone 390x664', W: 390, H: 588, narrow: true, blocked: [grow(14, 25, 376, 357), grow(16, 376, 374, 427), grow(283, 431, 381, 459)] },
+  { name: 'tablet 768x950', W: 768, H: 874, narrow: true, blocked: [grow(28, 32, 740, 390), grow(31, 407, 474, 458), grow(384, 462, 481, 490)] },
+  { name: 'laptop 1280x640', W: 1280, H: 564, narrow: false, blocked: [grow(47, 39, 655, 438), grow(51, 454, 495, 504), grow(364, 506, 506, 551)] },
+  { name: 'desktop 1920x1004', W: 1440, H: 928, narrow: false, blocked: [grow(51, 64, 661, 582), grow(56, 598, 500, 648), grow(368, 650, 511, 695)] },
+  { name: 'short phone 375x553', W: 375, H: 477, narrow: true, full: true, blocked: [grow(14, 22, 361, 353), grow(16, 373, 359, 424), grow(268, 428, 366, 456)] },
 ];
 
 test('rng is deterministic per seed and key', () => {
@@ -43,12 +45,12 @@ test('rng is deterministic per seed and key', () => {
   for (const x of draw(7, 'range')) assert.ok(x >= 0 && x < 1);
 });
 
-test('deal never covers the title or the hint, stays on the table and always places the swatch', () => {
+test('deal never covers the title or the hint, stays on the table and places the swatch wherever there is room', () => {
   for (const vp of VIEWPORTS) {
     for (let seed = 1; seed <= 500; seed++) {
       const plan = deal({ ...vp, seed, art });
       const where = `${vp.name}, seed ${seed}`;
-      assert.equal(plan.filter((p) => p.kind === 'swatch').length, 1, `no swatch: ${where}`);
+      assert.equal(plan.filter((p) => p.kind === 'swatch').length, 'full' in vp ? 0 : 1, `swatch: ${where}`);
       for (const p of plan) {
         assert.ok(!vp.blocked.some(hits(p.x, p.y, p.w, p.h)), `${p.id} on the title or hint: ${where}`);
         assert.ok(p.x >= 0 && p.y >= 0 && p.x + p.w <= vp.W && p.y + p.h <= vp.H, `${p.id} off the table: ${where}`);
