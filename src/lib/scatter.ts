@@ -14,7 +14,7 @@ export function scatter({ W, H, blockers, count, seed, key, narrow }: ScatterInp
     const y = r.range(8, H - size - 8);
     if (blocks.some(hits(x, y, size, size))) continue;
     blocks.push({ l: x - 20, t: y - 20, r: x + size + 20, b: y + size + 20 });
-    made.push({ id: `${key}-${made.length}`, x, y, ...shapePiece(r, made.length + tries, size, narrow) });
+    made.push({ id: `${key}-${made.length}`, x, y, ...shapePiece(r, made.length + tries, size, narrow, made.length) });
   }
   return made;
 }

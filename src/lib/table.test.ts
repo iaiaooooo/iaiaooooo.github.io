@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { ImageRef, TableArt } from '../content.ts';
-import { deal, hits, type Rect } from './deal.ts';
+import { deal, hits, type Rect, type ShapePlan } from './deal.ts';
 import { rng } from './rng.ts';
 import { scatter } from './scatter.ts';
 
@@ -64,6 +64,17 @@ test('an image marked always is on the table at every visit; a video is not, unl
   const prints = (seed: number, extra: TableArt[]) => deal({ ...VIEWPORTS[3], seed, art: [...art, ...extra] }).filter((p) => p.kind === 'print');
   for (let seed = 1; seed <= 50; seed++) assert.ok(prints(seed, [{ ...loop, always: true }]).some((p) => p.slug === 'umbrella'), `seed ${seed}`);
   assert.ok([...Array(50).keys()].some((s) => !prints(s + 1, [loop]).some((p) => p.slug === 'umbrella')), 'a video without always is dealt at random');
+});
+
+test('a table is never all paper: some shape is in a1, and a tile always draws in a1', () => {
+  for (const vp of VIEWPORTS) {
+    for (let seed = 1; seed <= 500; seed++) {
+      const shapes = deal({ ...vp, seed, art }).filter((p): p is ShapePlan => p.kind === 'cut' || p.kind === 'tile');
+      const where = `${vp.name}, seed ${seed}`;
+      if (shapes.length) assert.ok(shapes.some((p) => p.c1 === 'var(--a1)'), `all paper: ${where}`);
+      for (const p of shapes) if (p.kind === 'tile') assert.equal(p.c1, 'var(--a1)', `blank tile: ${where}`);
+    }
+  }
 });
 
 test('the same seed gives the same table', () => {

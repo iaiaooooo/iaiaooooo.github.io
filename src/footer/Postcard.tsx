@@ -19,7 +19,7 @@ type Face = { kind: 'cut'; family: Family; name: string; angle: number } | { kin
 // A new one every visit: the picture side, the stamp (another tile) and the tilt.
 function deal() {
   const r = rng(seed(), 'postcard');
-  const p = shapePiece(r, r.int(3), 0, narrow());
+  const p = shapePiece(r, r.int(3), 0, narrow(), 0);
   const face: Face = p.kind === 'tile' ? { kind: 'tile', name: p.name, q: p.q, swapped: false } : { kind: 'cut', family: p.family, name: p.name, angle: p.tilt };
   const stamp = r.pick((Object.keys(TILES) as TileName[]).filter((n) => n !== p.name));
   return { face, stamp, tilt: tilt(r, narrow() ? 1.2 : 2, 0.6).toFixed(2) + 'deg' };

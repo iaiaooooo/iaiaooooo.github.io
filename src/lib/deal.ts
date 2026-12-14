@@ -28,10 +28,11 @@ const SLOTS = {
 
 export const hits = (x: number, y: number, w: number, h: number) => (b: Rect) => x < b.r && x + w > b.l && y < b.b && y + h > b.t;
 
-// One piece of the shape family: the i-th is a cut-out, a tile or a soft form, in turn.
-export function shapePiece(r: Rng, i: number, size: number, narrow: boolean) {
+// One piece of the shape family: the i-th is a cut-out, a tile or a soft form, in turn. a2 is often the paper itself, so the
+// n-th piece already down alternates a1 and a2 from a1 (never an all-white table), and a tile always draws in a1 (never blank).
+export function shapePiece(r: Rng, i: number, size: number, narrow: boolean, n: number) {
   const role = (['cut', 'tile', 'soft'] as const)[i % 3];
-  const [c1, c2] = r.f() < 0.5 ? COLORS : [COLORS[1], COLORS[0]];
+  const [c1, c2] = role === 'tile' || n % 2 === 0 ? COLORS : [COLORS[1], COLORS[0]];
   const base = { w: size, h: size, c1, c2, boil: -r.int(760) };
   if (role === 'tile') return { ...base, kind: 'tile' as const, name: r.pick(Object.keys(TILES) as TileName[]), q: r.int(4), tilt: 0 };
   const family: Family = role === 'cut' ? 'cut' : 'soft';
@@ -76,6 +77,7 @@ export function deal({ W, H, narrow, blocked, seed, art }: DealInput): PiecePlan
     const size = (narrow ? 150 : 230) * r.range(0.9, 1.1);
     place({ id: 'print-' + i, kind: 'print', slug, image, w: size, h: size * (image.h / image.w) + 16, tilt: tilt(r, narrow ? 6 : 7) }, artSlots);
   });
-  for (let i = 0; i < shapeCount; i++) place({ id: 'shape-' + i, ...shapePiece(r, i, (narrow ? 72 : 104) * r.range(0.9, 1.1), narrow) }, shapeSlots);
+  let n = 0;
+  for (let i = 0; i < shapeCount; i++) if (place({ id: 'shape-' + i, ...shapePiece(r, i, (narrow ? 72 : 104) * r.range(0.9, 1.1), narrow, n) }, shapeSlots)) n++;
   return out;
 }
