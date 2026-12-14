@@ -22,11 +22,14 @@ export default function App() {
     <>
       {/* A real clip: tape, tilted sheets and entrances may hang past the screen edge but must never widen the page (body's own clip goes to the viewport). */}
       <div className="overflow-x-clip">
-        <SiteHeader current={route.page === 'project' ? 'work' : undefined} />
-        {homeSeen && <HomePage hidden={route.page !== 'home'} />}
-        {route.page === 'project' && <ProjectPage key={route.slug} project={bySlug[route.slug]} handoff={handoff} />}
-        {route.page === 'missing' && <NotFound />}
-        <SayHi />
+        {/* On a big screen the page stays as wide as on a 1440 one, centred on the cloth (the cloth is the html background). */}
+        <div className="mx-auto max-w-[1440px]">
+          <SiteHeader current={route.page === 'project' ? 'work' : undefined} />
+          {homeSeen && <HomePage hidden={route.page !== 'home'} />}
+          {route.page === 'project' && <ProjectPage key={route.slug} project={bySlug[route.slug]} handoff={handoff} />}
+          {route.page === 'missing' && <NotFound />}
+          <SayHi />
+        </div>
       </div>
       <FxLayer />
     </>

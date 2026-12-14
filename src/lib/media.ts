@@ -9,7 +9,7 @@ export const saveData = () => (navigator as { connection?: { saveData?: boolean 
 // Loops play only where nobody asked for less: no reduced motion, no data saving. Phones too: the umbrella is an animation.
 export const canLoop = () => !reduced() && !saveData();
 
-export const CARD_SIZES = '(max-width: 899px) 92vw, 30vw';
+export const CARD_SIZES = '(max-width: 899px) 92vw, (min-width: 1440px) 432px, 30vw'; // 432 = 30% of the 1440 page
 export const COVER_SIZES = '(max-width: 899px) 92vw, 56vw';
 export const PLATE_SIZES = '(max-width: 899px) 92vw, 880px';
 
