@@ -8,10 +8,20 @@ draft: false
 
 --- cover
 caffeplatti8.png
+label: Chess painting: Lucas van Leyden, c. 1508, detail ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lucas_Hugensz._van_Leyden_-_Die_Schachpartie,_1500_-_1520,_574A.jpg))
+label: Tria board photo: [LepoRello (Wikipedia)](https://commons.wikimedia.org/wiki/File:Rocca_San_Silvestro_Nine_Men%27s_Morris_board.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+label: Roman board photo: [A. Laguna](https://commons.wikimedia.org/wiki/File:Roman_board_game_engraved.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 sheet:
 Renewing an institution
 Caffè Platti is a historic café in Turin, full of mirrors, sparkling lights and elaborate decorations. It asked for a new identity, and that request became my thesis project.
 My idea was to create a new tradition inside the café, bringing together two worlds that have always brought people together: cafés and board games.
+---
+
+--- group
+foto-gioco-italica.jpg
+foto-tria-rocca-san-silvestro.jpg
+foto-scacchi-dipinto.jpg
+label: The café and the games it starts from
 ---
 
 --- image
