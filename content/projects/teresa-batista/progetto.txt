@@ -8,17 +8,21 @@ draft: false
 --- cover
 teresavaso2_0.5x.png
 sheet:
-Book cover for Teresa Batista Tired of War.
+Book cover for Teresa Batista Tired of War, a novel by Jorge Amado.
+Teresa is thirteen when her family sells her to a violent man. One day she rebels and kills him.
+From then on she lives many lives: prostitute, samba dancer, nurse during a smallpox epidemic, union leader in the brothels.
+Life keeps hitting her, and every time she gets back up.
+---
+
+--- image
+teresavaso.jpg
+note: Why a vase?
 A broken vase stands for Teresa: the crack running across it draws her profile.
 It’s a body marked by hardship and a spirit that is fragile but doesn’t break, on its way toward liberation.
 
 - [x] find the object → a vase
 - [x] break it (carefully)
 - [x] hide her profile in the crack
----
-
---- image
-teresavaso.jpg
 ---
 
 --- group
