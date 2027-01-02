@@ -6,101 +6,102 @@ year: 2024
 context: Arduino
 link: See the full project on Behance
 https://www.behance.net/gallery/200744531/Arduino-Illustration-System
-draft: true
+draft: false
 
 --- cover
-Cover.jpg
+Cover.jpg: An illustrated hand with a pencil draws a character with a square head, next to an Arduino board and sketches of hands
 label: Art direction: Fabrizio Garda
 label: Illustration: Ilaria Bocca
 label: Original puppets: Giorgio Olivero & Vanessa Poli
 sheet:
-Arduino’s visual world started with “puppets”: electronic components that come to life.
-As the brand grew, those little characters weren’t enough to tell every story.
-Instead of starting over, we expanded the existing system with new characters, colours and details, so it could grow without losing its personality.
+Arduino’s illustrations started with “puppets”: electronic parts that come to life.
+As the brand grew, these little characters couldn’t tell every story on their own.
+So we didn’t start over: we added new characters, colours and details, and the system grew without losing its personality.
 ---
 
 --- image
-0.png
-note: Who is it for?
-A global community of millions of people who use Arduino for work, school, hobbies or pure curiosity.
-So the characters have no faces and no gender. Each one has a differently shaped head, a way to represent different ways of thinking.
-Anyone can see themselves in them.
+0.png: A row of twelve characters with big hands, each with a different head shape, skin tone and shirt colour
+note: Made for everyone
+Arduino has a global community of millions of people. They use it for work, school, hobbies or just for fun.
+We wanted all of them to feel included, so the characters have no face and no gender. Anyone can see themselves in them.
 ---
 
 --- group
-1Arduino-1.png
-1Arduino-2.png
-1Arduino-3.png
----
-
---- image
-2.png
-note: The trick: zooming out.
-From the puppets, to oversized hands that build, assemble and hold the products, and finally to full characters.
-For the Pro line, which is about industry and complex systems, we zoomed out once more: the boards become floating platforms that host factories, cargo and production lines.
-
-- [x] keep the puppets
-- [x] zoom out
-- [x] zoom out again
----
-
---- image
-3.jpg
----
-
---- image
-4.jpg
----
-
---- image
-5.jpg
+1Arduino-1.png: Pencil sketch of two characters with a laptop, one lying down and one sitting, each with a board in the air
+1Arduino-2.png: Pencil sketch of the Arduino logo, an infinity symbol with a minus and a plus
+1Arduino-3.png: Pencil sketch of a standing character, and the same one with Arduino logos stacked over the body to set its proportions
+note: Different heads, different minds
+Arduino is about ideas and creativity, so we wanted to show different ways of thinking, not just different people.
+Each character has a head with a different shape, like the people in the community.
 ---
 
 --- group
-2Arduino-4.png
-2Arduino-5.png
-2Arduino-6.png
+2Arduino-4.png: Pencil sketch of an LED puppet, a big hand that holds the same puppet between two fingers, and a full character
+2Arduino-5.png: Photo of two hands on a laptop keyboard, with an Arduino board next to them
+2Arduino-6.png: The original puppets, electronic parts with arms and legs, have a party with flags, flowers and the word LOVE
+note: Zoom out
+We kept the puppets, but we also wanted to show bigger projects and stories. So we stepped back: from the puppets, to oversized hands, to full characters.
+The hands are about making things: they build, assemble and create from scratch, like the community does every day. In campaigns, they also hold the products and bring attention to them.
 ---
 
 --- group
-3Arduino-7.png
-3Arduino-8.png
-3Arduino-9.png
+3Arduino-7.png: Pencil sketch of two hands that make a heart
+3Arduino-8.png: Pencil sketches of seven hand gestures, from a victory sign to a thumbs up
+3Arduino-9.png: Pencil sketches of six more hand gestures, from an open hand to an OK sign
 ---
 
 --- group
-4Arduino-10.jpg
-4Arduino-11.png
-4Arduino-12.jpg
-4Arduino-13.png
-4Arduino-14.jpg
+4Arduino-10.jpg: Arduino Cloud banner, two illustrated hands hold a board in front of a laptop with a dashboard
+4Arduino-11.png: Two illustrated hands hold a small board over a laptop, on a lilac background
+4Arduino-12.jpg: Arduino Cloud promotion banner, an illustrated hand touches a dashboard on a tablet, next to a board
+4Arduino-13.png: Two illustrated hands type on a laptop, with coloured shapes on wires around the screen
+4Arduino-14.jpg: Arduino Cloud banner, two illustrated hands over a laptop with a map, and a route that leaves the screen
 ---
 
 --- image
-9.jpg
+9.jpg: A person looks at an Arduino Cloud post with the illustrated hands on a phone
 ---
 
 --- image
-10.jpg
+11.jpg: Two phones with Arduino Cloud posts on a yellow background, next to an Arduino board
 ---
 
 --- image
-11.jpg
+10.jpg: Three Arduino Store emails, each with illustrated hands that assemble boards, write or make a heart
+---
+
+--- image
+2.png: Two characters with big hands work on their laptops, one sitting and one lying down, with outlined head shapes in the air
+---
+
+--- image
+3.jpg: Two Arduino emails on a yellow background, one with a character in a shopping cart and one with two characters on laptops
+---
+
+--- image
+4.jpg: Twenty round profile icons, each with a different head shape and colours, next to the list of their names
+---
+
+--- image
+5.jpg: Five screens of the Arduino app in a row, with coloured head shapes behind them
 ---
 
 --- group
-5Arduino-15.png
-5Arduino-15-1.png
+5Arduino-15.png: Pencil sketch of five simple characters, each a long rounded body with a different head shape
+5Arduino-15-1.png: Pencil sketch of two floating platforms, one with buildings and a truck, one with a robotic arm
+note: Zoom out again
+The Pro line is about industry and complex systems, so we stepped back once more. The boards become floating platforms with factories, cargo and production lines.
+The world is bigger, but the characters keep their abstract heads, so everything still feels like Arduino.
 ---
 
 --- image
-13.png
+13.png: Floating platforms in dark grey and lime, with buildings, trucks, planes and a robotic arm
 ---
 
 --- image
-14.jpg
+14.jpg: A person reads an Arduino Pro email with the floating platforms on a laptop
 ---
 
 --- image
-Footer.png
+Footer.png: Three characters with big hands, one holds a board, one makes a heart and one waves, above the Arduino logo
 ---
