@@ -53,14 +53,22 @@ In the left window, a strong, low light casts the shadow of a chess piece onto a
 
 --- image
 ILL3_ILL-SPAZIO_Bocca_Ilaria_1.jpg
+label: Wine: Taberna Libraria
 note: Hide-and-seek, even in the window
 The right window is the same in all five bookshops: oversized pieces stand in a row, and the ones at the back are partly hidden by those in front.
 Here too, something is always hiding.
 ---
 
---- section Window variants
+--- grid
 ILL3_ILL-SPAZIO_Bocca_Ilaria_2.jpg
+label: Comics: Belleville Comics
+
 ILL3_ILL-SPAZIO_Bocca_Ilaria_3.jpg
+label: Travel: Il Giramondo
+
 ILL3_ILL-SPAZIO_Bocca_Ilaria_4.jpg
+label: Mountains: Libreria della Montagna
+
 ILL3_ILL-SPAZIO_Bocca_Ilaria_5.jpg
+label: Antique books: Libreria Antiquaria Peyrot
 ---
