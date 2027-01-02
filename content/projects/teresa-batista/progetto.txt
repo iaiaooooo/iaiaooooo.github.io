@@ -1,6 +1,6 @@
 title: Teresa Batista
 kind: Book cover
-tech: digital
+tech: handmade
 palette: notte
 hero: teresavaso.jpg
 draft: false

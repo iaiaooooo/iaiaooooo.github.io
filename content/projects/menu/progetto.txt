@@ -1,6 +1,6 @@
 title: Menù
 kind: Pattern collection
-tech: digital
+tech: handmade, digital
 palette: limoni
 draft: false
 

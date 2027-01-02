@@ -1,6 +1,6 @@
 title: Ciapaciuc
 kind: Stickers
-tech: digital
+tech: handmade, digital
 palette: ciapaciuc
 year: 2022
 hero: tupin.gif, turlupupu.gif

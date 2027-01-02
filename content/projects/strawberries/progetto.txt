@@ -1,6 +1,6 @@
 title: The Ladies of Strawberries
 kind: Editorial illustration
-tech: digital
+tech: handmade
 palette: fragola
 hero: lesignoredellefragole1cover.jpg
 draft: false

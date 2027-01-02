@@ -6,16 +6,16 @@
 # Un progetto nuovo va scritto qui, anche se è ancora una bozza.
 # Le righe vuote e quelle che cominciano con # non contano.
 
-arduino-illustration-system
-arduino-cloud
 caffe-platti
-museo-innovazione-olivetti
-texture
-menu
-lettering
+arduino-cloud
 strawberries
-chessboard
 ciapaciuc
-umbrella
+museo-innovazione-olivetti
+chessboard
 teresa-batista
+umbrella
+arduino-illustration-system
+texture
+lettering
 cezanne
+menu

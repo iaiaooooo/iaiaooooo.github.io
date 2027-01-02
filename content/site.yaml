@@ -23,7 +23,7 @@ hero:
     I'm Ilaria.
   lede: I start with scissors, markers and paper, and finish on screen.
   button: See the work
-  or: or say hi
+  or: Say hi
   hint: Everything on this table moves. Drag it, tap it, or
   hintLink: "scroll for {count} works"   # {count} diventa il numero dei lavori pubblicati
 
@@ -41,8 +41,8 @@ contact:
     Don't be shy,
     say hi :)
   note: Commissions, collaborations, or just hello.
-  draft: true   # true = la frase è provvisoria (compare "Bozza" solo in anteprima). Cambia in false quando è definitiva.
   email: ilaria@bocca.com
+  draft: false
   colophon: "© {year} Ilaria Bocca. Cut, drawn and coloured by hand."   # {year} diventa l'anno in corso
 
 # I tre link sociali. "id" è il nome interno: non cambiarlo.
