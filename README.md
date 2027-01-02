@@ -7,7 +7,7 @@ Questa cartella contiene il sito. Tutto quello che si legge sul sito (testi, imm
 | Cosa | Dove | A cosa serve |
 |---|---|---|
 | I progetti | `content/projects/<nome>/progetto.txt` | Una cartella per progetto: la pagina e, accanto, le immagini. |
-| L'ordine dei progetti | `content/ordine.txt` | Un nome di cartella per riga: dall'alto in basso, l'ordine delle card nella home. Per spostare un progetto, sposta la sua riga. |
+| L'ordine dei progetti | `content/ordine.txt` | Un nome di cartella per riga: dall'alto in basso, l'ordine delle card nella home, che si legge da sinistra a destra e riga dopo riga. Per spostare un progetto, sposta la sua riga. |
 | Il modello | `content/projects/_template/progetto.txt` | Da copiare per fare un progetto nuovo. Ha un esempio di ogni blocco, con un commento che spiega cosa scrivere. |
 | La prima pagina e la cartolina | `content/site.yaml` | I testi del foglio di benvenuto, del percorso, della cartolina, i link social. |
 | Chi sono | `content/about.md` | I paragrafi di "It's me" e i biglietti. |
