@@ -3,46 +3,87 @@ kind: Product illustrations
 tech: digital
 palette: arduino
 context: Arduino
-# L'anno: togli il # e scrivilo, per esempio year: 2024
-# year: 2024
-draft: true
+year: 2024
+draft: false
 
 --- cover
-arduinocloud.jpg
+arduinocloud.jpg: The Arduino Docs home page on a white laptop, with an illustration for each topic, on a teal background
 sheet:
-TODO Il testo del progetto, accanto alla copertina.
+Arduino Cloud is an online platform to build, control and monitor connected projects. Arduino Docs is where everything about Arduino is explained.
+I made a series of illustrations for both, to make each feature clear and easy to understand right away.
 ---
 
 --- group
-arduinocloud-1.jpg: An Arduino Cloud page on a laptop
-arduinocloud-2.jpg: Another Arduino Cloud page on a laptop
+landing-iot-remote-app.png: A phone with a dashboard, between a plant and a yellow light bulb
+feature-triggers-notifications.png: A plant with a temperature sensor, a phone and a browser window with a bell in a yellow circle
+note: Simple, but real
+Every illustration starts from the real Arduino interface. I simplified the screens to their essentials, so people can recognise them right away, then added a few objects like plants, sensors or light bulbs to show what the feature is used for.
+---
+
+--- image
+arduinocloud-2.jpg: The Features and Tools page of Arduino Cloud on a white laptop, with a card for each feature
+label: The features page of Arduino Cloud
+---
+
+--- grid
+feature-custom-dashboards.png: A dashboard in a browser window, surrounded by its widgets
+label: Custom dashboards
+
+feature-device-to-device.png: A plant with a water drop, and two boards that receive the same drop
+label: Device-to-device communication
+
+feature-ota-updates.png: A board above a code editor with a Wi-Fi symbol, and an unplugged cable
+label: OTA updates
+
+feature-phone-iot-device.png: A phone surrounded by its sensors: microphone, compass, position and battery
+label: Your phone as an IoT device
+
+feature-cloud-sketchbook.png: A code editor between two other sketches
+label: Cloud sketchbook
+
+feature-shared-spaces.png: Dashboards and sketches with the coloured cursors of several people
+label: Shared Spaces
+
+feature-templates.png: A browser window surrounded by template cards
+label: Templates
+
+feature-webhooks.png: A browser window with the webhook symbol, surrounded by sensor icons
+label: Webhooks
+
+feature-open-api.png: A browser window with a Wi-Fi symbol, a globe and two smart speakers
+label: Open API and integrations
+
+feature-security.png: A browser window with a shield in a yellow circle, a board, a lock and a key
+label: Security above all
+note: One family
+Each illustration shows the screen that matches its feature, so the elements change from topic to topic. But they all share the same style, so the series feels consistent.
+Simplified, but never made up.
+---
+
+--- image
+arduinocloud-1.jpg: The Custom dashboard page of Arduino Cloud on a white laptop, with its illustration at the top
+label: Custom dashboards, on its own page
+---
+
+--- image
+getting-started-guide-2.png: A dashboard in a browser window with its widgets, on a light teal background
+note: Colour palette
+I worked with the Arduino brand palette: teal as the base, with light tones to keep things readable and yellow to highlight what matters.
+---
+
+--- group
+landing-shared-spaces-edu.png: A Shared Space with the profile icons of its members, on an orange background
+landing-shared-spaces-pro.png: The same scene in dark grey and lime
+label: Shared Spaces, for education and for professionals
 ---
 
 --- section Guides and landing pages
-getting-started-guide.png: Getting started guide
-getting-started-guide-2.png: Getting started guide
-landing-getting-started-2.png: Getting started guide
-landing-getting-started-3.png: Getting started guide
-templates-guide.png: Getting started guide to templates
-landing-cloud-cli.png: Cloud CLI
-landing-create-agent.png: Create Agent
-landing-iot-remote-app.png: IoT Remote app
-activate-notification.png: Activate a notification
-activate-trigger.png: Activate a trigger
-landing-shared-spaces-edu.png: Shared Spaces for education
-landing-shared-spaces-pro.png: Shared Spaces for professionals
----
-
---- section One for every feature
-feature-cloud-sketchbook.png: Cloud sketchbook
-feature-custom-dashboards.png: Custom dashboards
-feature-device-to-device.png: Device-to-device communication
-feature-ota-updates.png: OTA updates
-feature-open-api.png: Open API and integrations
-feature-security.png: Security above all
-feature-shared-spaces.png: Shared Spaces
-feature-templates.png: Templates
-feature-triggers-notifications.png: Triggers and notifications
-feature-webhooks.png: Webhooks
-feature-phone-iot-device.png: Your phone as an IoT device
+getting-started-guide.png: Two phones, a board and a Wi-Fi symbol
+landing-getting-started-2.png: A code editor, a board and a Wi-Fi symbol in a yellow circle
+landing-getting-started-3.png: A phone with a switch and a gauge, surrounded by widgets
+templates-guide.png: A page of templates in a browser window, next to a board
+landing-cloud-cli.png: A terminal window between two browser windows
+landing-create-agent.png: A board linked by a yellow line to a code editor
+activate-notification.png: Three phone screens with a bell in a yellow circle
+activate-trigger.png: A switch in a browser window and a phone with a bell in a yellow circle
 ---
