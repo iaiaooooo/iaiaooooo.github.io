@@ -40,6 +40,34 @@ Photo filters, templates and guidelines to keep everything consistent, from post
 - [x] give it back to everyone
 ---
 
+--- group
+mio-colours.png: Twenty-four colour combinations, shown as nested squares
+mio-icons-typewriter.png: The typewriter icon in four colour pairs
+mio-icons-faces.png: Five colourful shapes with faces made of letters
+label: Colours and icons
+---
+
+--- image
+mio-logo-laboratorio.png: The Laboratorio Tecnologicamente logo, in one line and stacked
+label: The logo of the museum’s lab
+---
+
+--- image
+mio-billboard.jpg: A roadside billboard for Arduino Days 2025, with a vintage Olivetti poster and white O's
+---
+
+--- group
+mio-banner-blue.png: The Arduino Days 2025 banner in night blue, with a photo of a woman at a typewriter in the street
+mio-banner-pink.png: The same banner in magenta and blue
+mio-poster.jpg: A poster that reads “Un passato che è anche mio”, over a vintage Olivetti advert
+mio-flyer.jpg: The narrow flyer with the same title and advert
+label: Banners, poster and flyer
+---
+
+--- image
+mio-flyer-mockup.jpg: Two printed flyers on a coral background
+---
+
 --- image
 mio-stickers.jpg: A roll of MIO stickers with colourful icons, on a pink background
 ---
