@@ -88,12 +88,18 @@ Simple geometry in a place full of decoration: the difference makes the café’
 The colours come from the café’s historic sign: pink for spring, red for summer, green for autumn and gold for winter.
 ---
 
---- group
+--- grid
 logo-primavera.png
+label: Spring: Alquerque
+
 logo-estate.png
+label: Summer: Terni Lapilli
+
 logo-autunno.png
+label: Autumn: Tria
+
 logo-inverno.png
-label: One logo, four seasons
+label: Winter: Chess
 ---
 
 --- group
