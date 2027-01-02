@@ -10,6 +10,7 @@ function size(type: unknown, n: number) {
   if (!n) return [`Il blocco  --- ${type}  non ha immagini.`, `Scrivi i nomi dei file sotto  --- ${type}, uno per riga.`];
   if (type === 'section') return [`Una sezione ha almeno 4 immagini, qui ${n === 1 ? 'ce n\'è una' : `ce ne sono ${n}`}.`, 'Con meno immagini scrivi  --- group  (da 2 a 6) al posto di  --- section Titolo, oppure  --- image  per una sola. Il titolo può diventare il cartellino:  label: Titolo'];
   if (type === 'group') return [`Un gruppo ha da 2 a 6 immagini, qui ${n === 1 ? 'ce n\'è una' : `ce ne sono ${n}`}.`, n > 6 ? 'Dividile in due gruppi, oppure usa una sezione:  --- section Titolo' : 'Per un\'immagine da sola scrivi  --- image  al posto di  --- group.'];
+  if (type === 'grid') return ['Una griglia ha almeno 2 immagini, qui ce n\'è una.', 'Per un\'immagine da sola scrivi  --- image  al posto di  --- grid.'];
   return [`Il blocco  --- ${type}  ha ${n} immagini, ma ne vuole una sola.`, type === 'image' ? 'Per metterle insieme scrivi  --- group  al posto di  --- image.' : 'Le altre mettile nei blocchi sotto:  --- image  per una sola,  --- group  per 2-6.'];
 }
 
@@ -37,7 +38,7 @@ export function pageMessage(p: Problem): string[] | undefined {
       return [`Le parole come ${q(`${a.word}:`)} si scrivono tutte in minuscolo.`, `Scrivi così:  ${a.fix}`];
 
     case 'block.unknown':
-      return [`Il blocco  --- ${a.word}  non esiste.`, ...(a.suggestion ? [`Forse intendevi  --- ${a.suggestion}?`] : []), 'I blocchi sono:  --- cover,  --- image,  --- group  e  --- section Titolo.'];
+      return [`Il blocco  --- ${a.word}  non esiste.`, ...(a.suggestion ? [`Forse intendevi  --- ${a.suggestion}?`] : []), 'I blocchi sono:  --- cover,  --- image,  --- group,  --- grid  e  --- section Titolo.'];
     case 'block.title':
       return [`Dopo  --- ${a.type}  non si scrive altro: solo una sezione ha il titolo sulla stessa riga (--- section Mockups).`, a.type === 'cover' ? 'L\'immagine va sulla riga sotto.' : `Le immagini vanno sulle righe sotto. Per un cartellino scrivi, dopo le immagini:  label: ${a.title}`];
     case 'block.unclosed':
@@ -73,6 +74,8 @@ export function pageMessage(p: Problem): string[] | undefined {
       return ['label:  va prima di  note:. Dentro un blocco l\'ordine è: le immagini, poi  label:, poi  note: Titolo  con il suo testo.', 'Sposta questa riga sopra  note:.', TEXT];
     case 'label.twice':
       return [`Qui c'è già un  label:  (riga ${a.first}): sotto un'immagine o un gruppo ce n'è uno solo.`, 'Più righe  label:  si scrivono solo nella copertina, una per ogni credit.'];
+    case 'grid.label':
+      return ['In una griglia ogni  label:  va sotto la sua immagine, e qui sopra non c\'è ancora un\'immagine.', 'Per esempio:', '  balengu.gif', '  label: Balengu: odd, silly'];
     case 'note.title':
       return ['Un post-it ha bisogno del titolo, sulla stessa riga.', 'Scrivi così:  note: Reproduce'];
     case 'note.cover':

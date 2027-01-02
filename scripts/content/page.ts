@@ -7,8 +7,8 @@ import { closest, nfc } from './text.ts';
 const FIELDS = ['title', 'kind', 'tech', 'palette', 'year', 'context', 'boards', 'hero', 'draft', 'link'];
 const WORDS = ['label', 'note', 'sheet'];
 const KNOWN = [...FIELDS, ...WORDS];
-const TYPES = ['cover', 'image', 'group', 'section'] as const;
-const SIZE = { cover: [1, 1], image: [1, 1], group: [2, 6], section: [4, Infinity] }; // fewer than 4 sheets: a group or an image
+const TYPES = ['cover', 'image', 'group', 'grid', 'section'] as const;
+const SIZE = { cover: [1, 1], image: [1, 1], group: [2, 6], grid: [2, Infinity], section: [4, Infinity] }; // fewer than 4 sheets: a group or an image
 // "name.png" or "name.png: alt"; "https://.../a.png 1200x800" (a hotlinked draft image needs its size)
 const IMAGE = /^(\S+?\.\w{2,4})(?:\s+(\d+)x(\d+))?(?:\s*:\s*(.*))?$/;
 // the forms that are gone: "hero name.png" (now the hero: field) and "video.mp4 + poster.png" (the poster goes by name)
@@ -18,7 +18,7 @@ const MEDIA = /\.(jpe?g|png|gif|webp|avif|mp4|webm|mov|heic|heif|tiff?)$/i;
 const HTML = /<\/?[a-z][^>]*>/i;
 const RUNS = ['head.line', 'block.outside', 'image.line', 'label.text']; // a run of such lines gets one message
 
-export type PageImage = { file: string; alt?: string; w?: number; h?: number; line: number };
+export type PageImage = { file: string; alt?: string; w?: number; h?: number; label?: Line; line: number }; // label: only in a grid, where each image has its own
 export type PageNote = { kind: 'note' | 'sheet'; title?: string; text: Line[]; line: number };
 export type PageBlock = { type: (typeof TYPES)[number]; title?: string; images: PageImage[]; labels: Line[]; note?: PageNote; line: number };
 // clean: the structure has no error, so the page rules ran and the blocks are what she meant
@@ -93,6 +93,7 @@ export function parsePage(src: string): Page {
     if (w === 'label') {
       if (inText) return bad(line, 'label.afterNote');
       if (blk.type === 'section') return bad(line, 'section.label');
+      if (blk.type === 'grid') return gridLabel(blk, value, line);
       if (blk.labels.length && blk.type !== 'cover') return bad(line, 'label.twice', { first: blk.labels[0].line });
       part = 'label';
       if (value) blk.labels.push({ text: value, line });
@@ -107,11 +108,19 @@ export function parsePage(src: string): Page {
     } else bad(line, 'word.unknown', { word: w, suggestion: closest(w, WORDS), where: inText ? 'text' : 'block' });
   }
 
+  // In a grid the label goes under its image, and the next image follows; labels keeps them all for the checks on the texts.
+  function gridLabel(blk: PageBlock, text: string, line: number) {
+    const image = blk.images.at(-1);
+    if (!image) return bad(line, 'grid.label');
+    if (image.label) return bad(line, 'label.twice', { first: image.label.line });
+    if (text) blk.labels.push((image.label = { text, line }));
+  }
+
   function inBlock(blk: PageBlock, row: string, line: number) {
     const note = part === 'note' ? blk.note : undefined;
     if (!row) {
       if (note) note.text.push({ text: '', line });
-      else if (part === 'images') gap = blk.images.length > 0;
+      else if (part === 'images') gap = blk.type !== 'grid' && blk.images.length > 0;
       return;
     }
     const w = keyword(row);

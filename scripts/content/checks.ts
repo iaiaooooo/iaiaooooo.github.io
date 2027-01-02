@@ -93,8 +93,8 @@ export function checkContent(l: Loaded): Problem[] {
         else if (href.startsWith('project:')) project(file, p.doc, x.line, href.slice(8), 'text', f);
       }
     }
-    // the cover says what it is by itself; under an image, its label is a description too
-    const loose = p.blocks.filter((b) => b.type !== 'cover').flatMap((b) => b.images.filter((i) => !i.alt && !(b.type === 'image' && b.labels.length)));
+    // the cover says what it is by itself; the label of one image is a description too
+    const loose = p.blocks.filter((b) => b.type !== 'cover').flatMap((b) => b.images.filter((i) => !i.alt && !i.label && !(b.type === 'image' && b.labels.length)));
     const total = p.blocks.filter((b) => b.type !== 'cover').flatMap((b) => b.images).length;
     if (loose.length) add('warn', file, p.doc, loose[0].line, 'alt.missing', { count: loose.length, total });
   }

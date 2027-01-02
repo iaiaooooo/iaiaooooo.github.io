@@ -12,7 +12,7 @@ export type ImageRef = {
   h: number; // the largest emitted variant (same ratio as the original)
   ws: number[]; // emitted widths, ascending, from 480/960/1600, never upscaled
   color: string; // dominant colour, the mat shown while loading
-  alt: string; // never empty: alt, else the label of its image block, else "<title>, image N of M" (the cover: "<title>: <kind>")
+  alt: string; // never empty: alt, else its own label (image block, grid), else "<title>, image N of M" (the cover: "<title>: <kind>")
   video?: { mp4: string; webm?: string }; // public paths; this image is the poster
   url?: string; // a hotlinked image (draft projects only, until it is downloaded): id is "", show a plain <img src=url>
 };
@@ -27,10 +27,12 @@ export type Block =
   | { t: 'check'; items: { done: boolean; c: Para }[] };
 // A post-it, or beside the cover the paper sheet (`sheet`): its first paragraph on the sheet, its checklists on a post-it.
 export type Note = { title?: string; blocks: Block[] };
-// Below the cover, in her order: a big image, a group of 2-6 sheets, a section shown like her work table.
+export type Caption = { title?: string; text: Para }; // "Balengu: odd, silly"; without a colon it is all text
+// Below the cover, in her order: a big image, a group of 2-6 sheets, a grid where each image has its caption, a section shown like her work table.
 export type ProjectBlock =
   | { t: 'image'; image: ImageRef; label?: string; note?: Note } // label: the caption under it
   | { t: 'group'; images: ImageRef[]; label?: string; note?: Note }
+  | { t: 'grid'; items: { image: ImageRef; caption?: Caption }[]; note?: Note }
   | { t: 'section'; title: string; images: ImageRef[] };
 export type Project = {
   slug: string;
@@ -152,7 +154,7 @@ const c = data as unknown as Content;
 export const { site, labels, projects, timeline, palettes, tableArt } = c;
 export const bySlug: Record<string, Project> = Object.fromEntries(projects.map((p) => [p.slug, p]));
 // Every picture of a project in page order, the cover first.
-export const pictures = (p: Project) => [p.cover, ...p.blocks.flatMap((b) => (b.t === 'image' ? [b.image] : b.images))];
+export const pictures = (p: Project) => [p.cover, ...p.blocks.flatMap((b) => (b.t === 'image' ? [b.image] : b.t === 'grid' ? b.items.map((i) => i.image) : b.images))];
 
 // Fills {n}, {title}... in a label.
 export const fill = (text: string, vars: Record<string, string | number>) =>

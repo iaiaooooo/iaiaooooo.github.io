@@ -260,7 +260,7 @@ test('the reporter: GitHub annotations with the line, and the Markdown comment',
 
 test('the project template is valid once its pictures are real', async () => {
   const template = readFileSync('content/projects/_template/progetto.txt', 'utf8');
-  const names = ['copertina', 'lavoro1', 'lavoro2', 'lavoro3', 'schizzo1', 'schizzo2', 'schizzo3', 'schizzo4'];
+  const names = ['copertina', 'lavoro1', 'lavoro2', 'lavoro3', 'lavoro4', 'lavoro5', 'schizzo1', 'schizzo2', 'schizzo3', 'schizzo4'];
   const pictures = Object.fromEntries(names.map((f, i) => [`projects/modello/TODO-${f}.jpg`, png(`t${i}`)]));
   const ps = await run({ 'projects/modello/progetto.txt': template, ...pictures });
   assert.deepEqual(ps.filter((p) => p.level === 'error'), []);

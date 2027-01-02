@@ -147,6 +147,9 @@ test('blocks: an unknown type, a title where none goes, words out of place, line
     ['--- image\nb.png\nLabel: One\n---', ['10 word.case']],
     ['--- image\nb.png\nlabel: One\nTwo\nThree\n---', ['11 label.text']],
     ['--- image\nb.png\nlabel: One\nc.png\n---', ['11 image.late']],
+    ['--- grid\nb.png\nlabel: One\n\nc.png: Alt\nlabel: Two: text\n\nd.png\nnote: Title\nText.\n---', []], // a label per image, gaps allowed
+    ['--- grid\nlabel: One\nb.png\nc.png\n---', ['9 grid.label']],
+    ['--- grid\nb.png\nlabel: One\nlabel: Two\nc.png\n---', ['11 label.twice']],
     ['--- image\nmy drawing.png\n---', ['9 image.line']],
     ['--- image\n- b.png\n---', ['9 image.line']],
   ];
@@ -159,6 +162,7 @@ test('page rules: errors when published, warnings in a draft, quiet while the st
   const cases: [string, string[]][] = [
     [cover + '--- group\nb.png\n---', ['7 block.size']],
     [cover + '--- group\nb.png\nc.png\nd.png\ne.png\nf.png\ng.png\nh.png\n---', ['7 block.size']],
+    [cover + '--- grid\nb.png\n---', ['7 block.size']],
     [cover + '--- image\nb.png\nc.png\n---', ['7 block.size']],
     [cover + '--- section\nb.png\nc.png\nd.png\ne.png\n---', ['7 section.title']],
     [cover + '--- section S\nb.png\nc.png\nd.png\n---', ['7 block.size']], // fewer than 4: a group

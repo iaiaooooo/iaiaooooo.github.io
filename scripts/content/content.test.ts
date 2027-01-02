@@ -9,7 +9,7 @@ import { inline } from './prose.ts';
 import { imageRefs } from './refs.ts';
 
 const resolve = (h: string) => (h.startsWith('https:') ? { href: h, external: true } : h.startsWith('project:') ? { href: `/work/${h.slice(8)}/`, external: false } : undefined);
-const pictures = (p: Project) => [p.cover, ...p.blocks.flatMap((b) => (b.t === 'image' ? [b.image] : b.images))];
+const pictures = (p: Project) => [p.cover, ...p.blocks.flatMap((b) => (b.t === 'image' ? [b.image] : b.t === 'grid' ? b.items.map((i) => i.image) : b.images))];
 
 function make(over: Record<string, string | Buffer | null> = {}, staging = false) {
   const root = tree(over);
@@ -81,9 +81,10 @@ test('the blocks in her order; a draft that breaks the rules is still drawn (an 
   const shape = (draft: boolean, blocks: string) =>
     make({ ...sheets, 'projects/menu/progetto.txt': `title: M\nkind: K\ntech: digital\ndraft: ${draft}\n\n--- cover\ncover.png\n---\n\n${blocks}` }, true)
       .content.projects.find((p) => p.title === 'M')!
-      .blocks.map((b) => (b.t === 'section' ? `section:${b.title}:${b.images.length}` : b.t === 'group' ? `group:${b.images.length}:${b.label}:${b.note?.title}` : `image:${b.label}`));
+      .blocks.map((b) => (b.t === 'section' ? `section:${b.title}:${b.images.length}` : b.t === 'group' ? `group:${b.images.length}:${b.label}:${b.note?.title}` : b.t === 'grid' ? `grid:${b.items.map((i) => `${i.caption?.title}=${i.caption?.text.map((x) => (x.t === 'text' ? x.v : '')).join('')}`).join('|')}:${b.note?.title}` : `image:${b.label}`));
   const page = '--- group\np1.png\np2.png\nlabel: Two\nnote: N\nx\n---\n\n--- image\na.png\nlabel: Caption\n---\n\n--- section Sketches\np3.png\np4.png\np5.png\nb.png\n---\n';
   assert.deepEqual(shape(false, page), ['group:2:Two:N', 'image:Caption', 'section:Sketches:4']);
+  assert.deepEqual(shape(false, '--- grid\np1.png: Alt\nlabel: Balengu: odd, silly\n\np2.png\nlabel: Plain\nnote: N\nx\n---\n'), ['grid:Balengu=odd, silly|undefined=Plain:N']);
   assert.deepEqual(shape(true, '--- group\np1.png\n---\n\n--- image\n---\n\n--- section\np2.png\n---\n'), ['image:undefined', 'section::1']);
 });
 

@@ -88,13 +88,26 @@ schizzo4.jpg
 | `--- cover` | La copertina: il primo blocco, uno solo. Accanto, il testo d'apertura. | 1 |
 | `--- image` | Un'immagine grande, da sola sulla sua riga. | 1 |
 | `--- group` | Un gruppo di fogli più piccoli, sparsi sul tavolo: toccandone uno si ingrandisce. | da 2 a 6 |
+| `--- grid` | Una griglia: fogli uno accanto all'altro, 4 per riga (2 sul telefono), ognuno con la sua didascalia. | almeno 2 |
 | `--- section Titolo` | Una sezione con il suo titolo, come un tavolo di lavoro: fogli piccoli, 4 per riga. | almeno 4 |
 
 **Dentro un blocco**, sempre in quest'ordine:
 
 1. **le immagini**, una per riga, di fila (senza righe vuote in mezzo). Dopo il nome e i due punti puoi scrivere la descrizione per chi non vede lo schermo: `texturepizza.png: A slice of pizza cut from red paper`;
-2. **`label:`**, se vuoi, il cartellino: sotto la copertina sono i credits, una riga `label:` per voce nella forma `Ruolo: Nome`; sotto un'immagine è la didascalia; sotto un gruppo il cartellino corto. Una sezione non ha label;
+2. **`label:`**, se vuoi, il cartellino: sotto la copertina sono i credits, una riga `label:` per voce nella forma `Ruolo: Nome`; sotto un'immagine è la didascalia; sotto un gruppo il cartellino corto. In una griglia ogni immagine ha la sua (vedi sotto). Una sezione non ha label;
 3. **il testo**, se vuoi: nella copertina si scrive `sheet:`, e il testo va su un foglio di carta, con le spunte su un post-it attaccato sotto. Negli altri blocchi `note: Titolo` è un post-it (il titolo serve sempre), con il testo nelle righe sotto, fino alla `---`. Una sezione non ha testo.
+
+**Nella griglia** ogni `label:` va sulla riga sotto la sua immagine. Nella forma `Titolo: testo` il titolo è scritto grande e il testo sotto; senza i due punti è tutto testo. Tra un'immagine e l'altra puoi lasciare una riga vuota. Il post-it (`note:`), se c'è, va in fondo al blocco e sul sito prende due posti della prima riga.
+
+```
+--- grid
+balengu.gif: A wobbly red square with pink and lime dots
+label: Balengu: odd, a bit silly
+
+fagnan.gif: Hexagons nested around a red dot
+label: Fagnan: lazy, work-shy
+---
+```
 
 **Il testo** si scrive come un messaggio:
 
@@ -169,6 +182,7 @@ Gli errori che capitano più spesso:
 | "La parola ... non esiste. Forse intendevi ...?" | Una parola come `label:` o `note:` è scritta male. | Scrivila come ti suggerisce il messaggio, tutta in minuscolo. |
 | "La riga comincia con ... e viene letta come una parola" | Una riga di testo comincia con una parola minuscola e i due punti. | Metti uno spazio all'inizio della riga, oppure la maiuscola. |
 | "Un gruppo ha da 2 a 6 immagini" | Un gruppo ha troppe o troppo poche immagini. | Dividilo in due gruppi, oppure per un'immagine sola scrivi `--- image`. |
+| "In una griglia ogni label: va sotto la sua immagine" | Hai scritto `label:` prima della prima immagine. | Sposta la riga sotto il nome della sua immagine. |
 | "Una sezione ha almeno 4 immagini" | Una sezione ha solo 1, 2 o 3 immagini. | Scrivi `--- group` al posto di `--- section Titolo` (il titolo può diventare `label: Titolo`), oppure `--- image` per una sola. |
 | "Il file ... non è nella cartella" | Il nome dell'immagine è scritto diverso da come si chiama davvero. | Copia il nome che ti suggerisce il messaggio. |
 | "Il progetto ... non è in content/ordine.txt" | La cartella del progetto non è nella lista dell'ordine. | Aggiungi in `content/ordine.txt` la riga che ti suggerisce il messaggio, nel punto dove vuoi la card. |

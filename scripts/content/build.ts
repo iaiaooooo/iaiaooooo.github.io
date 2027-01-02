@@ -51,6 +51,11 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
     return m ? { role: m[1].trim(), name: para(m[2]) } : { name: para(line) };
   };
 
+  const caption = (line: string) => {
+    const { role, name } = credit(line);
+    return { ...(role ? { title: role } : {}), text: name };
+  };
+
   const image = (key: string, i: Image | undefined, alt: string): ImageRef => {
     const m = manifest[key];
     if (isUrl(key)) return { key, id: '', w: i?.w ?? 0, h: i?.h ?? 0, ws: [], color: '#cccccc', alt, url: key };
@@ -87,10 +92,14 @@ export function build(l: Loaded, manifest: Manifest, staging: boolean, now = new
     // A draft may still break the rules (warnings): an empty block is left out, a group of one is an image, a group stops at 6.
     const blocks = rest.flatMap((b): ProjectBlock[] => {
       const label = b.labels[0]?.text;
-      const images = b.images.map((i) => next(i, b.type === 'image' ? label : undefined));
+      const images = b.images.map((i) => next(i, b.type === 'image' ? label : i.label?.text));
       const extra = { ...(label ? { label } : {}), ...(b.note ? { note: note(b.note) } : {}) };
       if (!images.length) return [];
       if (b.type === 'section') return [{ t: 'section', title: b.title ?? '', images }];
+      if (b.type === 'grid') {
+        const items = images.map((im, i) => ({ image: im, ...(b.images[i].label ? { caption: caption(b.images[i].label!.text) } : {}) }));
+        return [{ t: 'grid', items, ...(b.note ? { note: note(b.note) } : {}) }];
+      }
       if (b.type === 'image' || images.length === 1) return [{ t: 'image', image: images[0], ...extra }];
       return [{ t: 'group', images: images.slice(0, 6), ...extra }];
     });

@@ -91,6 +91,16 @@ TODO-lavoro3.jpg
 label: TODO Cartellino del gruppo
 ---
 
+# UNA GRIGLIA: almeno 2 immagini, una accanto all'altra, ognuna con la sua didascalia. Sotto ogni immagine, se vuoi,
+# "label: Titolo: testo" (il titolo è grande, il testo sotto). In fondo, se vuoi, "note: Titolo" mette un post-it.
+--- grid
+TODO-lavoro4.jpg
+label: TODO Titolo: TODO testo della didascalia
+
+TODO-lavoro5.jpg
+label: TODO Titolo: TODO testo della didascalia
+---
+
 # UNA SEZIONE: il titolo sulla stessa riga, poi almeno 4 immagini, piccole come sul tavolo di lavoro.
 # Con meno di 4 immagini usa un gruppo. Una sezione non ha label né post-it.
 --- section TODO Titolo della sezione

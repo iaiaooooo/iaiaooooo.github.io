@@ -1,0 +1,58 @@
+/* A grid of captioned sheets (Grid.tsx), loose like her work table but never overlapping. */
+@layer components {
+  .grid-sheets {
+    gap: clamp(20px, 2.8vw, 36px) clamp(14px, 2.2vw, 28px);
+  }
+  /* box-shadow, not the drop-shadow filter of the other sheets: with a moving picture inside, the filter lost the captions. */
+  .grid-sheet {
+    position: relative;
+    padding: 8px 8px 16px;
+    background: var(--paper);
+    color: var(--ink);
+    rotate: var(--tilt);
+    box-shadow: 0 2px 3px rgb(0 0 0 / 0.16);
+    touch-action: pan-y;
+    cursor: grab;
+    -webkit-touch-callout: none;
+  }
+  .grid-sheet.lifting {
+    z-index: 10;
+    cursor: grabbing;
+    box-shadow: 0 18px 24px rgb(0 0 0 / 0.24);
+  }
+  .grid-sheet figure {
+    margin: 0;
+  }
+  .grid-sheet img {
+    width: 100%;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .grid-sheet figcaption {
+    padding: 10px 8px 0;
+    font: 400 clamp(0.95rem, 1.2vw, 1.06rem) / 1.25 var(--font-ui);
+  }
+  .grid-sheet figcaption > * {
+    display: block;
+  }
+  .grid-sheet b {
+    margin-bottom: 4px;
+    font: 400 clamp(1.2rem, 1.9vw, 1.6rem) / 1.1 var(--font-display);
+  }
+  .grid-sheet b .sr-only {
+    display: inline;
+  }
+  .grid-sheet .mk path {
+    stroke: var(--ink);
+  }
+  .grid-note {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 900px) {
+    .grid-note {
+      grid-area: 1 / 3 / auto / span 2;
+      align-self: center;
+      padding: 0 12px;
+    }
+  }
+}
