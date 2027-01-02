@@ -5,7 +5,7 @@ palette: limoni
 draft: false
 
 --- cover
-limonigialli.png
+asparagielimoni-oliva.png: Two fabric swatches, asparagus in olive and yellow and lemons in blue grey, on an olive background
 sheet:
 A collection of patterns inspired by the courses of a meal.
 Each pattern evokes an ingredient or dish, such as spaghetti, asparagus or fruit.
@@ -17,34 +17,44 @@ I wanted to see how the details of a table setting can become graphic elements, 
 ---
 
 --- group
-bluasparagi.jpg
-gialliasparagi.jpg
-rossiaspargi.jpg
+bluasparagi.jpg: The asparagus pattern in blue grey, with pale stems and cream tips
+gialliasparagi.jpg: The asparagus pattern in olive green and yellow
+rossiaspargi.jpg: The asparagus pattern in grey and dusty pink, with dark red lines
+asparagigialli.png: A fabric swatch of the olive and yellow asparagus pattern, on a card with its name and colours
+---
+
+--- image
+parete-asparagi.jpg: A living room with a grey sofa and the olive and yellow asparagus pattern as wallpaper
 ---
 
 --- group
-bluspaghetti.jpg
-giallispaghetti.jpg
-rossispaghetti.jpg
-spaghettirossi.png
+bluspaghetti.jpg: The spaghetti pattern in cream, with blue grey lines
+giallispaghetti.jpg: The spaghetti pattern in light yellow, with dark green lines
+rossispaghetti.jpg: The spaghetti pattern in dusty pink, with dark red lines
+spaghettirossi.png: A fabric swatch of the dusty pink spaghetti pattern, on a card with its name and colours
+---
+
+--- image
+parete-spaghetti.jpg: A dining room with a wooden table and the cream spaghetti pattern as wallpaper
 ---
 
 --- group
-bluvongole.jpg
-giallivolgole.jpg
-rossivongole.jpg
-vongolerosse.png
+bluvongole.jpg: The clam pattern in cream, grey and blue, over a light spaghetti background
+giallivolgole.jpg: The clam pattern in yellow and olive green, over a light spaghetti background
+rossivongole.jpg: The clam pattern in pink, red and grey, over a light spaghetti background
+vongolerosse.png: A fabric swatch of the pink and red clam pattern, on a card with its name and colours
 ---
 
 --- group
-blulimoni.jpg
-giallilimoni.jpg
-rossilimoni.jpg
-asparagielimoni.png
+blulimoni.jpg: The lemon pattern in blue grey, with cream lemons and brown leaves
+giallilimoni.jpg: The lemon pattern in dark yellow, with olive green leaves
+rossilimoni.jpg: The lemon pattern in grey, with cream lemons and red leaves
+limonigialli.png: A fabric swatch of the lemon pattern in yellow, on a card with its name and colours
+limoniblu.png: A fabric swatch of the blue grey lemon pattern, on a card with its name and colours
 ---
 
 --- group
-borsa1.png
-borsa2.png
-borsa3.png
+borsa1.png: A yellow tote bag with the spaghetti pattern, on stone steps
+borsa2.png: A green tote bag with the asparagus pattern, on stone steps
+borsa3.png: A grey tote bag with lemons and red leaves, and brown handles, on stone steps
 ---
