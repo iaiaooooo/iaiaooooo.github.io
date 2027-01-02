@@ -90,6 +90,7 @@ label: One logo, four seasons
 vetrine-vittorio-emanuele.png
 vetrine-re-umberto.jpg
 vetrine-schizzo.png
+vetrine-schizzo-destra.png
 ripiani.png
 note: Beyond the boxes
 A general packaging, which combines the shapes of all four games, for the products outside the seasonal edition.
