@@ -10,10 +10,10 @@ defaultPalette: platti
 
 # Come appare il sito in Google e quando si condivide un link.
 meta:
-  url: https://iaiaooooo.github.io   # indirizzo del sito, senza "/" alla fine
+  url: https://iaiaooooo.github.io # indirizzo del sito, senza "/" alla fine
   title: Ilaria Bocca — Illustrator & graphic designer
   description: I start with scissors, markers and paper, and finish on screen.
-  share: share.jpg                   # immagine per le anteprime social, nella cartella content/files
+  share: share.jpg # immagine per le anteprime social, nella cartella content/files
 
 # Il foglio di benvenuto e la frase sotto.
 hero:
@@ -25,7 +25,7 @@ hero:
   button: See the work
   or: Say hi
   hint: Everything on this table moves. Drag it, tap it, or
-  hintLink: "scroll for {count} works"   # {count} diventa il numero dei lavori pubblicati
+  hintLink: 'scroll for {count} works' # {count} diventa il numero dei lavori pubblicati
 
 work:
   title: Work
@@ -33,7 +33,7 @@ work:
 path:
   title: How I got here
   intro: One offcut for each thing I did, taped to the table. Pull a tab to read what I did there.
-  story: { label: View the full story on LinkedIn, social: linkedin }   # "social" è uno dei nomi in fondo a questo file
+  story: { label: View the full story on LinkedIn, social: linkedin } # "social" è uno dei nomi in fondo a questo file
 
 # La cartolina in fondo alla pagina.
 contact:
@@ -41,12 +41,12 @@ contact:
     Don't be shy,
     say hi :)
   note: Commissions, collaborations, or just hello.
-  email: ilaria@bocca.com
+  email: hello@ilariabocca.com
   draft: false
-  colophon: "© {year} Ilaria Bocca. Cut, drawn and coloured by hand."   # {year} diventa l'anno in corso
+  colophon: '© {year} Ilaria Bocca. Cut, drawn and coloured by hand.' # {year} diventa l'anno in corso
 
 # I tre link sociali. "id" è il nome interno: non cambiarlo.
 socials:
-  - { id: instagram, label: Instagram, url: "https://www.instagram.com/ilariabocca/" }
-  - { id: behance, label: Behance, url: "https://www.behance.net/ilariabocca1" }
-  - { id: linkedin, label: LinkedIn, url: "https://www.linkedin.com/in/ilaria-bocca-56a166187/" }
+  - { id: instagram, label: Instagram, url: 'https://www.instagram.com/ilariabocca/' }
+  - { id: behance, label: Behance, url: 'https://www.behance.net/ilariabocca1' }
+  - { id: linkedin, label: LinkedIn, url: 'https://www.linkedin.com/in/ilaria-bocca-56a166187/' }
