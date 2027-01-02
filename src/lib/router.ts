@@ -70,6 +70,8 @@ function render(handoff: string | undefined, restore: boolean) {
 }
 
 let waiting = false;
+let keys = false; // the last input was a key: only then the focus ring shows (WebKit would show it after a tap too)
+const onInput = (e: Event) => void (keys = e.type === 'keydown');
 
 // Focus lands where the user can see it: the card we came back from, the heading of the section an anchor points to, else the page's h1.
 function focusPage(prev: Route) {
@@ -81,7 +83,7 @@ function focusPage(prev: Route) {
   }
   el ??= document.querySelector<HTMLElement>('main:not([hidden]) h1');
   if (el && !el.hasAttribute('tabindex') && el.tabIndex < 0) el.tabIndex = -1; // a heading takes focus without joining the tab order
-  el?.focus({ preventScroll: true });
+  el?.focus({ preventScroll: true, focusVisible: keys });
 }
 
 // `wait` is the cover decoding (print or project to another project): the transition starts when it is ready.
@@ -161,10 +163,14 @@ export function startRouter(set: Commit) {
   if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   const off = subscribe(() => setPalette(shown));
   document.addEventListener('click', onClick);
+  document.addEventListener('keydown', onInput, true);
+  document.addEventListener('pointerdown', onInput, true);
   addEventListener('popstate', onPop);
   return () => {
     off();
     document.removeEventListener('click', onClick);
+    document.removeEventListener('keydown', onInput, true);
+    document.removeEventListener('pointerdown', onInput, true);
     removeEventListener('popstate', onPop);
   };
 }
