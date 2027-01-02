@@ -9,6 +9,7 @@ import { MarkerStroke } from '../components/MarkerLink.tsx';
 import { WorkCard } from '../components/WorkCard.tsx';
 import { labels, projects, site, type Project, type Tech } from '../content.ts';
 import { useDealOnSight } from '../hooks/useDealOnSight.ts';
+import { useMasonry } from '../hooks/useMasonry.ts';
 import { flip } from '../lib/flip.ts';
 import { reduced } from '../lib/media.ts';
 import { rng, shuffle } from '../lib/rng.ts';
@@ -31,6 +32,7 @@ export function WorkSection() {
   const [pressed, setPressed] = useState<Filter>('all');
   const [shown, setShown] = useState<Filter>('all');
   const [redeal, setRedeal] = useState(0);
+  useMasonry(list); // before the deal, which reads where the cards are
   useDealOnSight(list);
 
   // Measure, update synchronously, animate from the old places (reduced motion: just update).
@@ -95,7 +97,7 @@ export function WorkSection() {
           </button>
         </div>
       </div>
-      <ul id="cards" ref={list} className="columns-[3_300px] gap-x-[clamp(24px,4vw,56px)]">
+      <ul id="cards" ref={list} className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(300px,(100%-2*var(--gap))/3)),1fr))] items-start gap-x-(--gap) [--gap:clamp(24px,4vw,56px)]">
         {order.map((p) => (
           <WorkCard key={p.slug} project={p} dress={dress} hidden={!fits(p.tech, shown)} />
         ))}

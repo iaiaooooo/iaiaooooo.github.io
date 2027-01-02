@@ -30,11 +30,10 @@ export function WorkCard({ project: p, as: Tag = 'li', dress = seed(), hidden }:
   const r = rng(dress, 'card-' + p.slug);
   const angle = r.f() < 0.2 ? 0 : tilt(r, narrow() ? 1.5 : 3, 0.8);
   const warm = () => prefetch(p.cover, COVER_SIZES); // the cover is in the cache before the morph needs it
-  // The gap below is padding: WebKit splits a margin over two columns, and the sheet's tilted edge with it.
   return (
     <Tag
       ref={root as never}
-      className={`card relative break-inside-avoid pt-1.5 ${Tag === 'li' ? 'pb-[clamp(36px,5vw,64px)]' : ''}`}
+      className={`card relative pt-1.5 ${Tag === 'li' ? 'pb-[clamp(36px,5vw,64px)]' : ''}`}
       data-slug={p.slug}
       data-tech={p.tech.join(' ')}
       hidden={hidden}
