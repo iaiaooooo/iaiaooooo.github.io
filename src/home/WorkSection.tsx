@@ -76,7 +76,7 @@ export function WorkSection() {
   };
 
   return (
-    <section id="work" className="relative scroll-mt-6 px-(--gutter) pt-[clamp(72px,12vh,140px)] pb-10" aria-labelledby="work-title">
+    <section id="work" className="relative scroll-mt-6 px-(--gutter) pt-20 md:pt-[clamp(72px,12vh,140px)] pb-10" aria-labelledby="work-title">
       <div className="mb-[clamp(32px,5vw,64px)] flex flex-wrap items-end justify-between gap-6">
         <CutTitle id="work-title" className="font-display text-[clamp(3rem,8vw,7rem)] leading-[.95]">
           {site.work.title}

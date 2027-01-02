@@ -6,7 +6,7 @@ import { ShapePiece } from '../components/ShapePiece.tsx';
 import { tableArt } from '../content.ts';
 import { useBoilPause } from '../hooks/useBoilPause.ts';
 import { deal, type PiecePlan } from '../lib/deal.ts';
-import { narrow, reduced } from '../lib/media.ts';
+import { fine, narrow, reduced } from '../lib/media.ts';
 import { seed } from '../lib/session.ts';
 import { dropIn } from '../lib/stopmotion.ts';
 import { DrawMode } from './DrawMode.tsx';
@@ -30,6 +30,9 @@ export function HeroTable() {
   const lay = (enter: boolean) => {
     const el = table.current;
     if (!el?.offsetHeight) return; // hidden behind a project page: keep the table as it is
+    // On touch the height is fixed until the width changes: some phone browsers resize 100svh when their toolbar slides.
+    el.style.minHeight = '';
+    if (!fine()) el.style.minHeight = `${el.clientHeight}px`;
     const blocked = rectsIn(el, el.querySelectorAll('.title-sheet, .hint, .pen'), 16);
     const plans = deal({ W: el.clientWidth, H: el.clientHeight, narrow: narrow(), blocked, seed: seed(), art: tableArt });
     setDeck((d) => ({ n: d.n + 1, plans, enter }));
@@ -39,12 +42,13 @@ export function HeroTable() {
     let live = true;
     fontsOrLate().then(() => live && lay(true));
     let w = innerWidth;
-    let h = table.current!.clientHeight; // it follows 100svh, which a phone's sliding toolbar never changes
+    let h = table.current!.clientHeight;
     let t = 0;
     const resize = () => {
       clearTimeout(t);
       t = window.setTimeout(() => {
         const el = table.current!;
+        if (!el.offsetHeight) return; // hidden: its height reads 0, and the next resize would deal again
         if (Math.abs(innerWidth - w) < 40 && Math.abs(el.clientHeight - h) < 40) return;
         w = innerWidth;
         h = el.clientHeight;
