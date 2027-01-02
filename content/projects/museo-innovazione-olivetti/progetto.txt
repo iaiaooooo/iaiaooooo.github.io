@@ -25,6 +25,10 @@ The legacy isn’t just a corporate archive, it belongs to everyone.
 ---
 
 --- image
+mio-logo-family.png: Twenty-two versions of the MIO logo, with O's of many shapes and colours, in two layouts
+---
+
+--- image
 mio-tag-lettera.jpg: A purple museum tag for the Olivetti Lettera 25, with a typewriter icon
 note: The system
 A logo built on a geometric grid that also guides the posters and layouts.
@@ -54,9 +58,4 @@ mio-tshirt-yellow.jpg: A white T-shirt with blue and yellow O's, on a yellow bac
 
 --- image
 mio-tote-logo.jpg: A cotton tote bag with the MIO logo and its purple star, on a lilac background
----
-
---- group
-mio-logo-vertical.jpg: The MIO logo stacked vertically, with an orange O
-mio-logo-star.jpg: The MIO logo with a purple star in place of the O
 ---
