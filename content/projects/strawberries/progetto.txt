@@ -8,16 +8,24 @@ draft: false
 --- cover
 lesignoredellefragole1cover.jpg
 sheet:
-Two illustrations for an article about the Moroccan women who migrate every season to harvest strawberries in southern Spain, facing exploitation and injustice.
+Two illustrations inspired by [an article](https://www.corriere.it/esteri/21_marzo_12/migranti-sottopagate-signore-fragole-sud-spagna-0065f4de-833d-11eb-98e0-a911bb2fb5b0.shtml) about the Moroccan women who migrate every season to harvest strawberries in southern Spain, facing exploitation and injustice.
 With bold lines and contrasting colours, I tried to convey the weight of work that happens in silence, far from our daily lives, yet always present on our tables.
 ---
 
 --- image
 lesignoredellefragole.jpg
+note: Who are they?
+Every year thousands of Moroccan women leave for Huelva, in southern Spain, to pick the strawberries we eat.
+Recruiters ask for mothers with young children, so they have a reason to go back home.
+In 2019 they were almost 20,000.
 ---
 
 --- image
 lesignoredellefragole1.jpg
+note: Read more
+The article: Marta Serafini, [*Corriere della Sera*](https://www.corriere.it/esteri/21_marzo_12/migranti-sottopagate-signore-fragole-sud-spagna-0065f4de-833d-11eb-98e0-a911bb2fb5b0.shtml) (in Italian)
+An interview with Chadia Arab, who wrote a book about these women: [*Linkiesta*](https://www.linkiesta.it/2021/04/fragole-sangue-chadia-arab/) (in Italian)
+An investigation from the fields: [*Al Jazeera*](https://www.aljazeera.com/news/2021/7/10/in-spains-strawberry-fields-migrant-women-face-sexual-abuse)
 ---
 
 --- group
