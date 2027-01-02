@@ -87,11 +87,11 @@ function focusPage(prev: Route) {
 }
 
 // `wait` is the cover decoding (print or project to another project): the transition starts when it is ready.
-function navigate(update: () => void, from: HTMLElement | null, wait?: Promise<unknown>) {
+function navigate(update: () => void, from: HTMLElement | null, wait?: Promise<unknown>, skip = false) {
   const run = () => {
     const prev = shown;
     const target = () => (shown.page !== 'home' ? cover() : prev.page === 'project' ? card(prev.slug) : null);
-    transition(update, from, target).then(() => focusPage(prev));
+    transition(update, from, target, skip).then(() => focusPage(prev));
   };
   if (!wait) return run();
   waiting = true;
@@ -145,13 +145,14 @@ function onClick(e: MouseEvent) {
   go(url.pathname + url.hash, next.page === 'project' ? a.querySelector<HTMLElement>('.img') : null, 'print' in a.dataset);
 }
 
-function onPop() {
+function onPop(e: PopStateEvent) {
   const next = parse(here());
   if (same(next, shown)) return; // a hash change on the same page
   const from = shown.page !== 'home' ? cover() : next.page === 'project' ? card(next.slug) : null;
   const handoff = shown.page === 'home' ? shownSrc(from) : undefined; // only a card shows the cover's own file
-  const wait = next.page === 'project' && !handoff && shown.page === 'project' ? coverReady(next.slug) : undefined;
-  navigate(() => render(handoff, true), from, wait);
+  const skip = e.hasUAVisualTransition; // undefined on older browsers: our transition runs as usual
+  const wait = !skip && next.page === 'project' && !handoff && shown.page === 'project' ? coverReady(next.slug) : undefined;
+  navigate(() => render(handoff, true), from, wait, skip);
 }
 
 export function startRouter(set: Commit) {

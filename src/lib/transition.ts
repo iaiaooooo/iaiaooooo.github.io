@@ -7,7 +7,15 @@ let running = 0;
 export const settled = () => current;
 
 // `update` must change the DOM synchronously (flushSync + scroll). `target` finds the new sheet after it.
-export function transition(update: () => void, from: HTMLElement | null, target: () => HTMLElement | null) {
+// `skip`: the browser already animated this change (iOS swipe back), so a second animation would show the old page again.
+export function transition(update: () => void, from: HTMLElement | null, target: () => HTMLElement | null, skip = false) {
+  if (skip) {
+    const id = running;
+    document.documentElement.classList.add('vt'); // no colour fade either
+    update();
+    requestAnimationFrame(() => requestAnimationFrame(() => id === running && document.documentElement.classList.remove('vt')));
+    return (current = Promise.resolve());
+  }
   if (!('startViewTransition' in document) || reduced()) {
     update();
     return (current = Promise.resolve());
